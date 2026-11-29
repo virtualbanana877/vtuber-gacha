@@ -1,7 +1,7 @@
 import type { VTuber } from "./types";
 
 export type Filters = { group: string; lang: string; band: string; activeOnly: boolean };
-export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: false };
+export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true }; // 引退済みが出ないよう、最初から「活動中のみ」
 export const INDIE = "Independent";
 export const OTHER = "__other__"; // 人数の少ない事務所をまとめた選択肢
 export const MIN_GROUP = 10;
