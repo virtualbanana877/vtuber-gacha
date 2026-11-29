@@ -1,0 +1,172 @@
+[
+ {
+  "id": "0001",
+  "name": "星乃ルナ",
+  "channelId": "DUMMY0001",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 128000,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0002",
+  "name": "Aria Nova",
+  "channelId": "DUMMY0002",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 54000,
+  "group": "Independent",
+  "language": [
+   "en"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0003",
+  "name": "鳴海ひなた",
+  "channelId": "DUMMY0003",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 8200,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0004",
+  "name": "Kai Vortex",
+  "channelId": "DUMMY0004",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 310000,
+  "group": "Independent",
+  "language": [
+   "en",
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0005",
+  "name": "蒼井しずく",
+  "channelId": "DUMMY0005",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 23500,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0006",
+  "name": "Putri Senja",
+  "channelId": "DUMMY0006",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 67000,
+  "group": "Independent",
+  "language": [
+   "id"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0007",
+  "name": "夜桜まどか",
+  "channelId": "DUMMY0007",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 940,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0008",
+  "name": "Leo Alder",
+  "channelId": "DUMMY0008",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 182000,
+  "group": "Independent",
+  "language": [
+   "en"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0009",
+  "name": "白羽ミコト",
+  "channelId": "DUMMY0009",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 45000,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0010",
+  "name": "Mika Strand",
+  "channelId": "DUMMY0010",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 12800,
+  "group": "Independent",
+  "language": [
+   "en"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0011",
+  "name": "朝霧ことり",
+  "channelId": "DUMMY0011",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 5400,
+  "group": "Independent",
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "tags": []
+ },
+ {
+  "id": "0012",
+  "name": "Rangga Luna",
+  "channelId": "DUMMY0012",
+  "channelUrl": "https://www.youtube.com/",
+  "thumbnail": "",
+  "subscriberCount": 21000,
+  "group": "Independent",
+  "language": [
+   "id",
+   "en"
+  ],
+  "isActive": true,
+  "tags": []
+ }
+]

@@ -1,0 +1,162 @@
+// 複数ソースをYouTubeチャンネルIDでマージして public/data/vtubers.json を生成する (Node 18+)
+//   HOLODEX_API_KEY=xxxx npm run data
+// ソース: vdb.vtbs.moe / Holodex API / VTuber 1B (channels.csv) / Taiwan VTuber Tracking Data
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const OUT = new URL("../public/data/vtubers.json", import.meta.url);
+const OVR = new URL("./overrides.json", import.meta.url); // 任意: { "<channelId>": { "group": "...", "isActive": false } }
+// VTuber 1B の channels.csv は Kaggle(VTuber 1B Elements)から手動でダウンロードして置く
+const CSV_PATH = process.env.VTUBER_1B_CSV ?? fileURLToPath(new URL("./sources/channels.csv", import.meta.url));
+const HOLODEX_KEY = process.env.HOLODEX_API_KEY;
+const TAIWAN_URL = "https://raw.githubusercontent.com/TaiwanVtuberData/TaiwanVTuberTrackingDataJson/master/api/v2/all/vtubers/all.json";
+const ID_RE = /^UC[\w-]{22}$/;
+const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const str = (s) => (typeof s === "string" && s.trim() ? s.trim() : undefined);
+const num = (n) => (n != null && n !== "" && Number.isFinite(Number(n)) ? Number(n) : undefined);
+
+// vdb の name は jp/en/cn/CN… とキーの大文字小文字が混在。表示名は jp > en > default
+function pickName(n = {}) {
+  const m = {};
+  for (const [k, v] of Object.entries(n)) if (k !== "extra" && k !== "default" && typeof v === "string") m[k.toLowerCase()] = v;
+  const def = typeof n.default === "string" ? n.default.toLowerCase() : Object.keys(m)[0];
+  return { name: m.jp || m.en || m[def] || Object.values(m)[0], nameJp: m.jp, nameEn: m.en, lang: def };
+}
+// Holodex の name は "Pekora Ch. 兎田ぺこら" のような形。日本語が続くならそちらを、なければ前半を使う
+function cleanHolodexName(s) {
+  const m = s.match(/^(.*?)\s+(?:Ch\.|Channel)\s*(.*)$/i);
+  if (!m) return s;
+  return /[\u3040-\u30ff\u4e00-\u9fff]/.test(m[2]) ? m[2] : m[1] || s;
+}
+
+async function loadVdb() {
+  const r = await fetch("https://vdb.vtbs.moe/json/list.json");
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const { vtbs } = await r.json();
+  const groups = new Map(vtbs.filter((v) => v.type === "group").map((g) => [g.uuid, pickName(g.name).name]));
+  const out = [];
+  let handleOnly = 0;
+  for (const v of vtbs) {
+    if (v.type !== "vtuber" || v.bot) continue; // 個人のVtuberのみ
+    const yt = v.accounts?.find((a) => a.platform === "youtube" && a.type === "official"); // 中継(relay)は除外
+    if (!yt) { if (v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++; continue; }
+    const n = pickName(v.name);
+    out.push({ id: yt.id, name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: v.group_name || groups.get(v.group), language: n.lang ? [n.lang] : undefined });
+  }
+  if (handleOnly) console.log(`  vdb: ハンドルのみでチャンネルIDが無い ${handleOnly}件は対象外`);
+  return out;
+}
+
+async function loadHolodex() {
+  if (!HOLODEX_KEY) throw new Error("HOLODEX_API_KEY が未設定");
+  const PAGE = 50, all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const r = await fetch(`https://holodex.net/api/v2/channels?type=vtuber&limit=${PAGE}&offset=${offset}`, { headers: { "X-APIKEY": HOLODEX_KEY } });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 120)}`);
+    const rows = await r.json();
+    all.push(...rows);
+    process.stdout.write(`\r  Holodex: 取得中 ${all.length}件`);
+    if (rows.length < PAGE) break;
+    await sleep(300); // レート制限への配慮
+  }
+  console.log();
+  return all.map((c) => ({
+    id: c.id, name: str(c.name) && cleanHolodexName(c.name), nameEn: str(c.english_name), group: str(c.org), thumbnail: str(c.photo),
+    subscriberCount: num(c.subscriber_count), language: c.lang ? [LANG[c.lang] ?? c.lang] : undefined,
+    isActive: typeof c.inactive === "boolean" ? !c.inactive : undefined,
+  }));
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); f = ""; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+async function load1b() {
+  if (!existsSync(CSV_PATH)) throw new Error(`channels.csv が見つかりません (${CSV_PATH})。Kaggle の VTuber 1B Elements からダウンロードして置いてください`);
+  const [head, ...rows] = parseCsv(readFileSync(CSV_PATH, "utf-8"));
+  const ix = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  return rows.map((r) => ({
+    id: r[ix.channelId], name: str(r[ix.name]), nameEn: str(r[ix.englishName]), group: str(r[ix.affiliation]), thumbnail: str(r[ix.photo]),
+    subscriberCount: num(r[ix.subscriptionCount]), isActive: r[ix.group] === "INACTIVE" ? false : undefined, // 古い可能性があるので、活動中とは断定しない
+  }));
+}
+
+async function loadTaiwan() {
+  const r = await fetch(TAIWAN_URL);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  const list = Array.isArray(j) ? j : j.vtubers ?? Object.values(j);
+  const nat = { TW: "cn", JP: "jp" };
+  const out = list.filter((v) => v?.YouTube?.id).map((v) => ({
+    id: v.YouTube.id, name: str(v.name), thumbnail: str(v.imgUrl), group: str(v.group),
+    subscriberCount: v.YouTube.subscriber?.tag === "has" ? num(v.YouTube.subscriber.count) : undefined,
+    language: nat[v.nationality] ? [nat[v.nationality]] : undefined,
+    isActive: v.activity ? v.activity === "active" : undefined,
+  }));
+  if (!out.length) throw new Error("想定したJSON構造ではありませんでした(0件)");
+  return out;
+}
+
+const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan]];
+const PRI = { // 項目ごとの優先順位
+  name: ["holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
+  group: ["holodex", "vdb", "1b", "taiwan"], thumbnail: ["holodex", "1b", "taiwan", "vdb"],
+  subscriberCount: ["holodex", "taiwan", "1b"], language: ["holodex", "vdb", "taiwan", "1b"], isActive: ["holodex", "1b", "taiwan"],
+};
+
+const merged = new Map(); // channelId -> { source: partial }
+const stat = {}, failed = [];
+let raw = 0;
+for (const [src, fn] of SOURCES) {
+  try {
+    console.log(`[${src}] 取得中...`);
+    const rows = (await fn()).filter((x) => ID_RE.test(x.id ?? "")); // IDが無い・不正なものは除外
+    stat[src] = rows.length; raw += rows.length;
+    for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id)[src] = x; }
+    console.log(`[${src}] ${rows.length}件`);
+  } catch (e) {
+    failed.push(src);
+    console.error(`[${src}] 失敗: ${e.message}`); // 失敗しても他のソースで続行
+  }
+}
+if (!merged.size) throw new Error("どのソースからも取得できませんでした。既存の vtubers.json は変更していません");
+
+const pick = (parts, field) => {
+  for (const s of PRI[field]) { const v = parts[s]?.[field]; if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return v; }
+};
+const ovr = existsSync(OVR) ? JSON.parse(readFileSync(OVR, "utf-8")) : {};
+let multi = 0, nameless = 0;
+const list = [];
+for (const [id, parts] of merged) {
+  const sources = Object.keys(parts);
+  if (sources.length > 1) multi++;
+  const name = pick(parts, "name") ?? Object.values(parts).map((p) => p.name).find(Boolean);
+  if (!name) { nameless++; continue; }
+  const g = pick(parts, "group");
+  list.push({
+    id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),
+    channelUrl: `https://www.youtube.com/channel/${id}`,
+    thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
+    group: !g || /^indep/i.test(g) ? "Independent" : g,
+    language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
+    ...(ovr[id] ?? {}),
+  });
+}
+list.sort((a, b) => (a.id < b.id ? -1 : 1));
+writeFileSync(OUT, JSON.stringify(list, null, 1));
+
+const n = (x) => x.toLocaleString("ja-JP");
+console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));
+console.log(`複数ソースで一致: ${n(multi)}件 / 名前なしで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件`);
+if (failed.length) console.warn(`失敗したソース: ${failed.join(", ")}`);
+if (Object.keys(stat).length < 2 || !stat.vdb || !stat.holodex) console.warn("⚠ vdb と Holodex の両方がマージされていません(完成条件を満たしていません)");
