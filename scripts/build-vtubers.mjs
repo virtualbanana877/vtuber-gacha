@@ -12,6 +12,7 @@ const HOLODEX_KEY = process.env.HOLODEX_API_KEY;
 const TAIWAN_URL = "https://raw.githubusercontent.com/TaiwanVtuberData/TaiwanVTuberTrackingDataJson/master/api/v2/all/vtubers/all.json";
 const ID_RE = /^UC[\w-]{22}$/;
 const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
+const LANG_COUNTRY = { jp: "JP", id: "ID", kr: "KR", ko: "KR", th: "TH", vi: "VN" }; // 国が分からないときの、言語からの推定
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const str = (s) => (typeof s === "string" && s.trim() ? s.trim() : undefined);
 const num = (n) => (n != null && n !== "" && Number.isFinite(Number(n)) ? Number(n) : undefined);
@@ -95,23 +96,36 @@ async function loadTaiwan() {
   const r = await fetch(TAIWAN_URL);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const j = await r.json();
-  const list = Array.isArray(j) ? j : j.vtubers ?? Object.values(j);
-  const nat = { TW: "cn", JP: "jp" };
+  const list = Array.isArray(j) ? j : j.VTubers ?? j.vtubers ?? [];
+  const nat = { TW: "cn", HK: "cn", JP: "jp" }; // 国籍からの推定
   const out = list.filter((v) => v?.YouTube?.id).map((v) => ({
     id: v.YouTube.id, name: str(v.name), thumbnail: str(v.imgUrl), group: str(v.group),
     subscriberCount: v.YouTube.subscriber?.tag === "has" ? num(v.YouTube.subscriber.count) : undefined,
     language: nat[v.nationality] ? [nat[v.nationality]] : undefined,
-    isActive: v.activity ? v.activity === "active" : undefined,
+    country: /^[A-Z]{2}$/.test(v.nationality ?? "") ? v.nationality : undefined,
+    isActive: v.activity === "graduate" ? false : v.activity === "active" ? true : undefined,
   }));
   if (!out.length) throw new Error("想定したJSON構造ではありませんでした(0件)");
   return out;
 }
 
-const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan]];
+// discover-youtube.mjs が溜めた候補。最後の投稿が180日以内なら活動中とみなす
+async function loadYoutube() {
+  const f = new URL("./sources/discovered.json", import.meta.url);
+  if (!existsSync(f)) throw new Error("未実行です(node scripts/discover-youtube.mjs で作成できます)");
+  const { accepted = {} } = JSON.parse(readFileSync(f, "utf-8"));
+  const limit = Date.now() - 180 * 86400000;
+  return Object.values(accepted).map((r) => ({
+    id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount, language: r.language, country: r.country,
+    isActive: !r.checkedAt ? undefined : r.lastUpload ? Date.parse(r.lastUpload) > limit : false, // 未確認は不明のまま(活動中扱い)
+  }));
+}
+
+const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube]];
 const PRI = { // 項目ごとの優先順位
-  name: ["holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
-  group: ["holodex", "vdb", "1b", "taiwan"], thumbnail: ["holodex", "1b", "taiwan", "vdb"],
-  subscriberCount: ["holodex", "taiwan", "1b"], language: ["holodex", "vdb", "taiwan", "1b"], isActive: ["holodex", "1b", "taiwan"],
+  name: ["holodex", "vdb", "1b", "taiwan", "youtube"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
+  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "youtube", "vdb"],
+  subscriberCount: ["holodex", "taiwan", "1b", "youtube"], language: ["holodex", "vdb", "taiwan", "1b", "youtube"], isActive: ["holodex", "1b", "taiwan", "youtube"],
 };
 
 const merged = new Map(); // channelId -> { source: partial }
@@ -131,6 +145,12 @@ for (const [src, fn] of SOURCES) {
 }
 if (!merged.size) throw new Error("どのソースからも取得できませんでした。既存の vtubers.json は変更していません");
 
+// YouTubeのチャンネル設定にある「国」(discover-youtube.mjs が既知のVtuberにも集めたもの)
+try {
+  const { countries = {} } = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
+  for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
+} catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
+
 const pick = (parts, field) => {
   for (const s of PRI[field]) { const v = parts[s]?.[field]; if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return v; }
 };
@@ -149,14 +169,22 @@ for (const [id, parts] of merged) {
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
     group: !g || /^indep/i.test(g) ? "Independent" : g,
     language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
+    country: pick(parts, "country") ?? LANG_COUNTRY[(pick(parts, "language") ?? [])[0]],
     ...(ovr[id] ?? {}),
   });
 }
 list.sort((a, b) => (a.id < b.id ? -1 : 1));
+// 一部のソースが落ちて、データが急に減ったまま公開されるのを防ぐ(意図的に減らすときは FORCE=1)
+if (existsSync(OUT) && !process.env.FORCE) {
+  let prev = 0;
+  try { prev = JSON.parse(readFileSync(OUT, "utf-8")).length; } catch { /* 読めなければ比較しない */ }
+  if (list.length < prev * 0.8) throw new Error(`件数が前回(${prev})より2割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+}
 writeFileSync(OUT, JSON.stringify(list, null, 1));
+writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), count: list.length })); // /about の「データ取得日」用
 
 const n = (x) => x.toLocaleString("ja-JP");
 console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));
-console.log(`複数ソースで一致: ${n(multi)}件 / 名前なしで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件`);
+console.log(`複数ソースで一致: ${n(multi)}件 / 名前なしで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
 if (failed.length) console.warn(`失敗したソース: ${failed.join(", ")}`);
 if (Object.keys(stat).length < 2 || !stat.vdb || !stat.holodex) console.warn("⚠ vdb と Holodex の両方がマージされていません(完成条件を満たしていません)");

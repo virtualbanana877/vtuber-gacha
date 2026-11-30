@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Zen_Kaku_Gothic_New, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import LangProvider from "@/components/LangProvider";
 
 const zen = Zen_Kaku_Gothic_New({ weight: ["500", "900"], preload: false, variable: "--font-zen", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja" className={`${zen.variable} ${grotesk.variable}`}>
-      <body>{children}</body>
+      <body><LangProvider>{children}</LangProvider></body>
     </html>
   );
 }

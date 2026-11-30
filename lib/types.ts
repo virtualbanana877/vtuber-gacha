@@ -9,6 +9,7 @@ export type VTuber = {
   subscriberCount?: number;
   videoCount?: number;
   group?: string;
+  country?: string; // ISO 3166-1 alpha-2 (JP, TW, US…)。不明なら無し
   language?: string[];
   isActive?: boolean;
   tags?: string[];

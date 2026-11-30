@@ -1,21 +1,34 @@
 import type { VTuber } from "./types";
+import type { Dict } from "./i18n";
 
-export type Filters = { group: string; lang: string; band: string; activeOnly: boolean };
-export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true }; // 引退済みが出ないよう、最初から「活動中のみ」
+export type Filters = { group: string; lang: string; band: string; activeOnly: boolean; countries: string[] };
+// 活動中のみは最初からオン。countries が空なら「すべての国」
+export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true, countries: [] };
 export const INDIE = "Independent";
 export const OTHER = "__other__"; // 人数の少ない事務所をまとめた選択肢
 export const MIN_GROUP = 10;
-export const BANDS = [
-  { v: "", label: "指定なし" },
-  { v: "0-10000", label: "〜1万" },
-  { v: "10000-100000", label: "1万〜10万" },
-  { v: "100000-", label: "10万〜" },
+export const BANDS: { v: string; key: keyof Dict }[] = [
+  { v: "", key: "band0" },
+  { v: "0-10000", key: "band1" },
+  { v: "10000-100000", key: "band2" },
+  { v: "100000-", key: "band3" },
 ];
 
 export function groupStats(list: VTuber[]): [string, number][] {
   const c = new Map<string, number>();
   for (const v of list) if (v.group && v.group !== INDIE) c.set(v.group, (c.get(v.group) ?? 0) + 1);
   return Array.from(c).sort((a, b) => b[1] - a[1]);
+}
+
+// 国ごとの人数(活動中のみ)。国が不明なものは "" にまとめて最後に置く
+export function countryStats(list: VTuber[]): [string, number][] {
+  const c = new Map<string, number>();
+  for (const v of list) {
+    if (v.isActive === false) continue;
+    const k = v.country ?? "";
+    c.set(k, (c.get(k) ?? 0) + 1);
+  }
+  return Array.from(c).sort((a, b) => ((a[0] === "") !== (b[0] === "") ? (a[0] === "" ? 1 : -1) : b[1] - a[1]));
 }
 
 const bigCache = new WeakMap<VTuber[], Set<string>>();
@@ -34,6 +47,7 @@ export function filterList(list: VTuber[], f: Filters): VTuber[] {
   const max = hi ? Number(hi) : Infinity;
   const big = f.group === OTHER ? bigGroups(list) : null;
   return list.filter((v) => {
+    if (f.countries.length && !f.countries.includes(v.country ?? "")) return false;
     if (big) { if (!v.group || v.group === INDIE || big.has(v.group)) return false; }
     else if (f.group && v.group !== f.group) return false;
     if (f.lang && !v.language?.includes(f.lang)) return false;

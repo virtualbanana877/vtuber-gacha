@@ -1,8 +1,12 @@
+"use client";
 import type { VTuber } from "@/lib/types";
 import { RARITY } from "@/lib/gacha";
+import { countryLabel, fmt, langName } from "@/lib/i18n";
+import { useLang } from "./LangProvider";
 
 export default function HoloCard({ v }: { v: VTuber }) {
-  const subs = v.subscriberCount != null ? `${v.subscriberCount.toLocaleString("ja-JP")}人` : undefined;
+  const { t, lang } = useLang();
+  const subs = v.subscriberCount != null ? fmt(t.subsFmt, { n: v.subscriberCount.toLocaleString(lang) }) : undefined;
   return (
     <div className="holo-border relative h-[440px] w-[290px] rounded-[22px] p-[3px] shadow-[0_0_50px_rgba(95,242,255,.35)]">
       <div className="flex h-full flex-col gap-2.5 overflow-hidden rounded-[19px] bg-[#10101a] p-3.5">
@@ -25,7 +29,7 @@ export default function HoloCard({ v }: { v: VTuber }) {
         </div>
         <div className="text-[21px] font-black leading-tight">{v.name}</div>
         <div className="text-xs text-[#b4b4c6]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          {[v.group, v.language?.join("/").toUpperCase(), subs].filter(Boolean).join(" / ")}
+          {[v.country ? countryLabel(v.country, lang, t.countryUnknown) : undefined, v.language?.map((l) => langName(l, lang)).join(" / "), subs].filter(Boolean).join(" / ")}
         </div>
       </div>
       <div className="holo-shine pointer-events-none absolute inset-0 rounded-[22px]" />
