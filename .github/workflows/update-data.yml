@@ -1,0 +1,42 @@
+name: update-data
+
+on:
+  schedule:
+    - cron: "30 8 * * *" # 毎日、日本時間の午後5時30分(YouTube APIの枠がリセットされた直後)
+  workflow_dispatch: {} # GitHubの Actions 画面から手動でも実行できる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 候補を探す (YouTube API)
+        continue-on-error: true # 失敗しても、次のデータ統合は続ける
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/discover-youtube.mjs --slice=quarter --crawl
+
+      - name: データを統合する
+        env:
+          HOLODEX_API_KEY: ${{ secrets.HOLODEX_API_KEY }}
+        run: node scripts/build-vtubers.mjs
+
+      - name: 変更をコミットする
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data scripts/sources/discovered.json
+          git diff --cached --quiet || git commit -m "chore: データ更新 $(date -u +%F)"
+          git push
