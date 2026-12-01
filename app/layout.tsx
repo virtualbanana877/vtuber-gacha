@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vtuberガチャ",
-    description: "回すたび、知らないVtuberに出会えるガチャ",
+    title: "Vガチャ",
+    description: "回すたび、知らないVに出会えるガチャ",
     images: ["/og"],
   },
 };
