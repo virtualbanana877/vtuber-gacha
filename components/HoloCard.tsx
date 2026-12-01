@@ -2,8 +2,15 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { VTuber } from "@/lib/types";
-import { countryLabel, fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
+import { countryLabel, fmt, groupLabel, langName } from "@/lib/i18n";
 import { useLang } from "./LangProvider";
+
+// カード右上のプラットフォームバッジ(色は各サービスのブランドカラー)
+const PLAT_BADGE: Record<string, { label: string; bg: string }> = {
+  youtube: { label: "YouTube", bg: "#ff0033" },
+  twitch: { label: "Twitch", bg: "#9146ff" },
+  bilibili: { label: "bilibili", bg: "#00a1d6" },
+};
 
 export default function HoloCard({ v }: { v: VTuber }) {
   const { t, lang } = useLang();
@@ -39,8 +46,9 @@ export default function HoloCard({ v }: { v: VTuber }) {
         className="holo-border relative h-[440px] w-[290px] rounded-[22px] p-[3px] shadow-[0_0_50px_rgba(95,242,255,.35)]"
       >
         <div className="flex h-full flex-col gap-2.5 overflow-hidden rounded-[19px] bg-[#10101a] p-3.5">
-          <div className="flex justify-between text-xs" style={{ fontFamily: "var(--font-grotesk)" }}>
-            <span className="truncate text-cyan-glow">{groupLabel(v.group, lang)}</span>
+          <div className="flex items-center justify-between gap-2 text-xs" style={{ fontFamily: "var(--font-grotesk)" }}>
+            <span className="min-w-0 flex-1 truncate text-cyan-glow">{groupLabel(v.group, lang)}</span>
+            <span className="shrink-0 rounded-full px-2 py-[2px] text-[10px] font-bold text-white shadow" style={{ background: (PLAT_BADGE[v.platform ?? "youtube"] ?? PLAT_BADGE.youtube).bg }}>{(PLAT_BADGE[v.platform ?? "youtube"] ?? PLAT_BADGE.youtube).label}</span>
           </div>
           <div className="flex flex-1 items-end justify-center overflow-hidden rounded-xl bg-[#1b1b28]">
             {v.thumbnail ? (
@@ -57,7 +65,7 @@ export default function HoloCard({ v }: { v: VTuber }) {
           </div>
           <div className="line-clamp-2 break-words text-[21px] font-black leading-tight">{v.name}</div>
           <div className="text-xs text-[#b4b4c6]" style={{ fontFamily: "var(--font-grotesk)" }}>
-            {[platformLabel(v.platform) || undefined, v.country ? countryLabel(v.country, lang, t.countryUnknown) : undefined, v.language?.map((l) => langName(l, lang)).join(" / "), subs].filter(Boolean).join(" / ")}
+            {[v.country ? countryLabel(v.country, lang, t.countryUnknown) : undefined, v.language?.map((l) => langName(l, lang)).join(" / "), subs].filter(Boolean).join(" / ")}
           </div>
         </div>
         <motion.div className="pointer-events-none absolute inset-0 rounded-[22px]" style={{ background: glare }} />

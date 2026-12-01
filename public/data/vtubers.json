@@ -120735,6 +120735,23 @@
   "country": "JP"
  },
  {
+  "id": "tw:MoarinVtuber",
+  "name": "モアリン",
+  "channelUrl": "https://www.twitch.tv/MoarinVtuber",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "モアリン",
+  "nameEn": "Moarin",
+  "language": [
+   "cn"
+  ],
+  "country": "KR"
+ },
+ {
   "id": "tw:Tianmeng_Tenmu",
   "name": "天夢",
   "channelUrl": "https://www.twitch.tv/Tianmeng_Tenmu",
@@ -120798,6 +120815,22 @@
   "country": "JP"
  },
  {
+  "id": "tw:akatsukiyumerin",
+  "name": "暁月夢",
+  "channelUrl": "https://www.twitch.tv/akatsukiyumerin",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "暁月夢",
+  "nameEn": "AkatsukiYume",
+  "language": [
+   "en"
+  ]
+ },
+ {
   "id": "tw:amaeten_fsp",
   "name": "夜廻いくら",
   "nameJp": "夜廻いくら",
@@ -120845,6 +120878,23 @@
    "vdb"
   ],
   "isActive": true
+ },
+ {
+  "id": "tw:atvamp",
+  "name": "Athy_Official",
+  "channelUrl": "https://www.twitch.tv/atvamp",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "Athy_Official",
+  "nameEn": "Athy-White Kitty-",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
  },
  {
   "id": "tw:baakinnyukari",
@@ -120895,6 +120945,22 @@
    "twitch"
   ],
   "isActive": true,
+  "country": "JP"
+ },
+ {
+  "id": "tw:bellmona",
+  "name": "ベルモナ",
+  "channelUrl": "https://www.twitch.tv/bellmona",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "ベルモナ",
+  "language": [
+   "jp"
+  ],
   "country": "JP"
  },
  {
@@ -120960,6 +121026,38 @@
   "isActive": true
  },
  {
+  "id": "tw:chatnoir_ice",
+  "name": "しゃのあ",
+  "channelUrl": "https://www.twitch.tv/chatnoir_ice",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "しゃのあ",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:cyannyan39",
+  "name": "Cyan",
+  "channelUrl": "https://www.twitch.tv/cyannyan39",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameEn": "Cyan",
+  "language": [
+   "cn"
+  ],
+  "country": "JP"
+ },
+ {
   "id": "tw:dessert_dog",
   "name": "バーチャルチューバー",
   "channelUrl": "https://www.twitch.tv/dessert_dog",
@@ -120992,6 +121090,36 @@
   "isActive": true
  },
  {
+  "id": "tw:hiirosss",
+  "name": "Hiiro",
+  "channelUrl": "https://www.twitch.tv/hiirosss",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameEn": "Hiiro",
+  "language": [
+   "en"
+  ]
+ },
+ {
+  "id": "tw:hime_sun",
+  "name": "sunyeojin",
+  "channelUrl": "https://www.twitch.tv/hime_sun",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameEn": "sunyeojin",
+  "language": [
+   "en"
+  ]
+ },
+ {
   "id": "tw:hitohira_hana",
   "name": "Ohana_official",
   "nameJp": "Ohana_official",
@@ -121006,6 +121134,20 @@
   ],
   "isActive": true,
   "country": "JP"
+ },
+ {
+  "id": "tw:hosimiyasio",
+  "name": "星宮汐",
+  "channelUrl": "https://www.twitch.tv/hosimiyasio",
+  "platform": "twitch",
+  "group": "Virtual放送部",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "language": [
+   "cn"
+  ]
  },
  {
   "id": "tw:itsreibubbles",
@@ -121069,6 +121211,23 @@
   "country": "JP"
  },
  {
+  "id": "tw:kiichan",
+  "name": "狐井アキラ",
+  "channelUrl": "https://www.twitch.tv/kiichan",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "狐井アキラ",
+  "nameEn": "kiichan ",
+  "language": [
+   "en"
+  ],
+  "country": "JP"
+ },
+ {
   "id": "tw:kinnimin",
   "name": "Minerva_Laurent",
   "nameEn": "Minerva_Laurent",
@@ -121082,6 +121241,71 @@
    "vdb"
   ],
   "isActive": true
+ },
+ {
+  "id": "tw:kochou_momiji",
+  "name": "胡蝶椛",
+  "channelUrl": "https://www.twitch.tv/kochou_momiji",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "胡蝶椛",
+  "nameEn": "Kochou Momiji",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:konishikoni",
+  "name": "小西こに",
+  "channelUrl": "https://www.twitch.tv/konishikoni",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "小西こに",
+  "nameEn": "KonishiKoni",
+  "language": [
+   "cn"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:laplusdarknesss_hololive",
+  "name": "拉普拉斯暗黑",
+  "channelUrl": "https://www.twitch.tv/laplusdarknesss_hololive",
+  "platform": "twitch",
+  "group": "Hololive",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "language": [
+   "cn"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:mizukaikoyomi",
+  "name": "三日暦Official",
+  "channelUrl": "https://www.twitch.tv/mizukaikoyomi",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "三日暦Official",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
  },
  {
   "id": "tw:mndk_rei",
@@ -121116,6 +121340,21 @@
   ],
   "isActive": true,
   "country": "JP"
+ },
+ {
+  "id": "tw:nekumavt",
+  "name": "草莓猫Taffy",
+  "channelUrl": "https://www.twitch.tv/nekumavt",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameEn": "草莓猫Taffy",
+  "language": [
+   "en"
+  ]
  },
  {
   "id": "tw:noeru365",
@@ -121199,6 +121438,23 @@
   "isActive": true
  },
  {
+  "id": "tw:sexyxrabbit",
+  "name": "天使花夜乃Official",
+  "channelUrl": "https://www.twitch.tv/sexyxrabbit",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "天使花夜乃Official",
+  "nameEn": "天使かやの-Amatsuka Kayano-",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
+ },
+ {
   "id": "tw:shinomiyakurumi",
   "name": "四宮胡桃",
   "channelUrl": "https://www.twitch.tv/shinomiyakurumi",
@@ -121211,6 +121467,21 @@
    "vdb"
   ],
   "isActive": true
+ },
+ {
+  "id": "tw:shizukou",
+  "name": "Shizukou",
+  "channelUrl": "https://www.twitch.tv/shizukou",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameEn": "Shizukou",
+  "language": [
+   "en"
+  ]
  },
  {
   "id": "tw:shizuku_mayoi",
@@ -121226,6 +121497,54 @@
    "vdb"
   ],
   "isActive": true,
+  "country": "JP"
+ },
+ {
+  "id": "tw:sora_mizuhane",
+  "name": "水羽そら",
+  "channelUrl": "https://www.twitch.tv/sora_mizuhane",
+  "platform": "twitch",
+  "group": "propro production",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "水羽そら",
+  "language": [
+   "cn"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:souma_mayoi",
+  "name": "間宵湊誠_Official",
+  "channelUrl": "https://www.twitch.tv/souma_mayoi",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "間宵湊誠_Official",
+  "language": [
+   "jp"
+  ],
+  "country": "JP"
+ },
+ {
+  "id": "tw:sushimekabu",
+  "name": "Sushimekabu",
+  "channelUrl": "https://www.twitch.tv/sushimekabu",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "Sushimekabu",
+  "language": [
+   "jp"
+  ],
   "country": "JP"
  },
  {
@@ -121261,6 +121580,22 @@
   ],
   "isActive": true,
   "country": "JP"
+ },
+ {
+  "id": "tw:trombeningen",
+  "name": "強化人間",
+  "channelUrl": "https://www.twitch.tv/trombeningen",
+  "platform": "twitch",
+  "group": "Independent",
+  "sources": [
+   "vdb"
+  ],
+  "isActive": true,
+  "nameJp": "強化人間",
+  "language": [
+   "jp"
+  ],
+  "country": "TW"
  },
  {
   "id": "tw:unifee_akechi",
@@ -123817,22 +124152,6 @@
   "platform": "twitch",
   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/97cebac5-e2ac-44c4-a732-e2f2c057828a-profile_image-300x300.png",
   "subscriberCount": 64,
-  "group": "Independent",
-  "language": [
-   "en"
-  ],
-  "sources": [
-   "twitch"
-  ],
-  "isActive": true
- },
- {
-  "id": "tw:vtubergoop",
-  "name": "VTuberGoop",
-  "channelUrl": "https://www.twitch.tv/vtubergoop",
-  "platform": "twitch",
-  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4621e188-5aa2-4fe2-944d-c09481eb6fb0-profile_image-300x300.png",
-  "subscriberCount": 7,
   "group": "Independent",
   "language": [
    "en"

@@ -24,14 +24,15 @@ const FOLLOWER_CALLS = arg("follower-calls", 300); // フォロワー総数を�
 
 let cache = { accepted: {}, rejected: [] };
 try { cache = { accepted: {}, rejected: [], ...JSON.parse(readFileSync(CACHE, "utf-8")) }; } catch { /* 初回 */ }
+// v1 のキャッシュには「YouTube側にいるから」という理由で落ちた人も rejected に入っている。両方許容に変えたので、一度だけ rejected を空にして判定し直す
+if (cache.version !== 2) { cache.rejected = []; cache.version = 2; }
 const rejected = new Set(cache.rejected);
 
-// 既存データ(YouTube側)にいる人と、名前が一致する人は重複を避けるために採用しない
-let knownNames = new Set(), knownLogins = new Set();
+// すでにTwitchの人として入っているログイン名(その人自身の再採用を避ける)。YouTubeと両方ある人は、Twitchの人として別に許容する
+let knownLogins = new Set();
 try {
   const cur = JSON.parse(readFileSync(DATA, "utf-8"));
   for (const v of cur) {
-    for (const n of [v.name, v.nameEn, v.nameJp]) if (n) knownNames.add(n.toLowerCase().replace(/[\s_]+/g, ""));
     if (v.id?.startsWith("tw:")) knownLogins.add(v.id.slice(3));
   }
 } catch { /* データが無ければ素通り */ }
@@ -95,7 +96,7 @@ try {
   });
   console.log(`判定で残った候補: ${judged.length}件`);
 
-  // 3) アイコン画像を取り、既存データと名前が被らない人だけ採用する
+  // 3) アイコン画像を取って採用する
   const usersByLogin = new Map();
   for (const part of chunks(judged, 100)) {
     const qs = part.map((c) => `login=${encodeURIComponent(c.broadcaster_login)}`).join("&");
@@ -107,7 +108,6 @@ try {
   for (const c of judged) {
     const u = usersByLogin.get(c.broadcaster_login);
     if (!u) { rejected.add(c.broadcaster_login); continue; }
-    if (knownNames.has((u.display_name ?? "").toLowerCase().replace(/[\s_]+/g, ""))) { rejected.add(c.broadcaster_login); continue; } // YouTube側にいる人の二重登録を避ける
     let followers;
     if (followerCalls < FOLLOWER_CALLS) { followers = await followersTotal(c.id); followerCalls++; }
     cache.accepted[c.broadcaster_login] = {
@@ -139,5 +139,5 @@ try {
   console.log(`今回の追加: ${added}件 / 採用済み合計: ${Object.keys(cache.accepted).length}件`);
 } finally {
   mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
-  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected] }, null, 1));
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), version: cache.version, accepted: cache.accepted, rejected: [...rejected] }, null, 1));
 }

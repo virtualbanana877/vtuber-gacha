@@ -62,19 +62,19 @@ async function loadVdb() {
   for (const v of vtbs) {
     if (v.type !== "vtuber" || v.bot) continue; // 個人のVtuberのみ
     const yt = v.accounts?.find((a) => a.platform === "youtube" && a.type === "official"); // 中継(relay)は除外
+    const tw = v.accounts?.find((a) => a.platform === "twitch" && a.type === "official");
+    const n = pickName(v.name);
+    const grp = v.group_name || groups.get(v.group);
+    // Twitchは、YouTubeと両方ある人も「Twitchの人」として別に1件入れる(両方許容)
+    if (tw) out.push({ id: `tw:${tw.id}`, platform: "twitch", name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: grp, language: n.lang ? [n.lang] : undefined });
     if (!yt) {
-      // YouTubeが無い人は、Twitchのみの人を対象にする。bilibiliのみの人は INCLUDE_BILIBILI=1 のときだけ(数が多く、アプリの性格が変わるため)
-      const n0 = pickName(v.name);
-      const grp = v.group_name || groups.get(v.group);
-      const tw = v.accounts?.find((a) => a.platform === "twitch" && a.type === "official");
+      // bilibiliのみの人は INCLUDE_BILIBILI=1 のときだけ(数が多く、アプリの性格が変わるため)
       const bi = v.accounts?.find((a) => a.platform === "bilibili" && a.type === "official");
-      if (tw) out.push({ id: `tw:${tw.id}`, platform: "twitch", name: n0.name, nameJp: n0.nameJp, nameEn: n0.nameEn, group: grp, language: n0.lang ? [n0.lang] : undefined });
-      else if (bi && process.env.INCLUDE_BILIBILI === "1") out.push({ id: `bili:${bi.id}`, platform: "bilibili", name: n0.name, nameJp: n0.nameJp, nameEn: n0.nameEn, group: grp, language: n0.lang ? [n0.lang] : undefined });
-      else if (v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++;
+      if (bi && process.env.INCLUDE_BILIBILI === "1") out.push({ id: `bili:${bi.id}`, platform: "bilibili", name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: grp, language: n.lang ? [n.lang] : undefined });
+      else if (!tw && v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++;
       continue;
     }
-    const n = pickName(v.name);
-    out.push({ id: yt.id, name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: v.group_name || groups.get(v.group), language: n.lang ? [n.lang] : undefined });
+    out.push({ id: yt.id, name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: grp, language: n.lang ? [n.lang] : undefined });
   }
   if (handleOnly) console.log(`  vdb: ハンドルのみでチャンネルIDが無い ${handleOnly}件は対象外`);
   return out;
