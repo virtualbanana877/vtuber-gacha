@@ -1,17 +1,18 @@
 import type { VTuber } from "./types";
 import { countryLabel, fmt, groupLabel, type Dict, type Lang } from "./i18n";
 import type { Collected } from "./collection";
+import { PAIRS } from "./pairs";
 
-// ポイントと「図鑑の小さいゴール」の仕組み。
-// ゴールは図鑑(コレクション)の状態から計算でき、達成したら自動でポイントが貯まる(受け取り操作はなし)。
+// ポイントと「図鑑の実績」の仕組み。
+// 実績は図鑑(コレクション)の状態から計算でき、達成したら自動でポイントが貯まる(受け取り操作はなし)。
 // ポイントは、まだ持っていない人だけが出るガチャを引くのに使う。
 const KEY = "vg-points";
 
 export type PointState = { balance: number; claimed: string[] };
 export type Goal = {
   id: string;
-  kind: "total" | "groupHalf" | "groupAll" | "country" | "dup";
-  label: { group?: string; country?: string; n?: number };
+  kind: "total" | "groupHalf" | "groupAll" | "country" | "dup" | "dual" | "groupCountry" | "langSet" | "pair";
+  label: { group?: string; country?: string; n?: number; title?: string; members?: string };
   now: number;
   target: number;
   points: number;
@@ -75,6 +76,58 @@ export function computeGoals(list: VTuber[], col: Record<string, Collected>): Go
       push({ id: `c-${c}-${n}`, kind: "country", label: { country: c, n }, now: Math.min(mine, n), target: n, points: pts });
     }
   }
+  // 括り: 事務所×国(その組み合わせが20人以上いる場合に、そのうち10人)
+  const gcTotal = new Map<string, number>(), gcGot = new Map<string, number>();
+  for (const v of list) {
+    if (!v.group || v.group === "Independent" || !v.country) continue;
+    const k = `${v.group}|${v.country}`;
+    gcTotal.set(k, (gcTotal.get(k) ?? 0) + 1);
+    if (col[v.id]) gcGot.set(k, (gcGot.get(k) ?? 0) + 1);
+  }
+  for (const [k, total] of [...gcTotal.entries()].sort((a, b) => b[1] - a[1])) {
+    if (total < 20) continue;
+    const [g, c] = k.split("|");
+    const mine = gcGot.get(k) ?? 0;
+    push({ id: `gc-${g}-${c}`, kind: "groupCountry", label: { group: g, country: c, n: 10 }, now: Math.min(mine, 10), target: 10, points: 30 });
+  }
+  // 括り: 同じ人をYouTube版とTwitch版の両方で引く。
+  // 同一人物の判定は名前(名前/英語名/日本語名を正規化したもの)の一致による。同名の別人では誤判定がありうる。
+  const norm = (s?: string) => (s ?? "").toLowerCase().replace(/\s+/g, "");
+  const byName = new Map<string, { yt?: string; tw?: string }>();
+  for (const v of list) {
+    const plat = v.platform ?? "youtube";
+    for (const nm of [v.name, v.nameJp, v.nameEn]) {
+      const k = norm(nm);
+      if (!k) continue;
+      const e = byName.get(k) ?? {};
+      if (plat === "twitch") e.tw ??= v.id; else e.yt ??= v.id;
+      byName.set(k, e);
+    }
+  }
+  const pairByYt = new Map<string, string>();
+  for (const e of byName.values()) if (e.yt && e.tw) pairByYt.set(e.yt, e.tw);
+  const dualGot = [...pairByYt.entries()].filter(([yt, tw]) => col[yt] && col[tw]).length;
+  for (const [n, pts] of [[1, 30], [5, 80], [15, 150]] as const) {
+    push({ id: `dual-${n}`, kind: "dual", label: { n }, now: Math.min(dualGot, n), target: n, points: pts });
+  }
+  // 括り: 言語セット(登録数が多い日本語・英語・中国語を各10人)
+  const byId = new Map(list.map((v) => [v.id, v]));
+  const langCounts = ["jp", "en", "cn"].map((l) =>
+    Object.keys(col).filter((id) => byId.get(id)?.language?.includes(l)).length
+  );
+  const langNow = Math.min(...langCounts.map((c) => Math.min(c, 10)));
+  push({ id: "langset-10", kind: "langSet", label: { n: 10 }, now: langNow, target: 10, points: 50 });
+  // カップリング: lib/pairs.ts の定義リスト。全員集めると解除。
+  // 登録名はチャンネル名由来で「鷹嶺ルイ - holoX -」のような飾りが付くことがあるため、飾りを落とした形でも照合する
+  const base = (s?: string) => (s ?? "").split(/\s*[-‐–—]\s+/)[0].split(/\s*[/／]\s*/)[0].split("【")[0].split(/\s+@/)[0].trim();
+  for (const p of PAIRS) {
+    const memberGot = p.members.map((m) => {
+      const k = norm(m);
+      const hit = list.find((v) => [v.name, v.nameJp, v.nameEn].some((nm) => norm(nm) === k || norm(base(nm)) === k));
+      return hit ? !!col[hit.id] : false;
+    });
+    push({ id: `pair-${p.id}`, kind: "pair", label: { title: p.title, members: p.members.length <= 4 ? p.members.join(" × ") : `${p.members.length}人` }, now: memberGot.filter(Boolean).length, target: p.members.length, points: p.points ?? 40 });
+  }
   return goals;
 }
 
@@ -98,11 +151,15 @@ export function spend(points: number): PointState | null {
   return save(state);
 }
 
-// ゴールの表示名(実績ページと、達成時のお知らせで共用)
+// 実績の表示名(実績ページと、達成時のお知らせで共用)
 export function goalText(g: Goal, t: Dict, lang: Lang): string {
   return g.kind === "total" ? fmt(t.goalTotal, { n: g.target })
     : g.kind === "dup" ? fmt(t.goalDup, { n: g.target })
     : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
     : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
+    : g.kind === "dual" ? fmt(t.goalDual, { n: g.target })
+    : g.kind === "groupCountry" ? fmt(t.goalGroupCountry, { group: groupLabel(g.label.group, lang), country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target })
+    : g.kind === "langSet" ? fmt(t.goalLangSet, { n: g.target })
+    : g.kind === "pair" ? `${g.label.title ?? ""}（${g.label.members ?? ""}）`
     : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
 }
