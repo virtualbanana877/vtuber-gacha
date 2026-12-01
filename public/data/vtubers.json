@@ -26942,6 +26942,19 @@
   "country": "TW"
  },
  {
+  "id": "UCFszEWTHtaS-LT-JPBnDMlA",
+  "name": "Nimu Ch.",
+  "nameEn": "Nimu Spacecat",
+  "channelUrl": "https://www.youtube.com/channel/UCFszEWTHtaS-LT-JPBnDMlA",
+  "thumbnail": "https://yt3.ggpht.com/h807dGnmeJV5l8FbAxOXS-oIMw6ia5HEmrptw1O8EkQfJjI5hC6Xh7GvQtkCD3ifpT7kGSmR=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 1450000,
+  "group": "Twitch Independents",
+  "sources": [
+   "1b"
+  ],
+  "isActive": true
+ },
+ {
   "id": "UCFtlE9whDK6dUPKuZxmxKFw",
   "name": "YohoStage",
   "channelUrl": "https://www.youtube.com/channel/UCFtlE9whDK6dUPKuZxmxKFw",
@@ -50456,6 +50469,19 @@
   "country": "TW"
  },
  {
+  "id": "UCU0AkuwxpdQYS2C7hm9DwJA",
+  "name": "Romolla Ch.",
+  "nameEn": "Romolla Ch.",
+  "channelUrl": "https://www.youtube.com/channel/UCU0AkuwxpdQYS2C7hm9DwJA",
+  "thumbnail": "https://yt3.ggpht.com/983iqaL6MsucHrciFsdWZ9GDnOfV2n0Adj1upZYS17YR6O-cEVC-Te-IN2MGom365v_DmBet=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 22900,
+  "group": "Twitch Independents",
+  "sources": [
+   "1b"
+  ],
+  "isActive": true
+ },
+ {
   "id": "UCU0zun8U7X-d45G0xt4KsiQ",
   "name": "陽向ここみ",
   "nameJp": "陽向ここみ",
@@ -51834,6 +51860,19 @@
   ],
   "isActive": true,
   "country": "JP"
+ },
+ {
+  "id": "UCV-9dgtVXHmqvzY9qdvoGYA",
+  "name": "Lua Asuka Ch. 飛鳥瑠藍【kawaii】",
+  "nameEn": "Lua Asuka",
+  "channelUrl": "https://www.youtube.com/channel/UCV-9dgtVXHmqvzY9qdvoGYA",
+  "thumbnail": "https://yt3.ggpht.com/HWrV8pRWAY2D_O6EAGM03un2zeupQKs6dR86GF-dLkdhDrjoQ-oJcH1N7X7MpXRrOBNRC9NZew=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 25000,
+  "group": "Production Kawaii",
+  "sources": [
+   "1b"
+  ],
+  "isActive": true
  },
  {
   "id": "UCV-G2es-TfZJ13eG5-Y0htA",
@@ -73651,6 +73690,20 @@
   "isActive": false
  },
  {
+  "id": "UChcvcwCe4nlOsqLvkMVVvNg",
+  "name": "猫舐つな",
+  "nameEn": "NEKONAME TUNA",
+  "channelUrl": "https://www.youtube.com/channel/UChcvcwCe4nlOsqLvkMVVvNg",
+  "thumbnail": "https://yt3.ggpht.com/ytc/AMLnZu8P8QY_nYKmYh30p-RERnMat4Y36yLAxIGNhn8D=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 23800,
+  "group": "Independent",
+  "sources": [
+   "1b"
+  ],
+  "isActive": true,
+  "country": "JP"
+ },
+ {
   "id": "UChdY64fJb14Nfnbs8EGdQig",
   "name": "叢雲カゲツ / Murakumo Kagetsu【にじさんじ】",
   "nameEn": "Murakumo Kagetsu",
@@ -82392,6 +82445,19 @@
   ],
   "isActive": true,
   "country": "TW"
+ },
+ {
+  "id": "UCnBDyZSm1S2UFwgzCyIbCQg",
+  "name": "EDMS",
+  "nameEn": "EDMS",
+  "channelUrl": "https://www.youtube.com/channel/UCnBDyZSm1S2UFwgzCyIbCQg",
+  "thumbnail": "https://yt3.ggpht.com/_CQa-3w9Ynd83CpNcWJWtsgj1QVIZot5r5FgHm4vkBxg5HUUsSA_OA4qoYsB9g_uzl5WEZ5E8g=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 335000,
+  "group": "Independent",
+  "sources": [
+   "1b"
+  ],
+  "isActive": true
  },
  {
   "id": "UCnBOUGfsfcD6nUbpdDAwMfw",
