@@ -1,5 +1,6 @@
 {
- "updatedAt": "2026-12-01T04:54:03.330Z",
+ "updatedAt": "2026-12-01T11:14:49.793Z",
+ "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
    "login": "vtuber_inugamirin",
@@ -2511,12 +2512,36 @@
    "followers": 7,
    "lang": "en",
    "checkedAt": "2026-12-01T04:54:03.329Z"
+  },
+  "vtuber_eirlys": {
+   "login": "vtuber_eirlys",
+   "twitchId": "1145408011",
+   "name": "埃莉絲",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/621be42c-527a-488d-8320-5724a5289764-profile_image-300x300.png",
+   "followers": 78,
+   "lang": "zh",
+   "checkedAt": "2026-12-01T11:14:49.666Z"
+  },
+  "vtuber_snowneko": {
+   "login": "vtuber_snowneko",
+   "twitchId": "786346648",
+   "name": "雪魚子",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2356c178-5420-4471-8b54-68403fb3846d-profile_image-300x300.png",
+   "followers": 128,
+   "lang": "zh",
+   "checkedAt": "2026-12-01T11:14:49.729Z"
+  },
+  "virtualgorilla55": {
+   "login": "virtualgorilla55",
+   "twitchId": "470098505",
+   "name": "バーチャルゴリラ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a260ee39-9f3f-46aa-90c2-7e6f9e76f38b-profile_image-300x300.png",
+   "followers": 25010,
+   "lang": "ja",
+   "checkedAt": "2026-12-01T11:14:49.793Z"
   }
  },
  "rejected": [
-  "vtuber_eirlys",
-  "vtuber_snowneko",
-  "virtualgorilla55",
   "vtuberkaiory_mif",
   "vtubersynthx",
   "vtubercream",
@@ -2696,6 +2721,7 @@
   "vtuber_nora",
   "vtubermapleakaikaede",
   "vtubervictoria",
+  "vtuber_jacqueline",
   "vtuber_teresa",
   "vtuberchocolate",
   "vtuber_alejandra",
@@ -2758,7 +2784,6 @@
   "vtuber_jaleen",
   "vtubersandracingiscool",
   "vtuberaudrey",
-  "vtuber_abigail",
   "vtubecat3",
   "vtuberkatie",
   "vtuberkayla",
@@ -2781,6 +2806,7 @@
   "suikujyou",
   "charly_vfighter",
   "shirogumi3",
+  "yuukariland",
   "v_listener",
   "2ndautumn_unt",
   "himiko135",
@@ -2837,28 +2863,26 @@
   "virtual__youtube",
   "ponponpon718",
   "newgordon",
-  "yuukariland",
   "vtube_melon",
   "vtube",
-  "vtube777",
-  "vtubecinema",
   "vtube_studio",
+  "vtubecinema",
+  "vtube777",
   "vtubepanel",
   "vtubelavender",
   "vtubeamoru",
   "vtubeinternetcafe",
-  "vtuber_jacqueline",
   "vtubevolt",
   "vtubemadori",
   "vtube_reina",
   "vtubelight",
   "vtube_beauty",
   "virtualyoutube",
-  "virtual_youtube",
-  "virtualyoutuberkizunaai",
-  "virtual_youtuber_minaka",
+  "viralyoutuber999",
   "virtual_utuber",
   "virtualyoutuber",
-  "viralyoutuber999"
+  "virtual_youtube",
+  "virtualyoutuberkizunaai",
+  "virtual_youtuber_minaka"
  ]
 }
