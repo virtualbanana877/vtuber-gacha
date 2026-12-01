@@ -224,7 +224,7 @@ for (const [id, parts] of merged) {
     id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),
     channelUrl: `https://www.youtube.com/channel/${id}`,
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
-    group: !g || /^indep/i.test(g) ? "Independent" : g,
+    group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
     language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
     country,
     ...(ovr[id] ?? {}),

@@ -208,9 +208,9 @@ export function langName(code: string, ui: Lang): string {
   try { return new Intl.DisplayNames([uiLocale(ui)], { type: "language" }).of(LCODE[code] ?? code) ?? code.toUpperCase(); } catch { return code.toUpperCase(); }
 }
 
-// 所属の表示名。データ上の "Independent" は、言語ごとに読み替える(日本語は「個人勢」)
+// 所属の表示名。データ上の "Independent" 系の表記は、言語ごとに読み替える(日本語は「個人勢」)
 const INDIE_LABEL: Record<Lang, string> = { ja: "個人勢", en: "Independent", ko: "개인세", zh: "個人勢" };
 export function groupLabel(group: string | undefined, ui: Lang): string {
   if (!group) return "";
-  return group === "Independent" ? INDIE_LABEL[ui] : group;
+  return /independent/i.test(group) ? INDIE_LABEL[ui] : group;
 }

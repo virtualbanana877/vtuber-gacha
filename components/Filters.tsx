@@ -11,15 +11,26 @@ export default function FilterPanel({ list, value, onChange, count }: {
   list: VTuber[]; value: Filters; onChange: (f: Filters) => void; count: number;
 }) {
   const { t, lang } = useLang();
-  const groups = useMemo(() => groupStats(list).filter(([, n]) => n >= MIN_GROUP).map(([g]) => g), [list]);
+  // 事務所の選択肢は、選んだ国の中にあるものだけに絞る(国と事務所を連動させる)
+  const groups = useMemo(() => {
+    const sub = value.countries.length ? list.filter((v) => value.countries.includes(v.country ?? "")) : list;
+    return groupStats(sub).filter(([, n]) => n >= MIN_GROUP).map(([g]) => g);
+  }, [list, value.countries]);
   const langs = useMemo(() => Array.from(new Set(list.flatMap((v) => v.language ?? []))), [list]);
   const countries = useMemo(() => countryStats(list), [list]);
   const hasSubs = useMemo(() => list.some((v) => v.subscriberCount != null), [list]);
   const set = (p: Partial<Filters>) => onChange({ ...value, ...p });
+  // 国を変えたとき、その国にいない事務所が選ばれたままなら解除する
+  const withCountries = (next: string[]) => {
+    const sub = next.length ? list.filter((v) => next.includes(v.country ?? "")) : list;
+    const gs = new Set(groupStats(sub).filter(([, n]) => n >= MIN_GROUP).map(([g]) => g));
+    const keep = !value.group || value.group === INDIE || value.group === OTHER || gs.has(value.group);
+    set({ countries: next, ...(keep ? {} : { group: "" }) });
+  };
   const toggle = (code: string) => {
     const s = new Set(value.countries);
     if (s.has(code)) s.delete(code); else s.add(code);
-    set({ countries: Array.from(s) });
+    withCountries(Array.from(s));
   };
   return (
     <details className="rounded-2xl border border-[#2a2a38] px-4 py-3">
@@ -28,7 +39,7 @@ export default function FilterPanel({ list, value, onChange, count }: {
         <fieldset className="grid gap-1 text-xs text-[#b4b4c6]">
           <legend className="mb-1">{t.country}</legend>
           <label className="flex min-h-[40px] items-center gap-2 text-sm text-white">
-            <input type="checkbox" checked={!value.countries.length} onChange={() => set({ countries: [] })} />
+            <input type="checkbox" checked={!value.countries.length} onChange={() => withCountries([])} />
             {t.countryAll}
           </label>
           <div className="max-h-48 overflow-auto rounded-xl border border-[#2a2a38] px-3">
