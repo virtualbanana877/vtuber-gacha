@@ -145,7 +145,7 @@ async function loadYoutube() {
   const f = new URL("./sources/discovered.json", import.meta.url);
   if (!existsSync(f)) throw new Error("未実行です(node scripts/discover-youtube.mjs で作成できます)");
   const { accepted = {} } = JSON.parse(readFileSync(f, "utf-8"));
-  const limit = Date.now() - 180 * 86400000;
+  const limit = Date.now() - 730 * 86400000; // 最終投稿が2年以上前なら「活動中ではない」扱い(緩めに判定する方針)
   return Object.values(accepted).map((r) => ({
     id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount, language: r.language, country: r.country,
     isActive: !r.checkedAt ? undefined : r.lastUpload ? Date.parse(r.lastUpload) > limit : false, // 未確認は不明のまま(活動中扱い)
