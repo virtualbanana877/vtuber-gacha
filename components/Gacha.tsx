@@ -5,21 +5,22 @@ import { motion } from "framer-motion";
 import type { VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
-import { fmt } from "@/lib/i18n";
+import { fmt, groupLabel } from "@/lib/i18n";
 import { addToCollection, loadCollection } from "@/lib/collection";
+import { checkAndGrant, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
 import CountryPicker from "./CountryPicker";
 import { LangSwitch, useLang } from "./LangProvider";
 
 const COUNTRY_KEY = "vg-countries";
-type Phase = "idle" | "shake" | "open" | "result";
+type Phase = "idle" | "shake" | "open" | "result" | "ten";
 
 const float = { y: [0, -6, 0], transition: { repeat: Infinity, duration: 3, ease: "easeInOut" } };
 const shake = { rotate: [-7, 7, -7, 7, -3, 0], transition: { duration: 1.2 } };
 
 export default function Gacha({ initialId }: { initialId?: string }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [needPick, setNeedPick] = useState(false);
   const [list, setList] = useState<VTuber[]>([]);
   const [error, setError] = useState(false);
@@ -28,6 +29,15 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [daily, setDaily] = useState(false);
   const [collectedCount, setCollectedCount] = useState(0);
+  const [pts, setPts] = useState(0);
+  const [notice, setNotice] = useState("");
+  const [ten, setTen] = useState<VTuber[]>([]);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flash = (msg: string) => {
+    setNotice(msg);
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(""), 5000);
+  };
   const pool = useMemo(() => filterList(list, filters), [list, filters]);
   const cstats = useMemo(() => countryStats(list), [list]);
 
@@ -50,9 +60,22 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   useEffect(() => {
     setCollectedCount(Object.keys(loadCollection()).length);
+    setPts(loadPoints().balance);
   }, []);
 
-  const collect = (v: VTuber) => setCollectedCount(Object.keys(addToCollection(v)).length);
+  // ゴール達成チェック。達成していたらポイントを加算して知らせる
+  const grantCheck = (fullList: VTuber[]) => {
+    if (!fullList.length) return;
+    const { state, granted } = checkAndGrant(fullList, loadCollection());
+    setPts(state.balance);
+    if (granted.length) flash(fmt(t.goalPopup, { n: granted.reduce((s, g) => s + g.points, 0) }));
+  };
+
+  const collect = (v: VTuber) => {
+    const col = addToCollection(v);
+    setCollectedCount(Object.keys(col).length);
+    grantCheck(list);
+  };
 
   const show = (v: VTuber, isDaily = false) => {
     timers.current.forEach(clearTimeout);
@@ -68,6 +91,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       .then((r) => r.json())
       .then((d: VTuber[]) => {
         setList(d);
+        const { state } = checkAndGrant(d, loadCollection());
+        setPts(state.balance);
         const hit = initialId ? d.find((v) => v.id === initialId) : undefined;
         if (hit) { setCurrent(hit); setPhase("result"); }
       })
@@ -77,11 +102,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const busy = phase === "shake" || phase === "open";
 
-  const roll = () => {
-    if (!pool.length || busy) return;
-    const others = pool.filter((v) => v.id !== current?.id);
-    const cand = others.length ? others : pool;
-    const next = cand[Math.floor(Math.random() * cand.length)];
+  const startRoll = (next: VTuber) => {
     setDaily(false);
     setCurrent(null);
     setPhase("shake");
@@ -95,6 +116,54 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     ];
   };
 
+  const roll = () => {
+    if (!pool.length || busy) return;
+    const others = pool.filter((v) => v.id !== current?.id);
+    const cand = others.length ? others : pool;
+    startRoll(cand[Math.floor(Math.random() * cand.length)]);
+  };
+
+  const pickN = (src: VTuber[], n: number) => {
+    const arr = [...src];
+    const out: VTuber[] = [];
+    while (arr.length && out.length < n) out.push(arr.splice(Math.floor(Math.random() * arr.length), 1)[0]);
+    return out;
+  };
+
+  const finishTen = (res: VTuber[]) => {
+    setDaily(false);
+    res.forEach((v) => addToCollection(v));
+    setCollectedCount(Object.keys(loadCollection()).length);
+    grantCheck(list);
+    setTen(res);
+    setPhase("ten");
+    window.history.replaceState(null, "", window.location.pathname);
+  };
+
+  const rollTen = () => { if (!busy && pool.length) finishTen(pickN(pool, 10)); };
+
+  // ポイントを払って、まだ持っていない人だけを引く
+  const rollNew = (tenPull: boolean) => {
+    if (busy || !pool.length) return;
+    const col = loadCollection();
+    const fresh = pool.filter((v) => !col[v.id]);
+    if (!fresh.length) { flash(t.noNewLeft); return; }
+    const after = spend(tenPull ? COST_NEW_TEN : COST_NEW_ONE);
+    if (!after) { flash(t.notEnoughPts); return; }
+    setPts(after.balance);
+    if (tenPull) finishTen(pickN(fresh, 10));
+    else startRoll(fresh[Math.floor(Math.random() * fresh.length)]);
+  };
+
+  // 10連の結果から1人をカードで見るだけ(図鑑には数えない)
+  const view = (v: VTuber) => {
+    timers.current.forEach(clearTimeout);
+    setDaily(false);
+    setCurrent(v);
+    setPhase("result");
+    window.history.replaceState(null, "", `?id=${v.id}`);
+  };
+
   const share = () => {
     if (!current) return;
     const text = fmt(daily ? t.shareDaily : t.shareRoll, { name: current.name });
@@ -104,7 +173,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     );
   };
 
-  const showCapsule = phase !== "result";
+  const showCapsule = phase !== "result" && phase !== "ten";
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center px-6 pb-8 pt-12">
@@ -152,6 +221,20 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             <HoloCard v={current} />
           </motion.div>
         )}
+
+        {phase === "ten" && (
+          <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pr-1">
+            {ten.map((v) => (
+              <button key={v.id} onClick={() => view(v)} className="flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
+                {v.thumbnail && <img src={v.thumbnail} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-bold">{v.name}</span>
+                  <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <p className="mt-2 h-5 text-sm text-[#b4b4c6]">
@@ -178,6 +261,22 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.daily}
         </button>
+        <button onClick={rollTen} disabled={busy || !pool.length}
+          className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
+          {t.tenPull}
+        </button>
+        <p className="pt-1 text-center text-sm text-[#b4b4c6]">
+          {t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: pts })}</span>
+        </p>
+        <button onClick={() => rollNew(false)} disabled={busy || !pool.length}
+          className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
+          {fmt(t.newOne, { n: COST_NEW_ONE })}
+        </button>
+        <button onClick={() => rollNew(true)} disabled={busy || !pool.length}
+          className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
+          {fmt(t.newTen, { n: COST_NEW_TEN })}
+        </button>
+        {notice && <p className="text-center text-sm font-bold text-amber-300" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
         <Link href="/collection" className="flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
           {t.zukan}{list.length ? ` (${collectedCount}/${list.length})` : ""}

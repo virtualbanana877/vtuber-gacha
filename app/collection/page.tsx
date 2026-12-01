@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
+import { checkAndGrant, type Goal } from "@/lib/points";
 import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
@@ -19,14 +20,30 @@ export default function CollectionPage() {
   const [sort, setSort] = useState<Sort>("recent");
   const [showMissing, setShowMissing] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  const [goals, setGoals] = useState<Goal[]>([]);
+  const [ptsBalance, setPtsBalance] = useState(0);
 
   useEffect(() => {
-    setCol(loadCollection());
+    const c = loadCollection();
+    setCol(c);
     fetch("/data/vtubers.json")
       .then((r) => r.json())
-      .then((d: VTuber[]) => setList(d))
+      .then((d: VTuber[]) => {
+        setList(d);
+        const { state, goals: gs } = checkAndGrant(d, c);
+        setPtsBalance(state.balance);
+        // 未達成(進み具合の大きい順)を先に、達成済みを後ろに並べる
+        setGoals([...gs].sort((a, b) => Number(a.done) - Number(b.done) || (b.now / b.target) - (a.now / a.target)));
+      })
       .catch(() => setError(true));
   }, []);
+
+  const goalText = (g: Goal) =>
+    g.kind === "total" ? fmt(t.goalTotal, { n: g.target })
+    : g.kind === "dup" ? fmt(t.goalDup, { n: g.target })
+    : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
+    : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
+    : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
 
   const rows = useMemo<Row[]>(() => {
     const query = q.trim().toLowerCase();
@@ -61,6 +78,28 @@ export default function CollectionPage() {
         <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${pct}%` }} />
       </div>
       <p className="mt-1.5 text-xs text-[#9a9aae]">{pct}%</p>
+
+      {goals.length > 0 && (
+        <section className="mt-6">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-base font-black">{t.goalsTitle}</h2>
+            <p className="text-sm text-[#b4b4c6]">{t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: ptsBalance })}</span></p>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {goals.map((g) => (
+              <li key={g.id} className="rounded-xl border border-[#2c2c3e] bg-white/5 px-3 py-2">
+                <div className="flex items-center justify-between gap-2 text-sm">
+                  <span className={g.done ? "font-bold text-amber-300" : ""}>{g.done ? "✓ " : ""}{goalText(g)}</span>
+                  <span className="shrink-0 text-xs text-[#9a9aae]">{g.now}/{g.target} ・ +{g.points}pt</span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-white/10">
+                  <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${Math.min(100, (g.now / g.target) * 100)}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <input
         value={q}

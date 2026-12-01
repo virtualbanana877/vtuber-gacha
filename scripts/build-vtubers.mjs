@@ -156,8 +156,8 @@ async function loadSubmissions() {
 const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions]];
 const PRI = { // 項目ごとの優先順位
   name: ["youtube", "ytt", "submission", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
-  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
-  subscriberCount: ["holodex", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
+  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["ytt", "holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
+  subscriberCount: ["holodex", "ytt", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
 };
 
 const merged = new Map(); // channelId -> { source: partial }
@@ -181,11 +181,15 @@ if (!merged.size) throw new Error("どのソースからも取得できません
 let videoCounts = {};
 try {
   const d = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
-  const { countries = {}, titles = {}, videoLangs = {} } = d;
+  const { countries = {}, titles = {}, videoLangs = {}, photos = {}, subs = {} } = d;
   videoCounts = d.videoCounts ?? {};
   for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
-  // 名前は、YouTube上の正式なチャンネル名をそのまま優先して使う
-  for (const [id, t] of Object.entries(titles)) if (t && merged.has(id)) merged.get(id).ytt = { id, name: t };
+  // YouTube上の現在の情報(正式なチャンネル名・アイコン画像・登録者数)を "ytt" として使う。名前と画像は鮮度優先
+  const ytt = new Map();
+  for (const [id, t] of Object.entries(titles)) if (t && merged.has(id)) ytt.set(id, { id, name: t });
+  for (const [id, p] of Object.entries(photos)) if (p && merged.has(id)) { const o = ytt.get(id) ?? { id }; o.thumbnail = p; ytt.set(id, o); }
+  for (const [id, s] of Object.entries(subs)) if (s !== "" && s != null && merged.has(id)) { const o = ytt.get(id) ?? { id }; o.subscriberCount = Number(s); ytt.set(id, o); }
+  for (const [id, o] of ytt) merged.get(id).ytt = o;
   // 動画の音声言語に地域が含まれていれば、それを国の推定に使う(zh-TW→TW など)
   for (const [id, l] of Object.entries(videoLangs)) { const cc = videoLangCountry(l); if (cc && merged.has(id)) merged.get(id).ytv = { id, country: cc }; }
 } catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
