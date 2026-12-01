@@ -28,6 +28,13 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/discover-youtube.mjs --slice=quarter --crawl
 
+      - name: 候補を探す (Twitch API)
+        continue-on-error: true # 鍵が未設定ならスクリプト側でスキップする
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: node scripts/discover-twitch.mjs
+
       - name: データを統合する
         env:
           HOLODEX_API_KEY: ${{ secrets.HOLODEX_API_KEY }}
@@ -37,6 +44,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data scripts/sources/discovered.json
+          git add public/data scripts/sources
           git diff --cached --quiet || git commit -m "chore: データ更新 $(date -u +%F)"
-          git push
+          # 実行中に /submit からの自動コミットなどが先に入ると push が弾かれるので、取り直してから push する(最大3回)
+          for i in 1 2 3; do
+            if ! git pull --rebase origin main; then git rebase --abort || true; echo "リモートの取り込みで競合しました。次の定期実行で再試行されます"; exit 1; fi
+            if git push; then exit 0; fi
+            echo "push が競合しました。取り直して再試行します ($i/3)"
+            sleep 5
+          done
+          echo "push に失敗しました"
+          exit 1
