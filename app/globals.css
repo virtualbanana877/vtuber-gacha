@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { background: #08080c; color: #fff; font-family: var(--font-zen), sans-serif; -webkit-tap-highlight-color: transparent; }
+.holo-border { background: conic-gradient(from 200deg, #5ff2ff, #ff5fd2, #fff, #5ff2ff); }
+.holo-shine { background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%; animation: shine 3.2s linear infinite; mix-blend-mode: overlay; }
+@keyframes shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .holo-shine { animation: none; } }
+button:focus-visible, a:focus-visible { outline: 2px solid #5ff2ff; outline-offset: 3px; }
