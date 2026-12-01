@@ -1,4 +1,5 @@
 import type { VTuber } from "./types";
+import { countryLabel, fmt, groupLabel, type Dict, type Lang } from "./i18n";
 import type { Collected } from "./collection";
 
 // ポイントと「図鑑の小さいゴール」の仕組み。
@@ -95,4 +96,13 @@ export function spend(points: number): PointState | null {
   if (state.balance < points) return null;
   state.balance -= points;
   return save(state);
+}
+
+// ゴールの表示名(実績ページと、達成時のお知らせで共用)
+export function goalText(g: Goal, t: Dict, lang: Lang): string {
+  return g.kind === "total" ? fmt(t.goalTotal, { n: g.target })
+    : g.kind === "dup" ? fmt(t.goalDup, { n: g.target })
+    : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
+    : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
+    : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
 }

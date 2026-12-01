@@ -7,7 +7,7 @@ import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addToCollection, loadCollection } from "@/lib/collection";
-import { checkAndGrant, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
+import { checkAndGrant, goalText, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
 import CountryPicker from "./CountryPicker";
@@ -78,7 +78,12 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     if (!fullList.length) return;
     const { state, granted } = checkAndGrant(fullList, loadCollection());
     setPts(state.balance);
-    if (granted.length) flash(fmt(t.goalPopup, { n: granted.reduce((s, g) => s + g.points, 0) }));
+    if (granted.length) {
+      const head = fmt(t.goalPopup, { n: granted.reduce((s, g) => s + g.points, 0) });
+      const names = granted.slice(0, 3).map((g) => `「${goalText(g, t, lang)}」`);
+      if (granted.length > 3) names.push(fmt(t.goalMore, { n: granted.length - 3 }));
+      flash([head, ...names].join("\n"));
+    }
   };
 
   const collect = (v: VTuber) => {
@@ -302,7 +307,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
           {fmt(t.newTen, { n: COST_NEW_TEN })}
         </button>
-        {notice && <p className="text-center text-sm font-bold text-amber-300" aria-live="polite">{notice}</p>}
+        {notice && <p className="whitespace-pre-line text-center text-sm font-bold leading-relaxed text-amber-300" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
         <Link href="/collection" className="flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
           {t.zukan}{list.length ? ` (${collectedCount}/${list.length})` : ""}

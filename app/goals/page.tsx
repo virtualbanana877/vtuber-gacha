@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection } from "@/lib/collection";
-import { checkAndGrant, type Goal } from "@/lib/points";
+import { checkAndGrant, goalText, type Goal } from "@/lib/points";
 import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
@@ -26,12 +26,6 @@ export default function GoalsPage() {
       .catch(() => setError(true));
   }, []);
 
-  const goalText = (g: Goal) =>
-    g.kind === "total" ? fmt(t.goalTotal, { n: g.target })
-    : g.kind === "dup" ? fmt(t.goalDup, { n: g.target })
-    : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
-    : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
-    : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
@@ -53,7 +47,7 @@ export default function GoalsPage() {
         {goals.map((g) => (
           <li key={g.id} className="rounded-xl border border-[#2c2c3e] bg-white/5 px-3 py-2">
             <div className="flex items-center justify-between gap-2 text-sm">
-              <span className={g.done ? "font-bold text-amber-300" : ""}>{g.done ? "✓ " : ""}{goalText(g)}</span>
+              <span className={g.done ? "font-bold text-amber-300" : ""}>{g.done ? "✓ " : ""}{goalText(g, t, lang)}</span>
               <span className="shrink-0 text-xs text-[#9a9aae]">{g.now}/{g.target} ・ +{g.points}pt</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-white/10">
