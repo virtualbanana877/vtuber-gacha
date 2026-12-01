@@ -17,7 +17,7 @@ const ja = {
   shareRoll: "運命のVtuber「{name}」に出会ったよ！ #Vtuberガチャ",
   shareDaily: "今日の運命のVtuberは「{name}」！ #Vtuberガチャ",
   filtersTitle: "絞り込み(対象 {n}人)",
-  group: "事務所", any: "指定なし", indie: "Independent(個人・無所属)", otherGroups: "その他の事務所",
+  group: "事務所", any: "指定なし", indie: "個人勢", otherGroups: "その他の事務所",
   language: "言語", subs: "登録者数", activeOnly: "活動中のみ", reset: "条件をリセット",
   country: "国", countryAll: "すべての国", countryUnknown: "不明",
   history: "履歴", historyTitle: "履歴({n})", unofficial: "非公式アプリです。", aboutLink: "出典・免責",
@@ -35,6 +35,7 @@ const ja = {
   submitInvalid: "チャンネルのURLとして読み取れませんでした。@ハンドルのURLか、/channel/UC... のURLを貼ってください。",
   submitError: "うまくいきませんでした。時間をおいてもう一度試してください。",
   submitNotConfigured: "まだ投稿の受け付け設定が終わっていません。管理者の設定が必要です。",
+  submitPrivacy: "投稿されたチャンネルの公開情報(名前・アイコン・登録者数など)は、このアプリのデータとして公開されます。",
   dbLink: "登録されているVtuberを調べる", dbTitle: "登録Vtuberを調べる",
   dbDesc: "このアプリに登録されているVtuberを、名前で探せます。自分が登録されているかの確認にもどうぞ。",
   dbCount: "{n}人が登録されています", dbFound: "{n}件見つかりました",
@@ -76,6 +77,7 @@ const en: Dict = {
   submitInvalid: "Couldn't read that as a channel URL. Paste an @handle URL or a /channel/UC... URL.",
   submitError: "Something went wrong. Please try again later.",
   submitNotConfigured: "Submissions are not set up yet. The site admin needs to configure it.",
+  submitPrivacy: "The channel's public info (name, icon, subscriber count, etc.) will be published as part of this app's data.",
   dbLink: "Check registered VTubers", dbTitle: "Check registered VTubers",
   dbDesc: "Search VTubers registered in this app by name. You can also check whether you are registered yourself.",
   dbCount: "{n} VTubers registered", dbFound: "{n} found",
@@ -116,6 +118,7 @@ const ko: Dict = {
   submitInvalid: "채널 URL로 읽지 못했어요. @핸들 URL이나 /channel/UC... URL을 붙여 넣어 주세요.",
   submitError: "잘되지 않았어요. 잠시 후 다시 시도해 주세요.",
   submitNotConfigured: "아직 접수 설정이 끝나지 않았어요. 관리자 설정이 필요해요.",
+  submitPrivacy: "알려주신 채널의 공개 정보(이름, 아이콘, 구독자 수 등)는 이 앱의 데이터로 공개돼요.",
   dbLink: "등록된 버튜버 확인하기", dbTitle: "등록된 버튜버 확인하기",
   dbDesc: "이 앱에 등록된 버튜버를 이름으로 찾을 수 있어요. 본인이 등록되어 있는지도 확인할 수 있어요.",
   dbCount: "{n}명이 등록되어 있어요", dbFound: "{n}명 찾았어요",
@@ -156,6 +159,7 @@ const zh: Dict = {
   submitInvalid: "無法辨識為頻道網址。請貼上 @帳號網址或 /channel/UC... 網址。",
   submitError: "發生問題，請稍後再試。",
   submitNotConfigured: "尚未完成投稿設定，需要管理員先設定。",
+  submitPrivacy: "投稿頻道的公開資訊（名稱、圖示、訂閱人數等）將作為本應用程式的資料公開。",
   dbLink: "查詢已註冊的 VTuber", dbTitle: "查詢已註冊的 VTuber",
   dbDesc: "可以用名字搜尋已註冊在本應用程式的 VTuber，也可以確認自己是否已註冊。",
   dbCount: "已註冊 {n} 人", dbFound: "找到 {n} 筆",
@@ -202,4 +206,11 @@ export function countryLabel(code: string, ui: Lang, unknown: string): string {
 const LCODE: Record<string, string> = { jp: "ja", cn: "zh", kr: "ko" };
 export function langName(code: string, ui: Lang): string {
   try { return new Intl.DisplayNames([uiLocale(ui)], { type: "language" }).of(LCODE[code] ?? code) ?? code.toUpperCase(); } catch { return code.toUpperCase(); }
+}
+
+// 所属の表示名。データ上の "Independent" は、言語ごとに読み替える(日本語は「個人勢」)
+const INDIE_LABEL: Record<Lang, string> = { ja: "個人勢", en: "Independent", ko: "개인세", zh: "個人勢" };
+export function groupLabel(group: string | undefined, ui: Lang): string {
+  if (!group) return "";
+  return group === "Independent" ? INDIE_LABEL[ui] : group;
 }

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
-import { countryLabel, fmt } from "@/lib/i18n";
+import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
@@ -111,7 +111,7 @@ export default function VtubersPage() {
             </div>
             <div className="p-2">
               <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
-              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{v.group ?? ""}</p>
+              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}</p>
               <p className="truncate text-[10px] text-[#9a9aae]">
                 {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}

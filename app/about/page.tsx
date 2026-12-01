@@ -28,12 +28,14 @@ export default function About() {
         <li>Holodex(holodex.net)</li>
         <li>Taiwan VTuber Tracking Data(TaiwanVtuberData)</li>
         <li>YouTube Data API(YouTube API Services)</li>
+        <li>VTuber 1B Elements: Live Chat Statistics(Kaggle で公開されているデータセット、作成者: uetchy)</li>
+        <li>利用者からの投稿(「いないVtuberを教える」から寄せられたチャンネル情報)</li>
       </ul>
-      <p className="mt-3">名前、事務所、言語、登録者数、サムネイルなどは、これらの公開情報を自動で集めて統合したもので、項目によって取得元が異なります。リンク先は各Vtuberの公式YouTubeチャンネルです。</p>
+      <p className="mt-3">名前、事務所、言語、登録者数、サムネイルなどは、これらの公開情報を自動で集めて統合したもので、項目によって取得元が異なります。リンク先は各Vtuberの公式YouTubeチャンネルです。サムネイル画像の権利は、各チャンネルの運営者に帰属します。</p>
       <p className="mt-3">{date ? `データの取得日は ${date} です(${m!.count.toLocaleString("ja-JP")}人)。登録者数などは、この日時点のものです。` : "登録者数などは、データを取得した時点のものです。"}</p>
 
       <h2 className="mt-8 text-lg font-bold">免責</h2>
-      <p className="mt-2">自動で集めた情報のため、誤りや古い情報を含むことがあります。引退、活動休止、チャンネルの削除が反映されていない場合があります。</p>
+      <p className="mt-2">自動で集めた情報のため、誤りや古い情報を含むことがあります。引退、活動休止、チャンネルの削除が反映されていない場合があります。国の情報には、言語や名前などからの推定も含まれます。利用者からの投稿は自動判定のみで確認しているため、誤って掲載されることもあります。</p>
 
       <h2 className="mt-8 text-lg font-bold">YouTubeの利用規約</h2>
       <p className="mt-2">
@@ -43,7 +45,10 @@ export default function About() {
 
       <h2 className="mt-8 text-lg font-bold">プライバシー</h2>
       <p className="mt-2">
-        このアプリは、結果の履歴(最大20件)と絞り込みの条件を、あなたの端末のブラウザ(localStorage)に保存します。サーバーには送信しません。アカウント登録や、個人情報の入力はありません。YouTube API Servicesを利用していますので、
+        このアプリは、図鑑(引いたVtuberの記録)、絞り込みの条件、言語と国の選択を、あなたの端末のブラウザ(localStorage)に保存します。サーバーには送信しません。アカウント登録や、個人情報の入力はありません。
+      </p>
+      <p className="mt-2">
+        「いないVtuberを教える」から投稿された場合は、対象チャンネルの公開情報(チャンネル名、アイコン、登録者数など)が、このアプリのデータとしてGitHubリポジトリに公開の形で保存されます。投稿時に入力するのはチャンネルのURLだけで、メールアドレスなどの個人情報は集めていません。YouTube API Servicesを利用していますので、
         <a href="https://policies.google.com/privacy" {...ext}>Googleのプライバシーポリシー</a>もご確認ください。
       </p>
 

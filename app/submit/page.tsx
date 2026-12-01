@@ -59,6 +59,7 @@ export default function SubmitPage() {
 
       <h1 className="mt-6 text-xl font-black">{t.submitTitle}</h1>
       <p className="mt-3 text-sm leading-6 text-[#b4b4c6]">{t.submitDesc}</p>
+      <p className="mt-2 text-xs leading-5 text-[#9a9aae]">{t.submitPrivacy}</p>
 
       <input
         value={url}

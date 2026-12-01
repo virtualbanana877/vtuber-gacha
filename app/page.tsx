@@ -15,10 +15,21 @@ export function generateMetadata({ searchParams }: Props): Metadata {
     const v = list.find((x) => x.id === searchParams.id);
     if (!v) return {};
     const title = `運命のVtuberは「${v.name}」`;
+    const desc = [
+      v.group && v.group !== "Independent" ? v.group : "個人勢",
+      v.subscriberCount != null ? `登録者 ${v.subscriberCount.toLocaleString("ja-JP")}人` : undefined,
+      "Vtuberガチャで出会いました",
+    ].filter(Boolean).join(" / ");
+    // シェア画像は大きめのサムネイルにする(YouTubeの画像URLは =s数字 でサイズ指定できる)
+    const ogImg = v.thumbnail ? v.thumbnail.replace(/=s\d+-/, "=s800-") : "/og-default.png";
     return {
       title,
-      openGraph: { title, description: "Vtuberガチャで出会いました", images: v.thumbnail ? [v.thumbnail] : [] },
-      twitter: { card: "summary_large_image", title },
+      description: desc,
+      openGraph: {
+        title, description: desc, type: "website",
+        images: [{ url: ogImg, alt: v.name }],
+      },
+      twitter: { card: "summary_large_image", title, description: desc, images: [ogImg] },
     };
   } catch {
     return {};
