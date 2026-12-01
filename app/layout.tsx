@@ -8,13 +8,13 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://vtuber-gacha-gamma.vercel.app"),
-  title: "Vtuberガチャ",
-  description: "ランダムで運命のVtuberに出会えるガチャ",
+  title: "Vガチャ",
+  description: "ランダムで運命のVに出会えるガチャ",
   openGraph: {
-    title: "Vtuberガチャ",
-    description: "回すたび、知らないVtuberに出会えるガチャ",
+    title: "Vガチャ",
+    description: "回すたび、知らないVに出会えるガチャ",
     type: "website",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "Vtuberガチャ" }],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "Vガチャ" }],
   },
   twitter: {
     card: "summary_large_image",

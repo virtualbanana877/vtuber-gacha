@@ -14,11 +14,11 @@ export function generateMetadata({ searchParams }: Props): Metadata {
     const list: VTuber[] = JSON.parse(fs.readFileSync(file, "utf-8"));
     const v = list.find((x) => x.id === searchParams.id);
     if (!v) return {};
-    const title = `運命のVtuberは「${v.name}」`;
+    const title = `運命のVは「${v.name}」`;
     const desc = [
       v.group && v.group !== "Independent" ? v.group : "個人勢",
       v.subscriberCount != null ? `登録者 ${v.subscriberCount.toLocaleString("ja-JP")}人` : undefined,
-      "Vtuberガチャで出会いました",
+      "Vガチャで出会いました",
     ].filter(Boolean).join(" / ");
     // シェア画像は大きめのサムネイルにする(YouTubeの画像URLは =s数字 でサイズ指定できる)
     const ogImg = v.thumbnail ? v.thumbnail.replace(/=s\d+-/, "=s800-") : "/og";
