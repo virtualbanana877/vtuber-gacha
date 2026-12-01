@@ -7,7 +7,7 @@ const zen = Zen_Kaku_Gothic_New({ weight: ["500", "900"], preload: false, variab
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://vtuber-gacha-gamma.vercel.app"),
   title: "Vtuberガチャ",
   description: "ランダムで運命のVtuberに出会える非公式ガチャ",
   openGraph: {
