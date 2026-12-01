@@ -20,6 +20,7 @@ export default function About() {
   return (
     <main className="mx-auto max-w-md px-6 py-12 text-sm leading-7">
       <h1 className="text-2xl font-black">出典・免責・プライバシー</h1>
+      <p className="mt-3"><Link href="/" className="underline">← ガチャに戻る</Link></p>
       <p className="mt-4">このアプリは非公式のファンサイトです。Vtuber本人、所属事務所、YouTubeとは関係ありません。現在、広告や課金はありません。</p>
 
       <h2 className="mt-8 text-lg font-bold">データの出典</h2>
@@ -28,6 +29,7 @@ export default function About() {
         <li>Holodex(holodex.net)</li>
         <li>Taiwan VTuber Tracking Data(TaiwanVtuberData)</li>
         <li>YouTube Data API(YouTube API Services)</li>
+        <li>Twitch API(探索で見つけたTwitchのVtuberの、アイコン画像とフォロワー数)</li>
         <li>VTuber 1B Elements: Live Chat Statistics(Kaggle で公開されているデータセット、作成者: uetchy)</li>
         <li>利用者からの投稿(「いないVtuberを教える」から寄せられたチャンネル情報)</li>
       </ul>

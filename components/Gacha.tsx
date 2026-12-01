@@ -40,6 +40,16 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
   const pool = useMemo(() => filterList(list, filters), [list, filters]);
   const cstats = useMemo(() => countryStats(list), [list]);
+  // トップの統計ラインと、ピックアップ帯(画像のある人からランダムに18人)
+  const platCounts = useMemo(() => ({
+    yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
+    tw: list.filter((v) => v.platform === "twitch").length,
+  }), [list]);
+  const pickup = useMemo(() => {
+    const arr = list.filter((v) => v.thumbnail);
+    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    return arr.slice(0, 18);
+  }, [list]);
 
   // 選んだ国は端末に保存して、次回からの初期値にする
   const changeFilters = (f: Filters) => {
@@ -184,7 +194,27 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         <LangSwitch />
       </div>
 
-      <div className="relative mt-6 flex h-[470px] w-full items-center justify-center" aria-live="polite">
+      {list.length > 0 && (
+        <div className="mt-5 w-full">
+          <p className="text-center text-xs text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
+            {fmt(t.statsTotal, { n: list.length.toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
+          </p>
+          <p className="mt-3 text-center text-[10px] tracking-[.25em] text-[#6d6d82]" style={{ fontFamily: "var(--font-grotesk)" }}>{t.pickup}</p>
+          <div className="marquee mt-1.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="marquee-track flex w-max gap-3 py-1">
+              {[...pickup, ...pickup].map((v, i) => (
+                <a key={`${v.id}-${i}`} href={v.channelUrl} target="_blank" rel="noopener noreferrer" aria-hidden={i >= pickup.length} tabIndex={i >= pickup.length ? -1 : undefined} className="flex w-14 shrink-0 flex-col items-center gap-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 rounded-full border border-white/15 object-cover" />
+                  <span className="w-full truncate text-center text-[9px] text-[#9a9aae]">{v.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="relative mt-4 flex h-[470px] w-full items-center justify-center" aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (

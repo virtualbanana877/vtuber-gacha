@@ -8,7 +8,7 @@ export const LANGS: { code: Lang; label: string }[] = [
 
 const ja = {
   siteLang: "表示言語",
-  tagline: "カプセルを開けて、運命の1人に出会おう",
+  tagline: "カプセルを開けて、運命の1人に出会おう", statsTotal: "登録Vtuber {n}人", pickup: "ピックアップ",
   searching: "運命のVtuberを探しています...",
   noMatch: "条件に合うVtuberがいません。絞り込みを変えてください",
   loadError: "データを読み込めませんでした。時間をおいて再読み込みしてください。",
@@ -59,7 +59,7 @@ export type Dict = typeof ja;
 
 const en: Dict = {
   siteLang: "Language",
-  tagline: "Open a capsule and meet your destined VTuber",
+  tagline: "Open a capsule and meet your destined VTuber", statsTotal: "{n} VTubers registered", pickup: "Featured",
   searching: "Finding your destined VTuber...",
   noMatch: "No VTubers match. Try changing the filters.",
   loadError: "Couldn't load the data. Please reload later.",
@@ -109,7 +109,7 @@ const en: Dict = {
 
 const ko: Dict = {
   siteLang: "언어",
-  tagline: "캡슐을 열어 운명의 버튜버를 만나보세요",
+  tagline: "캡슐을 열어 운명의 버튜버를 만나보세요", statsTotal: "등록 버튜버 {n}명", pickup: "픽업",
   searching: "운명의 버튜버를 찾고 있어요...",
   noMatch: "조건에 맞는 버튜버가 없어요. 필터를 바꿔 보세요.",
   loadError: "데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.",
@@ -159,7 +159,7 @@ const ko: Dict = {
 
 const zh: Dict = {
   siteLang: "介面語言",
-  tagline: "打開膠囊，遇見命運中的 VTuber",
+  tagline: "打開膠囊，遇見命運中的 VTuber", statsTotal: "已登記 Vtuber {n} 人", pickup: "精選",
   searching: "正在尋找命運中的 VTuber...",
   noMatch: "沒有符合條件的 VTuber，請調整篩選條件",
   loadError: "無法載入資料，請稍後再重新整理。",

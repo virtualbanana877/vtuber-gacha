@@ -76,11 +76,12 @@ export default function CollectionPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
       <div className="flex w-full items-center justify-between">
-        <p className="text-xs tracking-[.3em] text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
+        <Link href="/" className="text-xs tracking-[.3em] text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
           VTUBER GACHA
-        </p>
+        </Link>
         <LangSwitch />
       </div>
+      <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{fmt(t.zukanTitle, { x: got, y: list.length })}</h1>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#262634]">
