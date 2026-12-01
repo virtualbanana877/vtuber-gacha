@@ -49,7 +49,8 @@ const ja = {
   goalTotal: "{n}人集める", goalDup: "同じ人を{n}回引く",
   goalGroupHalf: "{group} の半分を集める", goalGroupAll: "{group} をコンプリート",
   goalCountry: "{country} の人を{n}人集める",
-  subsFmt: "{n}人",
+  allGroups: "すべての事務所", goalsLink: "実績とポイント",
+  subsFmt: "{n}人", followersFmt: "{n}人",
   pickerTitle: "どの国のVtuberを探しますか?", pickerDesc: "複数選べます。あとから絞り込みでいつでも変えられます。",
   pickerOk: "はじめる", pickerAll: "すべての国",
   band0: "指定なし", band1: "〜1万", band2: "1万〜10万", band3: "10万〜",
@@ -99,7 +100,8 @@ const en: Dict = {
   goalTotal: "Collect {n} VTubers", goalDup: "Draw the same VTuber {n} times",
   goalGroupHalf: "Collect half of {group}", goalGroupAll: "Complete {group}",
   goalCountry: "Collect {n} VTubers from {country}",
-  subsFmt: "{n} subscribers",
+  allGroups: "All agencies", goalsLink: "Goals & points",
+  subsFmt: "{n} subscribers", followersFmt: "{n} followers",
   pickerTitle: "Which country's VTubers do you want to find?", pickerDesc: "You can pick more than one. You can change this anytime in the filters.",
   pickerOk: "Start", pickerAll: "All countries",
   band0: "Any", band1: "Under 10K", band2: "10K–100K", band3: "100K+",
@@ -148,7 +150,8 @@ const ko: Dict = {
   goalTotal: "{n}명 모으기", goalDup: "같은 사람을 {n}번 뽑기",
   goalGroupHalf: "{group}의 절반 모으기", goalGroupAll: "{group} 컴플리트",
   goalCountry: "{country}의 버튜버 {n}명 모으기",
-  subsFmt: "구독자 {n}명",
+  allGroups: "모든 소속", goalsLink: "골과 포인트",
+  subsFmt: "구독자 {n}명", followersFmt: "팔로워 {n}명",
   pickerTitle: "어느 나라의 버튜버를 찾고 싶나요?", pickerDesc: "여러 곳을 고를 수 있어요. 필터에서 언제든 바꿀 수 있어요.",
   pickerOk: "시작", pickerAll: "모든 국가",
   band0: "상관없음", band1: "1만 미만", band2: "1만~10만", band3: "10만 이상",
@@ -197,7 +200,8 @@ const zh: Dict = {
   goalTotal: "收集 {n} 人", goalDup: "同一個人抽到 {n} 次",
   goalGroupHalf: "收集 {group} 的一半", goalGroupAll: "完成 {group} 全收集",
   goalCountry: "收集 {country} 的 {n} 人",
-  subsFmt: "{n} 位訂閱",
+  allGroups: "所有事務所", goalsLink: "目標與點數",
+  subsFmt: "{n} 位訂閱", followersFmt: "{n} 位追隨",
   pickerTitle: "想尋找哪個國家／地區的 VTuber？", pickerDesc: "可以複選，之後也能在篩選中隨時更改。",
   pickerOk: "開始", pickerAll: "所有國家／地區",
   band0: "不限", band1: "1 萬以下", band2: "1 萬～10 萬", band3: "10 萬以上",
@@ -245,4 +249,9 @@ const INDIE_LABEL: Record<Lang, string> = { ja: "個人勢", en: "Independent", 
 export function groupLabel(group: string | undefined, ui: Lang): string {
   if (!group) return "";
   return /independent/i.test(group) ? INDIE_LABEL[ui] : group;
+}
+
+// YouTube以外(Twitch / bilibili)のみの人の表示ラベル
+export function platformLabel(platform?: string): string {
+  return platform === "twitch" ? "Twitch" : platform === "bilibili" ? "bilibili" : "";
 }

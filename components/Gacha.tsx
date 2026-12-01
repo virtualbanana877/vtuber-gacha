@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import type { VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
-import { fmt, groupLabel } from "@/lib/i18n";
+import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addToCollection, loadCollection } from "@/lib/collection";
 import { checkAndGrant, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
 import FilterPanel from "./Filters";
@@ -229,7 +229,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
                 {v.thumbnail && <img src={v.thumbnail} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold">{v.name}</span>
-                  <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}</span>
+                  <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</span>
                 </span>
               </button>
             ))}
@@ -265,9 +265,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.tenPull}
         </button>
-        <p className="pt-1 text-center text-sm text-[#b4b4c6]">
+        <Link href="/goals" className="block pt-1 text-center text-sm text-[#b4b4c6] underline">
           {t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: pts })}</span>
-        </p>
+        </Link>
         <button onClick={() => rollNew(false)} disabled={busy || !pool.length}
           className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
           {fmt(t.newOne, { n: COST_NEW_ONE })}

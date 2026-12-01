@@ -11,6 +11,7 @@ const CSV_PATH = process.env.VTUBER_1B_CSV ?? fileURLToPath(new URL("./sources/c
 const HOLODEX_KEY = process.env.HOLODEX_API_KEY;
 const TAIWAN_URL = "https://raw.githubusercontent.com/TaiwanVtuberData/TaiwanVTuberTrackingDataJson/master/api/v2/all/vtubers/all.json";
 const ID_RE = /^UC[\w-]{22}$/;
+const PLAT_RE = /^(tw|bili):[\w.-]+$/; // Twitch / bilibili のみの人のID(tw:<login> / bili:<mid>)
 const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
 const LANG_COUNTRY = { jp: "JP", id: "ID", kr: "KR", ko: "KR", th: "TH", vi: "VN" }; // 国が分からないときの、言語からの推定
 // 動画の音声言語・言語設定(YouTube APIのコード)から国への対応。地域コード付きのものと、言語だけで国がほぼ決まるものだけを使う(en は国が決まらないので入れない)
@@ -61,7 +62,17 @@ async function loadVdb() {
   for (const v of vtbs) {
     if (v.type !== "vtuber" || v.bot) continue; // 個人のVtuberのみ
     const yt = v.accounts?.find((a) => a.platform === "youtube" && a.type === "official"); // 中継(relay)は除外
-    if (!yt) { if (v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++; continue; }
+    if (!yt) {
+      // YouTubeが無い人は、Twitchのみの人を対象にする。bilibiliのみの人は INCLUDE_BILIBILI=1 のときだけ(数が多く、アプリの性格が変わるため)
+      const n0 = pickName(v.name);
+      const grp = v.group_name || groups.get(v.group);
+      const tw = v.accounts?.find((a) => a.platform === "twitch" && a.type === "official");
+      const bi = v.accounts?.find((a) => a.platform === "bilibili" && a.type === "official");
+      if (tw) out.push({ id: `tw:${tw.id}`, platform: "twitch", name: n0.name, nameJp: n0.nameJp, nameEn: n0.nameEn, group: grp, language: n0.lang ? [n0.lang] : undefined });
+      else if (bi && process.env.INCLUDE_BILIBILI === "1") out.push({ id: `bili:${bi.id}`, platform: "bilibili", name: n0.name, nameJp: n0.nameJp, nameEn: n0.nameEn, group: grp, language: n0.lang ? [n0.lang] : undefined });
+      else if (v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++;
+      continue;
+    }
     const n = pickName(v.name);
     out.push({ id: yt.id, name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: v.group_name || groups.get(v.group), language: n.lang ? [n.lang] : undefined });
   }
@@ -153,11 +164,22 @@ async function loadSubmissions() {
   }));
 }
 
-const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions]];
+// Twitch探索(discover-twitch.mjs)が採用した、Twitchのみの人
+function loadTwitch() {
+  const p = new URL("./sources/discovered-twitch.json", import.meta.url);
+  if (!existsSync(p)) return [];
+  const { accepted = {} } = JSON.parse(readFileSync(p, "utf-8"));
+  return Object.values(accepted).map((r) => ({
+    id: `tw:${r.login}`, platform: "twitch", name: str(r.name), thumbnail: str(r.thumbnail),
+    subscriberCount: num(r.followers), language: r.lang ? [LANG[r.lang] ?? r.lang] : undefined,
+  }));
+}
+
+const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions], ["twitch", loadTwitch]];
 const PRI = { // 項目ごとの優先順位
-  name: ["youtube", "ytt", "submission", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
-  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["ytt", "holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
-  subscriberCount: ["holodex", "ytt", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
+  name: ["youtube", "ytt", "submission", "twitch", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
+  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["ytt", "twitch", "holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
+  subscriberCount: ["holodex", "ytt", "twitch", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "twitch", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
 };
 
 const merged = new Map(); // channelId -> { source: partial }
@@ -166,7 +188,7 @@ let raw = 0;
 for (const [src, fn] of SOURCES) {
   try {
     console.log(`[${src}] 取得中...`);
-    const rows = (await fn()).filter((x) => ID_RE.test(x.id ?? "")); // IDが無い・不正なものは除外
+    const rows = (await fn()).filter((x) => ID_RE.test(x.id ?? "") || PLAT_RE.test(x.id ?? "")); // IDが無い・不正なものは除外
     stat[src] = rows.length; raw += rows.length;
     for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id)[src] = x; }
     console.log(`[${src}] ${rows.length}件`);
@@ -224,9 +246,12 @@ for (const [id, parts] of merged) {
   if (!country && KANA.test(name)) country = "JP";
   if (!country && HANGUL.test(name)) country = "KR";
   if (!country) country = scriptCountry(name);
+  const platform = parts.vdb?.platform ?? parts.twitch?.platform; // Twitch / bilibili のみの人だけ付く
+  if (platform === "bilibili") country = "CN"; // bilibiliは中国本土のプラットフォームなので、国はCNで確定させる
   list.push({
     id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),
-    channelUrl: `https://www.youtube.com/channel/${id}`,
+    channelUrl: platform === "twitch" ? `https://www.twitch.tv/${id.slice(3)}` : platform === "bilibili" ? `https://space.bilibili.com/${id.slice(5)}` : `https://www.youtube.com/channel/${id}`,
+    ...(platform ? { platform } : {}),
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
     group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
     language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,

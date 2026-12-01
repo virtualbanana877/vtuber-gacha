@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
-import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
+import { countryLabel, fmt, groupLabel, platformLabel } from "@/lib/i18n";
+import { allGroupStats } from "@/lib/filter";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
@@ -15,6 +16,7 @@ export default function VtubersPage() {
   const [error, setError] = useState(false);
   const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
+  const [group, setGroup] = useState("");
   const [sort, setSort] = useState<Sort>("subs");
   const [limit, setLimit] = useState(PAGE);
 
@@ -31,19 +33,26 @@ export default function VtubersPage() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [list]);
 
+  // 事務所の選択肢は、選んだ国の中にあるものだけに絞る(ガチャの絞り込みと同じ連動)
+  const groups = useMemo(() => {
+    const sub = country ? list.filter((v) => v.country === country) : list;
+    return allGroupStats(sub);
+  }, [list, country]);
+
   const rows = useMemo(() => {
     const query = q.trim().toLowerCase();
     let rs = list;
     if (country) rs = rs.filter((v) => v.country === country);
+    if (group) rs = rs.filter((v) => v.group === group);
     if (query) rs = rs.filter((v) =>
       v.name.toLowerCase().includes(query) ||
       (v.nameEn ?? "").toLowerCase().includes(query) ||
       (v.nameJp ?? "").toLowerCase().includes(query));
     return [...rs].sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name, "ja") : (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1));
-  }, [list, q, country, sort]);
+  }, [list, q, country, group, sort]);
 
-  const searching = q.trim() !== "" || country !== "";
+  const searching = q.trim() !== "" || country !== "" || group !== "";
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
@@ -67,7 +76,7 @@ export default function VtubersPage() {
       <div className="mt-3 flex items-center gap-3">
         <select
           value={country}
-          onChange={(e) => { setCountry(e.target.value); setLimit(PAGE); }}
+          onChange={(e) => { setCountry(e.target.value); setGroup(""); setLimit(PAGE); }}
           className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.dbAllCountries}</option>
@@ -82,6 +91,18 @@ export default function VtubersPage() {
         >
           <option value="subs">{t.zukanSortSubs}</option>
           <option value="name">{t.zukanSortName}</option>
+        </select>
+      </div>
+      <div className="mt-3">
+        <select
+          value={group}
+          onChange={(e) => { setGroup(e.target.value); setLimit(PAGE); }}
+          className="min-h-[44px] w-full rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+        >
+          <option value="">{t.allGroups}</option>
+          {groups.map(([g, n]) => (
+            <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
+          ))}
         </select>
       </div>
 
@@ -111,7 +132,7 @@ export default function VtubersPage() {
             </div>
             <div className="p-2">
               <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
-              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}</p>
+              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
               <p className="truncate text-[10px] text-[#9a9aae]">
                 {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}

@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
-import { checkAndGrant, type Goal } from "@/lib/points";
-import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
+import { checkAndGrant } from "@/lib/points";
+import { allGroupStats } from "@/lib/filter";
+import { countryLabel, fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
@@ -20,8 +21,9 @@ export default function CollectionPage() {
   const [sort, setSort] = useState<Sort>("recent");
   const [showMissing, setShowMissing] = useState(false);
   const [limit, setLimit] = useState(PAGE);
-  const [goals, setGoals] = useState<Goal[]>([]);
   const [ptsBalance, setPtsBalance] = useState(0);
+  const [fCountry, setFCountry] = useState(""); // "" = すべての国、"__unknown" = 国不明
+  const [fGroup, setFGroup] = useState("");
 
   useEffect(() => {
     const c = loadCollection();
@@ -30,26 +32,31 @@ export default function CollectionPage() {
       .then((r) => r.json())
       .then((d: VTuber[]) => {
         setList(d);
-        const { state, goals: gs } = checkAndGrant(d, c);
-        setPtsBalance(state.balance);
-        // 未達成(進み具合の大きい順)を先に、達成済みを後ろに並べる
-        setGoals([...gs].sort((a, b) => Number(a.done) - Number(b.done) || (b.now / b.target) - (a.now / a.target)));
+        setPtsBalance(checkAndGrant(d, c).state.balance);
       })
       .catch(() => setError(true));
   }, []);
 
-  const goalText = (g: Goal) =>
-    g.kind === "total" ? fmt(t.goalTotal, { n: g.target })
-    : g.kind === "dup" ? fmt(t.goalDup, { n: g.target })
-    : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
-    : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
-    : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
+  // 絞り込みの選択肢は、表示対象(入手済みのみ / 未入手も含む)の中から作る。国を選ぶと事務所も連動して絞る
+  const baseList = useMemo(() => list.filter((v) => showMissing || col[v.id]), [list, col, showMissing]);
+  const countryOpts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const v of baseList) m.set(v.country ?? "", (m.get(v.country ?? "") ?? 0) + 1);
+    return [...m.entries()].sort((a, b) => (a[0] === "") !== (b[0] === "") ? (a[0] === "" ? 1 : -1) : b[1] - a[1]);
+  }, [baseList]);
+  const groupOpts = useMemo(() => {
+    const target = fCountry === "__unknown" ? "" : fCountry;
+    const sub = fCountry ? baseList.filter((v) => (v.country ?? "") === target) : baseList;
+    return allGroupStats(sub);
+  }, [baseList, fCountry]);
 
   const rows = useMemo<Row[]>(() => {
     const query = q.trim().toLowerCase();
     let rs: Row[] = list
       .filter((v) => showMissing || col[v.id])
       .map((v) => ({ v, c: col[v.id] }));
+    if (fCountry) { const target = fCountry === "__unknown" ? "" : fCountry; rs = rs.filter(({ v }) => (v.country ?? "") === target); }
+    if (fGroup) rs = rs.filter(({ v }) => v.group === fGroup);
     if (query) rs = rs.filter(({ v }) => v.name.toLowerCase().includes(query) || (v.nameEn ?? "").toLowerCase().includes(query));
     const by: Record<Sort, (a: Row, b: Row) => number> = {
       recent: (a, b) => (b.c?.lastAt ?? "").localeCompare(a.c?.lastAt ?? ""),
@@ -59,7 +66,7 @@ export default function CollectionPage() {
     };
     // 入手済みを先に並べ、その中で選んだ順序にする
     return rs.sort((a, b) => Number(!!b.c) - Number(!!a.c) || by[sort](a, b));
-  }, [list, col, q, sort, showMissing]);
+  }, [list, col, q, sort, showMissing, fCountry, fGroup]);
 
   const got = Object.keys(col).length;
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
@@ -79,27 +86,10 @@ export default function CollectionPage() {
       </div>
       <p className="mt-1.5 text-xs text-[#9a9aae]">{pct}%</p>
 
-      {goals.length > 0 && (
-        <section className="mt-6">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-base font-black">{t.goalsTitle}</h2>
-            <p className="text-sm text-[#b4b4c6]">{t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: ptsBalance })}</span></p>
-          </div>
-          <ul className="mt-3 space-y-2">
-            {goals.map((g) => (
-              <li key={g.id} className="rounded-xl border border-[#2c2c3e] bg-white/5 px-3 py-2">
-                <div className="flex items-center justify-between gap-2 text-sm">
-                  <span className={g.done ? "font-bold text-amber-300" : ""}>{g.done ? "✓ " : ""}{goalText(g)}</span>
-                  <span className="shrink-0 text-xs text-[#9a9aae]">{g.now}/{g.target} ・ +{g.points}pt</span>
-                </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-white/10">
-                  <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${Math.min(100, (g.now / g.target) * 100)}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <Link href="/goals" className="mt-4 flex min-h-[44px] items-center justify-between rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
+        <span>{t.goalsLink}</span>
+        <span className="font-black text-white">{fmt(t.pts, { n: ptsBalance })}</span>
+      </Link>
 
       <input
         value={q}
@@ -122,6 +112,28 @@ export default function CollectionPage() {
           <input type="checkbox" checked={showMissing} onChange={(e) => { setShowMissing(e.target.checked); setLimit(PAGE); }} className="h-5 w-5" />
           {t.zukanShowMissing}
         </label>
+      </div>
+      <div className="mt-3 flex items-center gap-3">
+        <select
+          value={fCountry}
+          onChange={(e) => { setFCountry(e.target.value); setFGroup(""); setLimit(PAGE); }}
+          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+        >
+          <option value="">{t.dbAllCountries}</option>
+          {countryOpts.map(([c, n]) => (
+            <option key={c || "__unknown"} value={c === "" ? "__unknown" : c}>{c ? countryLabel(c, lang, t.countryUnknown) : t.countryUnknown} ({n})</option>
+          ))}
+        </select>
+        <select
+          value={fGroup}
+          onChange={(e) => { setFGroup(e.target.value); setLimit(PAGE); }}
+          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+        >
+          <option value="">{t.allGroups}</option>
+          {groupOpts.map(([g, n]) => (
+            <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
+          ))}
+        </select>
       </div>
 
       {error && <p className="mt-6 text-sm text-[#b4b4c6]">{t.loadError}</p>}
@@ -146,7 +158,7 @@ export default function CollectionPage() {
             </div>
             <div className="p-2">
               <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
-              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}</p>
+              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
               <p className="truncate text-[10px] text-[#9a9aae]">
                 {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}

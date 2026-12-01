@@ -12,6 +12,7 @@ export type VTuber = {
   country?: string; // ISO 3166-1 alpha-2 (JP, TW, US…)。不明なら無し
   language?: string[];
   isActive?: boolean;
+  platform?: "twitch" | "bilibili"; // 無ければ YouTube。Twitch / bilibili のみで活動する人用
   tags?: string[];
   sources?: string[]; // どのソースから取れたか(デバッグ用)
 };

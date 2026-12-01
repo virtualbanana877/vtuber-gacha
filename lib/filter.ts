@@ -20,6 +20,13 @@ export function groupStats(list: VTuber[]): [string, number][] {
   return Array.from(c).sort((a, b) => b[1] - a[1]);
 }
 
+// 個人勢も含めた事務所ごとの人数(検索・図鑑ページの絞り込み用)
+export function allGroupStats(list: VTuber[]): [string, number][] {
+  const c = new Map<string, number>();
+  for (const v of list) if (v.group) c.set(v.group, (c.get(v.group) ?? 0) + 1);
+  return Array.from(c).sort((a, b) => b[1] - a[1]);
+}
+
 // 国ごとの人数(活動中のみ)。国が不明なものは "" にまとめて最後に置く
 export function countryStats(list: VTuber[]): [string, number][] {
   const c = new Map<string, number>();
