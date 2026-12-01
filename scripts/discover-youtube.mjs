@@ -74,6 +74,8 @@ async function channels(ids) {
 }
 const lastUpload = async (id) =>
   (await api("playlistItems", { part: "contentDetails", playlistId: "UU" + id.slice(2), maxResults: 1 })).items?.[0]?.contentDetails?.videoPublishedAt ?? null;
+const latestVideoId = async (id) =>
+  (await api("playlistItems", { part: "contentDetails", playlistId: "UU" + id.slice(2), maxResults: 1 })).items?.[0]?.contentDetails?.videoId ?? null;
 
 const judge = (it) => {
   const s = it.snippet ?? {};
@@ -97,6 +99,7 @@ const toRec = (it, old = {}) => {
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf-8")) : { accepted: {}, rejected: [] };
 const usage = cache.usage?.day === today ? cache.usage : { day: today, search: 0, units: 0 };
 cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= [];
+cache.videoCounts ??= {}; cache.videoLangs ??= {};
 const rejected = new Set(cache.rejected);
 const knownRaw = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, "utf-8")) : [];
 const known = new Set(knownRaw.map((v) => v.id));
@@ -186,17 +189,46 @@ try {
 
   // 3b) YouTube上の正式なチャンネル名と、チャンネル設定の国を、既知のVtuberにも集める(未確認の分だけ。名前は30日ごとに取り直す)
   cache.titles ??= {};
-  if (!cache.titlesAt || Date.now() - Date.parse(cache.titlesAt) > 30 * DAY) { cache.titles = {}; cache.titlesAt = new Date().toISOString(); }
-  const needInfo = [...known].filter((id) => cache.countries[id] === undefined || cache.titles[id] === undefined);
+  if (!cache.titlesAt || Date.now() - Date.parse(cache.titlesAt) > 30 * DAY) { cache.titles = {}; cache.videoCounts = {}; cache.titlesAt = new Date().toISOString(); }
+  const needInfo = [...known].filter((id) => cache.countries[id] === undefined || cache.titles[id] === undefined || cache.videoCounts[id] === undefined);
   for (let i = 0; i < needInfo.length; i += 50) {
     const chunk = needInfo.slice(i, i + 50);
     const got = await channels(chunk);
     for (const id of chunk) {
       cache.countries[id] = got.get(id)?.snippet?.country ?? "";
       cache.titles[id] = got.get(id)?.snippet?.title ?? "";
+      // 動画の本数も記録する(0 = 動画なし、-1 = チャンネル自体が消えている)。build-vtubers.mjs が除外判定に使う
+      cache.videoCounts[id] = got.has(id) ? Number(got.get(id).statistics?.videoCount ?? 0) : -1;
     }
   }
-  if (needInfo.length) console.log(`チャンネル名・国の確認: ${needInfo.length}件`);
+  if (needInfo.length) console.log(`チャンネル名・国・動画数の確認: ${needInfo.length}件`);
+
+  // 3c) 国がまだ分からない既知のVtuberは、最新動画の「音声言語・言語設定」を集める(国の推定材料。build-vtubers.mjs が使う)
+  //     1人あたり playlistItems 1ユニット + videos は50件まとめで1ユニット。1日の上限を分けて、数日かけて集める
+  {
+    const LANG_UNITS = arg("lang-units", 2000);
+    const targets = knownRaw.filter((v) => !v.country && !cache.countries[v.id] && cache.videoLangs[v.id] === undefined).map((v) => v.id);
+    const u1 = usage.units;
+    const vids = [];
+    let scanned = 0;
+    for (const id of targets) {
+      if (usage.units - u1 >= LANG_UNITS) break;
+      try { const vid = await latestVideoId(id); if (vid) vids.push([id, vid]); scanned++; }
+      catch (e) { if (e instanceof Stop) break; cache.videoLangs[id] = ""; scanned++; }
+    }
+    for (let i = 0; i < vids.length; i += 50) {
+      const chunk = vids.slice(i, i + 50);
+      try {
+        const r = await api("videos", { part: "snippet", id: chunk.map(([, vid]) => vid).join(","), maxResults: 50 });
+        const byVideo = new Map((r.items ?? []).map((it) => [it.id, it.snippet ?? {}]));
+        for (const [cid, vid] of chunk) {
+          const s = byVideo.get(vid) ?? {};
+          cache.videoLangs[cid] = s.defaultAudioLanguage || s.defaultLanguage || "";
+        }
+      } catch (e) { if (e instanceof Stop) break; throw e; }
+    }
+    if (targets.length) console.log(`動画の言語の確認: 対象 ${targets.length}件のうち今回 ${scanned}件(残りは次回以降)`);
+  }
 
   // 4) 最新の投稿日(活動中かどうかの目安)。新規と、30日以上確認していない分
   const need = Object.values(cache.accepted).filter((r) => !r.checkedAt || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
@@ -206,7 +238,7 @@ try {
   console.warn(`\n${e.message}`);
 } finally {
   mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
-  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt,
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt, videoCounts: cache.videoCounts, videoLangs: cache.videoLangs,
     pending: (queueReady ? queue.slice(done) : [...new Set([...cache.pending, ...found])]).slice(0, 300000) }));
   console.log(`今日の累計: 検索 ${usage.search}回・その他 ${usage.units}ユニット / 今回の追加 ${added}件 / 削除 ${removed}件 / 採用済み合計 ${Object.keys(cache.accepted).length}件`);
 }

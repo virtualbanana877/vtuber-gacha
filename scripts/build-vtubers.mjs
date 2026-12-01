@@ -13,6 +13,9 @@ const TAIWAN_URL = "https://raw.githubusercontent.com/TaiwanVtuberData/TaiwanVTu
 const ID_RE = /^UC[\w-]{22}$/;
 const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
 const LANG_COUNTRY = { jp: "JP", id: "ID", kr: "KR", ko: "KR", th: "TH", vi: "VN" }; // 国が分からないときの、言語からの推定
+// 動画の音声言語・言語設定(YouTube APIのコード)から国への対応。地域コード付きのものと、言語だけで国がほぼ決まるものだけを使う(en は国が決まらないので入れない)
+const VIDEO_LANG_COUNTRY = { ja: "JP", ko: "KR", id: "ID", th: "TH", vi: "VN", "zh-TW": "TW", "zh-HK": "HK", "zh-MO": "MO", "zh-CN": "CN", "zh-SG": "SG", "zh-Hans": "CN", "zh-Hant": "TW" };
+const videoLangCountry = (code) => code ? VIDEO_LANG_COUNTRY[code] ?? VIDEO_LANG_COUNTRY[code.split("-")[0]] : undefined;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const str = (s) => (typeof s === "string" && s.trim() ? s.trim() : undefined);
 const num = (n) => (n != null && n !== "" && Number.isFinite(Number(n)) ? Number(n) : undefined);
@@ -153,7 +156,7 @@ async function loadSubmissions() {
 const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions]];
 const PRI = { // 項目ごとの優先順位
   name: ["youtube", "ytt", "submission", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
-  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "submission", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
+  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
   subscriberCount: ["holodex", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
 };
 
@@ -174,19 +177,24 @@ for (const [src, fn] of SOURCES) {
 }
 if (!merged.size) throw new Error("どのソースからも取得できませんでした。既存の vtubers.json は変更していません");
 
-// YouTubeのチャンネル設定にある「国」(discover-youtube.mjs が既知のVtuberにも集めたもの)
+// YouTubeのチャンネル設定にある「国」と、動画の言語、動画の本数(discover-youtube.mjs が既知のVtuberにも集めたもの)
+let videoCounts = {};
 try {
-  const { countries = {}, titles = {} } = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
+  const d = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
+  const { countries = {}, titles = {}, videoLangs = {} } = d;
+  videoCounts = d.videoCounts ?? {};
   for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
   // 名前は、YouTube上の正式なチャンネル名をそのまま優先して使う
   for (const [id, t] of Object.entries(titles)) if (t && merged.has(id)) merged.get(id).ytt = { id, name: t };
+  // 動画の音声言語に地域が含まれていれば、それを国の推定に使う(zh-TW→TW など)
+  for (const [id, l] of Object.entries(videoLangs)) { const cc = videoLangCountry(l); if (cc && merged.has(id)) merged.get(id).ytv = { id, country: cc }; }
 } catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
 
 const pick = (parts, field) => {
   for (const s of PRI[field]) { const v = parts[s]?.[field]; if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return v; }
 };
 const ovr = existsSync(OVR) ? JSON.parse(readFileSync(OVR, "utf-8")) : {};
-let multi = 0, nameless = 0;
+let multi = 0, nameless = 0, noVideo = 0;
 const list = [];
 for (const [id, parts] of merged) {
   const sources = Object.keys(parts);
@@ -195,9 +203,12 @@ for (const [id, parts] of merged) {
   const cands = [...PRI.name.map((s) => parts[s]?.name), ...PRI.nameEn.map((s) => parts[s]?.nameEn), ...PRI.nameJp.map((s) => parts[s]?.nameJp)].filter(Boolean);
   const name = cands.find((x) => !BRACKETED.test(x));
   if (!name) { nameless++; continue; }
+  // YouTube側で確認できて「動画が1本もない(0)」または「チャンネルが消えている(-1)」人は除外する。未確認の人は残す
+  if (videoCounts[id] === 0 || videoCounts[id] === -1) { noVideo++; continue; }
   const g = pick(parts, "group");
   // 国の決め方(優先順位):
   //   1. 確定情報: Taiwanデータの国籍 > YouTubeのチャンネル設定の国(ytc) > 投稿・発見時に取得したチャンネル設定の国
+  //   1b. 最新動画の音声言語に地域が入っている場合(ytv: zh-TW→TW、ja→JP など。en は国が決まらないので使わない)
   //   2. Taiwanソースに入っている人は TW と推定(国籍が分かる人は1で確定済み。それ以外は台湾のトラッキング対象なので)
   //   3. 言語からの推定(jp→JP など。cn と en は国が1つに決まらないので、ここでは決めない)
   //   4. 名前の文字からの推定: カナ→JP / ハングル→KR / 繁体字寄りの漢字→TW / 簡体字寄りの漢字→CN
@@ -231,6 +242,6 @@ writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringi
 
 const n = (x) => x.toLocaleString("ja-JP");
 console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));
-console.log(`複数ソースで一致: ${n(multi)}件 / 名前なし・括弧だけで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
+console.log(`複数ソースで一致: ${n(multi)}件 / 名前なし・括弧だけで除外: ${nameless}件 / 動画なし・消えたチャンネルで除外: ${noVideo}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
 if (failed.length) console.warn(`失敗したソース: ${failed.join(", ")}`);
 if (Object.keys(stat).length < 2 || !stat.vdb || !stat.holodex) console.warn("⚠ vdb と Holodex の両方がマージされていません(完成条件を満たしていません)");
