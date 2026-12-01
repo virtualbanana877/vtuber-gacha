@@ -40,6 +40,16 @@ GitHubにpushしてVercelでImportするだけです。環境変数 `NEXT_PUBLIC
 
 YouTube APIの無料枠は、`search.list` が1日100回まで、それ以外が1日10,000ユニットまでで、太平洋時間の0時(日本時間の午後4〜5時ごろ)にリセットされます。ワークフローをリセット直後に実行するのは、そのためです。
 
+## 国の分け方
+`country` は、次の優先順位で決めています(`build-vtubers.mjs` と `enrich-country.mjs` で同じルール)。
+
+1. **確定情報**: Taiwanデータの国籍 > YouTubeのチャンネル設定の国 > 投稿・発見時に取得したチャンネル設定の国
+2. Taiwanソースに入っている人は TW と推定(国籍が分かる人は1で確定済み)
+3. 言語からの推定: jp→JP / id→ID / kr→KR / th→TH / vi→VN(cn と en は国が1つに決まらないので、ここでは決めない)
+4. 名前の文字からの推定: カナ→JP / ハングル→KR / 繁体字寄りの漢字→TW / 簡体字寄りの漢字→CN
+
+それでも決まらない人は「不明」のままにします(適当に埋めない)。2〜4は推定なので、間違いに気づいたら `scripts/overrides.json` に `{ "<channelId>": { "country": "XX" } }` と書けば上書きできます。
+
 ## いないVtuberの投稿(/submit)
 サイトの `/submit` から、ガチャに出てこないVtuberのYouTubeチャンネルURLを誰でも投稿できます。流れはこうです。
 

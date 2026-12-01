@@ -28,6 +28,16 @@ function pickName(n = {}) {
 const BRACKETED = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/;
 const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const KANA = /[\u3040-\u30ff]/; // 名前にカナがあれば日本語圏と推定する用
+const HANGUL = /[\uac00-\ud7af]/; // 名前にハングルがあれば韓国語圏と推定する用
+// 繁体字だけに現れる字 / 簡体字だけに現れる字(中国語名の国推定に使う)
+const TRAD_ONLY = new Set("們這裡麼為國學愛東車馬龍門鳥魚鳳雲風電話語書畫樂點錢銀鐵開關聲體還進遠運動場");
+const SIMP_ONLY = new Set("们这里么为国学爱东车马龙门鸟鱼凤云风电话语书画乐点钱银铁开关声体还进远运动场");
+// 名前の漢字が繁体字寄りならTW、簡体字寄りならCN。判定材料がなければ undefined(不明のまま)
+const scriptCountry = (name = "") => {
+  let t = 0, s = 0;
+  for (const ch of name) { if (TRAD_ONLY.has(ch)) t++; else if (SIMP_ONLY.has(ch)) s++; }
+  return t > s ? "TW" : s > t ? "CN" : undefined;
+};
 // Holodex の name は "Pekora Ch. 兎田ぺこら" や "ひなた Ch. 【ななしいんく】" のような形。名前らしい側を選ぶ
 function cleanHolodexName(s) {
   const m = s.match(/^(.*?)\s+(?:Ch\.|Channel)\s*(.*)$/i);
@@ -186,11 +196,19 @@ for (const [id, parts] of merged) {
   const name = cands.find((x) => !BRACKETED.test(x));
   if (!name) { nameless++; continue; }
   const g = pick(parts, "group");
-  // 国: ソースの国 > 言語からの推定。Taiwanソースで言語cnならTWと推定し、名前にカナがあればJPと推定する
+  // 国の決め方(優先順位):
+  //   1. 確定情報: Taiwanデータの国籍 > YouTubeのチャンネル設定の国(ytc) > 投稿・発見時に取得したチャンネル設定の国
+  //   2. Taiwanソースに入っている人は TW と推定(国籍が分かる人は1で確定済み。それ以外は台湾のトラッキング対象なので)
+  //   3. 言語からの推定(jp→JP など。cn と en は国が1つに決まらないので、ここでは決めない)
+  //   4. 名前の文字からの推定: カナ→JP / ハングル→KR / 繁体字寄りの漢字→TW / 簡体字寄りの漢字→CN
+  //   それでも決まらなければ不明のままにする(適当に埋めない)
   const lang0 = (pick(parts, "language") ?? [])[0];
-  let country = pick(parts, "country") ?? LANG_COUNTRY[lang0];
-  if (!country && sources.includes("taiwan") && lang0 === "cn") country = "TW";
+  let country = pick(parts, "country");
+  if (!country && sources.includes("taiwan")) country = "TW";
+  country ??= LANG_COUNTRY[lang0];
   if (!country && KANA.test(name)) country = "JP";
+  if (!country && HANGUL.test(name)) country = "KR";
+  if (!country) country = scriptCountry(name);
   list.push({
     id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),
     channelUrl: `https://www.youtube.com/channel/${id}`,
