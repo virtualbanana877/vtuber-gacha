@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T04:51:46.885Z",
+ "updatedAt": "2026-12-01T04:54:03.330Z",
  "accepted": {
   "vtuber_inugamirin": {
    "login": "vtuber_inugamirin",
@@ -2502,6 +2502,15 @@
    "followers": 2,
    "lang": "ja",
    "checkedAt": "2026-12-01T04:37:25.738Z"
+  },
+  "vtubergoop": {
+   "login": "vtubergoop",
+   "twitchId": "692082337",
+   "name": "VTuberGoop",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4621e188-5aa2-4fe2-944d-c09481eb6fb0-profile_image-300x300.png",
+   "followers": 7,
+   "lang": "en",
+   "checkedAt": "2026-12-01T04:54:03.329Z"
   }
  },
  "rejected": [
