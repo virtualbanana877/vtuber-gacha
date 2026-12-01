@@ -21,7 +21,7 @@ export default function About() {
     <main className="mx-auto max-w-md px-6 py-12 text-sm leading-7">
       <h1 className="text-2xl font-black">出典・免責・プライバシー</h1>
       <p className="mt-3"><Link href="/" className="underline">← ガチャに戻る</Link></p>
-      <p className="mt-4">このアプリは非公式のファンサイトです。Vtuber本人、所属事務所、YouTubeとは関係ありません。現在、広告や課金はありません。</p>
+      <p className="mt-4">このアプリは、インターネットで公開されている情報を、YouTubeやTwitchの公式APIなどの正規の方法で集めて作った、個人運営のサイトです。現在、広告や課金はありません。</p>
 
       <h2 className="mt-8 text-lg font-bold">データの出典</h2>
       <ul className="mt-2 list-disc pl-5">
@@ -37,7 +37,7 @@ export default function About() {
       <p className="mt-3">{date ? `データの取得日は ${date} です(${m!.count.toLocaleString("ja-JP")}人)。登録者数などは、この日時点のものです。` : "登録者数などは、データを取得した時点のものです。"}</p>
 
       <h2 className="mt-8 text-lg font-bold">免責</h2>
-      <p className="mt-2">自動で集めた情報のため、誤りや古い情報を含むことがあります。引退、活動休止、チャンネルの削除が反映されていない場合があります。国の情報には、言語や名前などからの推定も含まれます。利用者からの投稿は自動判定のみで確認しているため、誤って掲載されることもあります。</p>
+      <p className="mt-2">このアプリは、Vtuber本人、所属事務所、YouTube、Twitchとは関係のないファンサイトです。自動で集めた情報のため、誤りや古い情報を含むことがあります。引退、活動休止、チャンネルの削除が反映されていない場合があります。国の情報には、言語や名前などからの推定も含まれます。利用者からの投稿は自動判定のみで確認しているため、誤って掲載されることもあります。</p>
 
       <h2 className="mt-8 text-lg font-bold">YouTubeの利用規約</h2>
       <p className="mt-2">

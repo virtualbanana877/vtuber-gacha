@@ -314,7 +314,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           {t.dbLink}
         </Link>
         <p className="pt-2 text-center text-xs text-[#9a9aae]">
-          {t.unofficial} <Link href="/about" className="underline">{t.aboutLink}</Link>
+          <Link href="/about" className="underline">{t.aboutLink}</Link>
         </p>
       </div>
       {needPick && list.length > 0 && (

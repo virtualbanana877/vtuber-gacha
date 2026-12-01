@@ -21,7 +21,7 @@ export function generateMetadata({ searchParams }: Props): Metadata {
       "Vtuberガチャで出会いました",
     ].filter(Boolean).join(" / ");
     // シェア画像は大きめのサムネイルにする(YouTubeの画像URLは =s数字 でサイズ指定できる)
-    const ogImg = v.thumbnail ? v.thumbnail.replace(/=s\d+-/, "=s800-") : "/og-default.png";
+    const ogImg = v.thumbnail ? v.thumbnail.replace(/=s\d+-/, "=s800-") : "/og";
     return {
       title,
       description: desc,
