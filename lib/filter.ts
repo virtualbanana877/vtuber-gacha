@@ -1,9 +1,9 @@
 import type { VTuber } from "./types";
 import type { Dict } from "./i18n";
 
-export type Filters = { group: string; lang: string; band: string; activeOnly: boolean; countries: string[] };
-// 活動中のみは最初からオン。countries が空なら「すべての国」
-export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true, countries: [] };
+export type Filters = { group: string; lang: string; band: string; activeOnly: boolean; countries: string[]; platform: string };
+// 活動中のみは最初からオン。countries が空なら「すべての国」。platform が空なら「すべてのプラットフォーム」
+export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true, countries: [], platform: "" };
 export const INDIE = "Independent";
 export const OTHER = "__other__"; // 人数の少ない事務所をまとめた選択肢
 export const MIN_GROUP = 10;
@@ -54,6 +54,7 @@ export function filterList(list: VTuber[], f: Filters): VTuber[] {
   const max = hi ? Number(hi) : Infinity;
   const big = f.group === OTHER ? bigGroups(list) : null;
   return list.filter((v) => {
+    if (f.platform && (v.platform ?? "youtube") !== f.platform) return false;
     if (f.countries.length && !f.countries.includes(v.country ?? "")) return false;
     if (big) { if (!v.group || v.group === INDIE || big.has(v.group)) return false; }
     else if (f.group && v.group !== f.group) return false;

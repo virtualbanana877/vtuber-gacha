@@ -218,7 +218,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 120, damping: 14 }}
           >
-            <HoloCard v={current} />
+            <a href={current.channelUrl} target="_blank" rel="noopener noreferrer" className="block" aria-label={current.platform === "twitch" ? t.watchTwitch : current.platform === "bilibili" ? t.watchBilibili : t.watch}>
+              <HoloCard v={current} />
+            </a>
           </motion.div>
         )}
 
@@ -238,20 +240,14 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       </div>
 
       <p className="mt-2 h-5 text-sm text-[#b4b4c6]">
-        {busy ? t.searching : !pool.length && list.length ? t.noMatch : phase === "result" && daily ? t.dailyLabel : phase === "idle" ? t.tagline : ""}
+        {busy ? t.searching : !pool.length && list.length ? t.noMatch : phase === "result" && daily ? t.dailyLabel : phase === "result" ? t.cardHint : phase === "idle" ? t.tagline : ""}
       </p>
 
       <div className="mt-auto flex w-full flex-col gap-2.5 pt-6">
         {phase === "result" && current && (
-          <>
-            <a href={current.channelUrl} target="_blank" rel="noopener noreferrer"
-              className="flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
-              {t.watch}
-            </a>
-            <button onClick={share} className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base">
-              {t.share}
-            </button>
-          </>
+          <button onClick={share} className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base">
+            {t.share}
+          </button>
         )}
         <button onClick={roll} disabled={busy || !pool.length}
           className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">

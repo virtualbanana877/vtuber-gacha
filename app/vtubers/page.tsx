@@ -17,6 +17,7 @@ export default function VtubersPage() {
   const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
   const [group, setGroup] = useState("");
+  const [pf, setPf] = useState("");
   const [sort, setSort] = useState<Sort>("subs");
   const [limit, setLimit] = useState(PAGE);
 
@@ -44,15 +45,16 @@ export default function VtubersPage() {
     let rs = list;
     if (country) rs = rs.filter((v) => v.country === country);
     if (group) rs = rs.filter((v) => v.group === group);
+    if (pf) rs = rs.filter((v) => (v.platform ?? "youtube") === pf);
     if (query) rs = rs.filter((v) =>
       v.name.toLowerCase().includes(query) ||
       (v.nameEn ?? "").toLowerCase().includes(query) ||
       (v.nameJp ?? "").toLowerCase().includes(query));
     return [...rs].sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name, "ja") : (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1));
-  }, [list, q, country, group, sort]);
+  }, [list, q, country, group, pf, sort]);
 
-  const searching = q.trim() !== "" || country !== "" || group !== "";
+  const searching = q.trim() !== "" || country !== "" || group !== "" || pf !== "";
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
@@ -93,16 +95,27 @@ export default function VtubersPage() {
           <option value="name">{t.zukanSortName}</option>
         </select>
       </div>
-      <div className="mt-3">
+      <div className="mt-3 flex items-center gap-3">
         <select
           value={group}
           onChange={(e) => { setGroup(e.target.value); setLimit(PAGE); }}
-          className="min-h-[44px] w-full rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.allGroups}</option>
           {groups.map(([g, n]) => (
             <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
           ))}
+        </select>
+        <select
+          value={pf}
+          onChange={(e) => { setPf(e.target.value); setLimit(PAGE); }}
+          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          aria-label={t.platform}
+        >
+          <option value="">{t.platform}: {t.any}</option>
+          <option value="youtube">YouTube</option>
+          <option value="twitch">Twitch</option>
+          <option value="bilibili">bilibili</option>
         </select>
       </div>
 

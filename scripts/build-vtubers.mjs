@@ -161,6 +161,7 @@ async function loadSubmissions() {
   return rows.map((r) => ({
     id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount,
     language: r.language, country: r.country, isActive: r.isActive ?? true,
+    ...(r.platform ? { platform: r.platform } : {}), // Twitch投稿用
   }));
 }
 
@@ -246,7 +247,7 @@ for (const [id, parts] of merged) {
   if (!country && KANA.test(name)) country = "JP";
   if (!country && HANGUL.test(name)) country = "KR";
   if (!country) country = scriptCountry(name);
-  const platform = parts.vdb?.platform ?? parts.twitch?.platform; // Twitch / bilibili のみの人だけ付く
+  const platform = parts.vdb?.platform ?? parts.twitch?.platform ?? parts.submission?.platform; // Twitch / bilibili のみの人だけ付く
   if (platform === "bilibili") country = "CN"; // bilibiliは中国本土のプラットフォームなので、国はCNで確定させる
   list.push({
     id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),

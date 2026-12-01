@@ -18,6 +18,11 @@ export default function FilterPanel({ list, value, onChange, count }: {
   }, [list, value.countries]);
   const langs = useMemo(() => Array.from(new Set(list.flatMap((v) => v.language ?? []))), [list]);
   const countries = useMemo(() => countryStats(list), [list]);
+  const platformCounts = useMemo(() => {
+    const c = { youtube: 0, twitch: 0, bilibili: 0 };
+    for (const v of list) c[v.platform ?? "youtube"]++;
+    return c;
+  }, [list]);
   const hasSubs = useMemo(() => list.some((v) => v.subscriberCount != null), [list]);
   const set = (p: Partial<Filters>) => onChange({ ...value, ...p });
   // 国を変えたとき、その国にいない事務所が選ばれたままなら解除する
@@ -52,6 +57,14 @@ export default function FilterPanel({ list, value, onChange, count }: {
             ))}
           </div>
         </fieldset>
+        <label className="grid gap-1 text-xs text-[#b4b4c6]">{t.platform}
+          <select className={sel} value={value.platform} onChange={(e) => set({ platform: e.target.value })}>
+            <option value="">{t.any}</option>
+            <option value="youtube">YouTube ({platformCounts.youtube.toLocaleString(lang)})</option>
+            <option value="twitch">Twitch ({platformCounts.twitch.toLocaleString(lang)})</option>
+            {platformCounts.bilibili > 0 && <option value="bilibili">bilibili ({platformCounts.bilibili.toLocaleString(lang)})</option>}
+          </select>
+        </label>
         <label className="grid gap-1 text-xs text-[#b4b4c6]">{t.group}
           <select className={sel} value={value.group} onChange={(e) => set({ group: e.target.value })}>
             <option value="">{t.any}</option>

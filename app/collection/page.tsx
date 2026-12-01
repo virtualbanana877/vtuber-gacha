@@ -24,6 +24,7 @@ export default function CollectionPage() {
   const [ptsBalance, setPtsBalance] = useState(0);
   const [fCountry, setFCountry] = useState(""); // "" = すべての国、"__unknown" = 国不明
   const [fGroup, setFGroup] = useState("");
+  const [fPlatform, setFPlatform] = useState("");
 
   useEffect(() => {
     const c = loadCollection();
@@ -57,6 +58,7 @@ export default function CollectionPage() {
       .map((v) => ({ v, c: col[v.id] }));
     if (fCountry) { const target = fCountry === "__unknown" ? "" : fCountry; rs = rs.filter(({ v }) => (v.country ?? "") === target); }
     if (fGroup) rs = rs.filter(({ v }) => v.group === fGroup);
+    if (fPlatform) rs = rs.filter(({ v }) => (v.platform ?? "youtube") === fPlatform);
     if (query) rs = rs.filter(({ v }) => v.name.toLowerCase().includes(query) || (v.nameEn ?? "").toLowerCase().includes(query));
     const by: Record<Sort, (a: Row, b: Row) => number> = {
       recent: (a, b) => (b.c?.lastAt ?? "").localeCompare(a.c?.lastAt ?? ""),
@@ -66,7 +68,7 @@ export default function CollectionPage() {
     };
     // 入手済みを先に並べ、その中で選んだ順序にする
     return rs.sort((a, b) => Number(!!b.c) - Number(!!a.c) || by[sort](a, b));
-  }, [list, col, q, sort, showMissing, fCountry, fGroup]);
+  }, [list, col, q, sort, showMissing, fCountry, fGroup, fPlatform]);
 
   const got = Object.keys(col).length;
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
@@ -133,6 +135,17 @@ export default function CollectionPage() {
           {groupOpts.map(([g, n]) => (
             <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
           ))}
+        </select>
+        <select
+          value={fPlatform}
+          onChange={(e) => { setFPlatform(e.target.value); setLimit(PAGE); }}
+          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          aria-label={t.platform}
+        >
+          <option value="">{t.platform}</option>
+          <option value="youtube">YouTube</option>
+          <option value="twitch">Twitch</option>
+          <option value="bilibili">bilibili</option>
         </select>
       </div>
 
