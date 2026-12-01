@@ -8,6 +8,7 @@ import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/f
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addToCollection, loadCollection } from "@/lib/collection";
 import { checkAndGrant, goalText, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
+import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
 import CountryPicker from "./CountryPicker";
@@ -32,6 +33,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [pts, setPts] = useState(0);
   const [notice, setNotice] = useState("");
   const [ten, setTen] = useState<VTuber[]>([]);
+  const [muted, setMutedState] = useState(false);
+  const toggleMute = () => { const m = !muted; setMuted(m); setMutedState(m); };
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flash = (msg: string) => {
     setNotice(msg);
@@ -71,6 +74,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   useEffect(() => {
     setCollectedCount(Object.keys(loadCollection()).length);
     setPts(loadPoints().balance);
+    setMutedState(isMuted());
   }, []);
 
   // ゴール達成チェック。達成していたらポイントを加算して知らせる
@@ -79,6 +83,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     const { state, granted } = checkAndGrant(fullList, loadCollection());
     setPts(state.balance);
     if (granted.length) {
+      playFanfare();
       const head = fmt(t.goalPopup, { n: granted.reduce((s, g) => s + g.points, 0) });
       const names = granted.slice(0, 3).map((g) => `「${goalText(g, t, lang)}」`);
       if (granted.length > 3) names.push(fmt(t.goalMore, { n: granted.length - 3 }));
@@ -94,6 +99,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const show = (v: VTuber, isDaily = false) => {
     timers.current.forEach(clearTimeout);
+    playReveal();
     setDaily(isDaily);
     setCurrent(v);
     setPhase("result");
@@ -121,9 +127,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     setDaily(false);
     setCurrent(null);
     setPhase("shake");
+    playSpin();
     timers.current = [
-      setTimeout(() => { setCurrent(next); setPhase("open"); }, 1200),
+      setTimeout(() => { setCurrent(next); setPhase("open"); playPop(); }, 1200),
       setTimeout(() => {
+        playReveal();
         setPhase("result");
         collect(next);
         window.history.replaceState(null, "", `?id=${next.id}`);
@@ -146,6 +154,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   const finishTen = (res: VTuber[]) => {
+    playTen();
     setDaily(false);
     res.forEach((v) => addToCollection(v));
     setCollectedCount(Object.keys(loadCollection()).length);
@@ -196,7 +205,12 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         <p className="text-xs tracking-[.3em] text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
           V GACHA
         </p>
-        <LangSwitch />
+        <div className="flex items-center gap-2">
+          <button onClick={toggleMute} aria-label={muted ? "Sound off" : "Sound on"} title={muted ? "Sound off" : "Sound on"} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3a4c] text-base">
+            {muted ? "🔇" : "🔊"}
+          </button>
+          <LangSwitch />
+        </div>
       </div>
 
       {list.length > 0 && (
