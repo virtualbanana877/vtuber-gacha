@@ -185,6 +185,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         <Link href="/submit" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
           {t.submitLink}
         </Link>
+        <Link href="/vtubers" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+          {t.dbLink}
+        </Link>
         <p className="pt-2 text-center text-xs text-[#9a9aae]">
           {t.unofficial} <Link href="/about" className="underline">{t.aboutLink}</Link>
         </p>

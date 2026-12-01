@@ -130,6 +130,9 @@ export default function CollectionPage() {
       <Link href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
         {t.submitLink}
       </Link>
+      <Link href="/vtubers" className="mt-1 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+        {t.dbLink}
+      </Link>
     </main>
   );
 }
