@@ -24,11 +24,17 @@ function pickName(n = {}) {
   const def = typeof n.default === "string" ? n.default.toLowerCase() : Object.keys(m)[0];
   return { name: m.jp || m.en || m[def] || Object.values(m)[0], nameJp: m.jp, nameEn: m.en, lang: def };
 }
-// Holodex の name は "Pekora Ch. 兎田ぺこら" のような形。日本語が続くならそちらを、なければ前半を使う
+// 名前全体が括弧で囲まれている(「【ななしいんく】」のように、事務所名などのタグだけ)
+const BRACKETED = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/;
+const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
+// Holodex の name は "Pekora Ch. 兎田ぺこら" や "ひなた Ch. 【ななしいんく】" のような形。名前らしい側を選ぶ
 function cleanHolodexName(s) {
   const m = s.match(/^(.*?)\s+(?:Ch\.|Channel)\s*(.*)$/i);
   if (!m) return s;
-  return /[\u3040-\u30ff\u4e00-\u9fff]/.test(m[2]) ? m[2] : m[1] || s;
+  const [, a, b] = m;
+  if (!b || BRACKETED.test(b)) return a || s; // 後ろが【事務所】だけなら、前の名前を採用
+  if (CJK.test(b) && !CJK.test(a)) return b; // 前が英語名で、後ろが日本語名なら、後ろを採用
+  return a || s;
 }
 
 async function loadVdb() {
@@ -123,7 +129,7 @@ async function loadYoutube() {
 
 const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube]];
 const PRI = { // 項目ごとの優先順位
-  name: ["holodex", "vdb", "1b", "taiwan", "youtube"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
+  name: ["youtube", "ytt", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
   group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "youtube", "vdb"],
   subscriberCount: ["holodex", "taiwan", "1b", "youtube"], language: ["holodex", "vdb", "taiwan", "1b", "youtube"], isActive: ["holodex", "1b", "taiwan", "youtube"],
 };
@@ -147,8 +153,10 @@ if (!merged.size) throw new Error("どのソースからも取得できません
 
 // YouTubeのチャンネル設定にある「国」(discover-youtube.mjs が既知のVtuberにも集めたもの)
 try {
-  const { countries = {} } = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
+  const { countries = {}, titles = {} } = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
   for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
+  // 名前は、YouTube上の正式なチャンネル名をそのまま優先して使う
+  for (const [id, t] of Object.entries(titles)) if (t && merged.has(id)) merged.get(id).ytt = { id, name: t };
 } catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
 
 const pick = (parts, field) => {
@@ -160,7 +168,9 @@ const list = [];
 for (const [id, parts] of merged) {
   const sources = Object.keys(parts);
   if (sources.length > 1) multi++;
-  const name = pick(parts, "name") ?? Object.values(parts).map((p) => p.name).find(Boolean);
+  // 名前の候補を優先順に並べ、括弧だけのもの(事務所名などのタグ)は避ける
+  const cands = [...PRI.name.map((s) => parts[s]?.name), ...PRI.nameEn.map((s) => parts[s]?.nameEn), ...PRI.nameJp.map((s) => parts[s]?.nameJp)].filter(Boolean);
+  const name = cands.find((x) => !BRACKETED.test(x));
   if (!name) { nameless++; continue; }
   const g = pick(parts, "group");
   list.push({
@@ -185,6 +195,6 @@ writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringi
 
 const n = (x) => x.toLocaleString("ja-JP");
 console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));
-console.log(`複数ソースで一致: ${n(multi)}件 / 名前なしで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
+console.log(`複数ソースで一致: ${n(multi)}件 / 名前なし・括弧だけで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
 if (failed.length) console.warn(`失敗したソース: ${failed.join(", ")}`);
 if (Object.keys(stat).length < 2 || !stat.vdb || !stat.holodex) console.warn("⚠ vdb と Holodex の両方がマージされていません(完成条件を満たしていません)");

@@ -1,5 +1,6 @@
 // YouTube Data API v3 で、日本の個人勢を中心にVtuberチャンネルの候補を探して scripts/sources/discovered.json に溜める (Node 18+)
 //   $env:YOUTUBE_API_KEY="キー"; node scripts/discover-youtube.mjs [--searches=95] [--budget=9000] [--queries=6] [--pages=4] [--crawl]
+//   --no-search  検索をせず、チャンネル名と国の取得だけ行う
 //   --crawl  既知のVtuberの「おすすめチャンネル」と公開の登録チャンネルをたどって、新しい候補を集める(検索の枠は使わない)
 //   --slice=quarter  チャンネル開設時期(3か月ごと)で区切って検索。取れる数が増える(--slice=month でさらに細かく)
 // 実行するたびに、検索語を日替わりでずらして新しい候補を追加します(1日1回程度が目安)。
@@ -15,6 +16,7 @@ const SLICE = (process.argv.find((a) => a.startsWith("--slice=")) ?? "").split("
 const PAGES = arg("pages", SLICE ? 1 : 4);
 const NQ = arg("queries", SLICE ? 2 : 6);
 const CRAWL = process.argv.includes("--crawl");
+const NOSEARCH = process.argv.includes("--no-search"); // 検索をせず、チャンネル名・国の取得だけ行う(数百ユニットで済む)
 const SEEDS = arg("seeds", 3000); // 1回にたどるチャンネル数(1チャンネル2ユニット)
 const CRAWL_UNITS = arg("crawl-units", 5000); // たどるのに使うユニットの上限
 const CACHE = new URL("./sources/discovered.json", import.meta.url);
@@ -40,6 +42,7 @@ const WINDOWS = SLICE ? windows(SLICE) : [null];
 // 判定: Vtuberらしい語があり、切り抜き・まとめ等のチャンネルは除く
 const IS_V = /v\s?-?tuber|ぶいちゅーばー|ブイチューバー|バーチャル\s?(?:youtuber|ユーチューバー|ライバー|タレント|配信者|アイドル|シンガー)|個人勢|vライバー|v\s?singer|virtual\s?(?:youtuber|streamer|idol)/i;
 const BAD_TITLE = /切り抜き|切抜|clip|highlight|まとめ|反応集|リアクション|reaction|ランキング|ニュース|news|compil|アーカイブ|翻訳|字幕|非公式|ファンch|ファンチャンネル|紹介|解説|情報局/i;
+const BRACKET_ONLY = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/; // 【事務所名】だけ、のような名前
 const BAD_DESC = /切り抜きチャンネル|切り抜き動画を|非公式(?:の)?ファン|ファンチャンネル|まとめチャンネル|反応集/;
 
 // クォータは太平洋時間の0時にリセットされる(日本時間の午後4〜5時ごろ)。使用量は discovered.json に記録して、1日の累計で管理する
@@ -75,7 +78,7 @@ const lastUpload = async (id) =>
 const judge = (it) => {
   const s = it.snippet ?? {};
   const title = s.title ?? "", desc = s.description ?? "";
-  return IS_V.test(`${title}\n${desc}`) && !BAD_TITLE.test(title) && !BAD_DESC.test(desc) && Number(it.statistics?.videoCount ?? 0) >= 1;
+  return IS_V.test(`${title}\n${desc}`) && !BRACKET_ONLY.test(title) && !BAD_TITLE.test(title) && !BAD_DESC.test(desc) && Number(it.statistics?.videoCount ?? 0) >= 1;
 };
 const langOf = (it) => {
   const s = it.snippet ?? {}, t = `${s.title ?? ""}${s.description ?? ""}`;
@@ -107,7 +110,7 @@ try {
   const start = (Math.floor(Date.now() / DAY) * NQ) % QUERIES.length;
   const picked = Array.from({ length: Math.min(NQ, QUERIES.length) }, (_, i) => QUERIES[(start + i) % QUERIES.length]);
   console.log(`今日の検索語: ${picked.join(" / ")}`);
-  const jobs = picked.flatMap((q) => WINDOWS.flatMap((w) => ORDERS.map((order) => ({ q, order, w, token: undefined, done: false }))));
+  const jobs = NOSEARCH ? [] : picked.flatMap((q) => WINDOWS.flatMap((w) => ORDERS.map((order) => ({ q, order, w, token: undefined, done: false }))));
   console.log(`検索 ${jobs.length}本 × 最大${PAGES}ページ(最大${jobs.length * PAGES}回。今日の残り ${SEARCH_MAX - usage.search}回)`);
   try {
   for (let p = 0; p < PAGES; p++) {
@@ -175,14 +178,19 @@ try {
     else { delete cache.accepted[id]; removed++; if (it) rejected.add(id); } // 消えた or 今の基準で外れたものを整理
   }
 
-  // 3b) 国の情報(チャンネル設定の国)を、既知のVtuberにも集める。一度取れば変わりにくいので、未確認の分だけ
-  const noCountry = [...known].filter((id) => cache.countries[id] === undefined);
-  for (let i = 0; i < noCountry.length; i += 50) {
-    const chunk = noCountry.slice(i, i + 50);
+  // 3b) YouTube上の正式なチャンネル名と、チャンネル設定の国を、既知のVtuberにも集める(未確認の分だけ。名前は30日ごとに取り直す)
+  cache.titles ??= {};
+  if (!cache.titlesAt || Date.now() - Date.parse(cache.titlesAt) > 30 * DAY) { cache.titles = {}; cache.titlesAt = new Date().toISOString(); }
+  const needInfo = [...known].filter((id) => cache.countries[id] === undefined || cache.titles[id] === undefined);
+  for (let i = 0; i < needInfo.length; i += 50) {
+    const chunk = needInfo.slice(i, i + 50);
     const got = await channels(chunk);
-    for (const id of chunk) cache.countries[id] = got.get(id)?.snippet?.country ?? "";
+    for (const id of chunk) {
+      cache.countries[id] = got.get(id)?.snippet?.country ?? "";
+      cache.titles[id] = got.get(id)?.snippet?.title ?? "";
+    }
   }
-  if (noCountry.length) console.log(`国の確認: ${noCountry.length}件`);
+  if (needInfo.length) console.log(`チャンネル名・国の確認: ${needInfo.length}件`);
 
   // 4) 最新の投稿日(活動中かどうかの目安)。新規と、30日以上確認していない分
   const need = Object.values(cache.accepted).filter((r) => !r.checkedAt || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
@@ -192,7 +200,7 @@ try {
   console.warn(`\n${e.message}`);
 } finally {
   mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
-  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries,
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt,
     pending: (queueReady ? queue.slice(done) : [...new Set([...cache.pending, ...found])]).slice(0, 300000) }));
   console.log(`今日の累計: 検索 ${usage.search}回・その他 ${usage.units}ユニット / 今回の追加 ${added}件 / 削除 ${removed}件 / 採用済み合計 ${Object.keys(cache.accepted).length}件`);
 }
