@@ -1,6 +1,7 @@
 # Vtuberガチャ(非公式)
 
-演出は「カプセルが割れる」、結果は「ホロカード」(全員UR)。現在はダミー12人のデータで動きます。
+演出は「カプセルが割れる」、結果は「ホロカード」(全員UR)。データは `public/data/vtubers.json` の実データ(約6,900人)で動きます。ダミーデータは入っていません。
+引いたVtuberは端末に保存され、`/collection` の図鑑で一覧できます。
 
 ## セットアップ
 ```
@@ -12,6 +13,7 @@ npm run dev   # http://localhost:3000
 ```
 HOLODEX_API_KEY=xxxx npm run data
 ```
+国だけを補いたいときは、既存データに対して `node scripts/enrich-country.mjs` を実行します(`--online` を付けるとTaiwanデータの国籍で正確に補えます)。
 vdb / Holodex / VTuber 1B / Taiwan VTuber Tracking Data を、YouTubeチャンネルID(UC…)で突き合わせて `public/data/vtubers.json` を作ります。1つのソースが失敗しても残りで続行し、最後に件数とソース別の内訳を表示します。
 
 - Holodex APIキー: holodex.net にログインし、アカウント設定から無料で発行できます。
@@ -37,6 +39,22 @@ GitHubにpushしてVercelでImportするだけです。環境変数 `NEXT_PUBLIC
 手元でも同じキーで実行する場合は、YouTube APIの1日の枠(無料は10,000ユニット)を取り合わないよう、同じ日に両方を回さないでください。
 
 YouTube APIの無料枠は、`search.list` が1日100回まで、それ以外が1日10,000ユニットまでで、太平洋時間の0時(日本時間の午後4〜5時ごろ)にリセットされます。ワークフローをリセット直後に実行するのは、そのためです。
+
+## いないVtuberの投稿(/submit)
+サイトの `/submit` から、ガチャに出てこないVtuberのYouTubeチャンネルURLを誰でも投稿できます。流れはこうです。
+
+1. 投稿されると、サーバー(`/api/submit`)がYouTube APIでチャンネルを確認します。Vtuberらしい説明がないチャンネルや、切り抜き等のチャンネルは弾きます。すでに一覧にいる人も弾きます。
+2. 通った分は、リポジトリの `scripts/sources/submissions.json` に自動でコミットされます。
+3. データ統合(`npm run data` / 毎日のGitHub Actions)が submissions を1つのソースとして取り込みます。投稿時にワークフローの起動も試みるので、うまくいけばその日のうちに反映されます。
+
+使うには、Vercelの環境変数に次の3つを設定してください(詳しくは `.env.example`)。
+
+- `YOUTUBE_API_KEY`: チャンネル確認用。GitHub Secretsに登録済みのものと同じで構いません。
+- `GITHUB_REPO`: このリポジトリを `owner/repo` の形で。
+- `GITHUB_TOKEN_SUBMIT`: このリポジトリ専用の fine-grained Personal Access Token。GitHubの Settings → Developer settings → Personal access tokens → Fine-grained tokens で発行し、対象リポジトリをこのリポジトリだけに絞って、Repository permissions の Contents = Read and write と Actions = Read and write を許可してください。
+
+設定が終わるまでは、`/submit` に「まだ投稿の受け付け設定が終わっていません」と表示されます。
+注意: 投稿の確認は自動判定のみで、完璧ではありません。おかしなものが入っていたら `scripts/sources/submissions.json` からその行を消せば、次の統合で消えます(他のソースにも載っている人は、そちらからは残ります)。
 
 ## 国と多言語
 - 各Vtuberの `country`(JP, TW など)は、Taiwan VTuber Tracking Dataの国籍 > YouTubeのチャンネル設定の国 > 言語からの推定(日本語→JP、インドネシア語→IDなど)の順で決めます。分からないものは「不明」になります。YouTubeの国設定は任意なので、空のチャンネルも多くあります。

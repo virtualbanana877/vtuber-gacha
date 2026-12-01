@@ -1,0 +1,218 @@
+// 複数ソースをYouTubeチャンネルIDでマージして public/data/vtubers.json を生成する (Node 18+)
+//   HOLODEX_API_KEY=xxxx npm run data
+// ソース: vdb.vtbs.moe / Holodex API / VTuber 1B (channels.csv) / Taiwan VTuber Tracking Data
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const OUT = new URL("../public/data/vtubers.json", import.meta.url);
+const OVR = new URL("./overrides.json", import.meta.url); // 任意: { "<channelId>": { "group": "...", "isActive": false } }
+// VTuber 1B の channels.csv は Kaggle(VTuber 1B Elements)から手動でダウンロードして置く
+const CSV_PATH = process.env.VTUBER_1B_CSV ?? fileURLToPath(new URL("./sources/channels.csv", import.meta.url));
+const HOLODEX_KEY = process.env.HOLODEX_API_KEY;
+const TAIWAN_URL = "https://raw.githubusercontent.com/TaiwanVtuberData/TaiwanVTuberTrackingDataJson/master/api/v2/all/vtubers/all.json";
+const ID_RE = /^UC[\w-]{22}$/;
+const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
+const LANG_COUNTRY = { jp: "JP", id: "ID", kr: "KR", ko: "KR", th: "TH", vi: "VN" }; // 国が分からないときの、言語からの推定
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const str = (s) => (typeof s === "string" && s.trim() ? s.trim() : undefined);
+const num = (n) => (n != null && n !== "" && Number.isFinite(Number(n)) ? Number(n) : undefined);
+
+// vdb の name は jp/en/cn/CN… とキーの大文字小文字が混在。表示名は jp > en > default
+function pickName(n = {}) {
+  const m = {};
+  for (const [k, v] of Object.entries(n)) if (k !== "extra" && k !== "default" && typeof v === "string") m[k.toLowerCase()] = v;
+  const def = typeof n.default === "string" ? n.default.toLowerCase() : Object.keys(m)[0];
+  return { name: m.jp || m.en || m[def] || Object.values(m)[0], nameJp: m.jp, nameEn: m.en, lang: def };
+}
+// 名前全体が括弧で囲まれている(「【ななしいんく】」のように、事務所名などのタグだけ)
+const BRACKETED = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/;
+const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
+const KANA = /[\u3040-\u30ff]/; // 名前にカナがあれば日本語圏と推定する用
+// Holodex の name は "Pekora Ch. 兎田ぺこら" や "ひなた Ch. 【ななしいんく】" のような形。名前らしい側を選ぶ
+function cleanHolodexName(s) {
+  const m = s.match(/^(.*?)\s+(?:Ch\.|Channel)\s*(.*)$/i);
+  if (!m) return s;
+  const [, a, b] = m;
+  if (!b || BRACKETED.test(b)) return a || s; // 後ろが【事務所】だけなら、前の名前を採用
+  if (CJK.test(b) && !CJK.test(a)) return b; // 前が英語名で、後ろが日本語名なら、後ろを採用
+  return a || s;
+}
+
+async function loadVdb() {
+  const r = await fetch("https://vdb.vtbs.moe/json/list.json");
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const { vtbs } = await r.json();
+  const groups = new Map(vtbs.filter((v) => v.type === "group").map((g) => [g.uuid, pickName(g.name).name]));
+  const out = [];
+  let handleOnly = 0;
+  for (const v of vtbs) {
+    if (v.type !== "vtuber" || v.bot) continue; // 個人のVtuberのみ
+    const yt = v.accounts?.find((a) => a.platform === "youtube" && a.type === "official"); // 中継(relay)は除外
+    if (!yt) { if (v.accounts?.some((a) => a.platform === "youtubeAt")) handleOnly++; continue; }
+    const n = pickName(v.name);
+    out.push({ id: yt.id, name: n.name, nameJp: n.nameJp, nameEn: n.nameEn, group: v.group_name || groups.get(v.group), language: n.lang ? [n.lang] : undefined });
+  }
+  if (handleOnly) console.log(`  vdb: ハンドルのみでチャンネルIDが無い ${handleOnly}件は対象外`);
+  return out;
+}
+
+async function loadHolodex() {
+  if (!HOLODEX_KEY) throw new Error("HOLODEX_API_KEY が未設定");
+  const PAGE = 50, all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const r = await fetch(`https://holodex.net/api/v2/channels?type=vtuber&limit=${PAGE}&offset=${offset}`, { headers: { "X-APIKEY": HOLODEX_KEY } });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 120)}`);
+    const rows = await r.json();
+    all.push(...rows);
+    process.stdout.write(`\r  Holodex: 取得中 ${all.length}件`);
+    if (rows.length < PAGE) break;
+    await sleep(300); // レート制限への配慮
+  }
+  console.log();
+  return all.map((c) => ({
+    id: c.id, name: str(c.name) && cleanHolodexName(c.name), nameEn: str(c.english_name), group: str(c.org), thumbnail: str(c.photo),
+    subscriberCount: num(c.subscriber_count), language: c.lang ? [LANG[c.lang] ?? c.lang] : undefined,
+    isActive: typeof c.inactive === "boolean" ? !c.inactive : undefined,
+  }));
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); f = ""; if (row.length > 1 || row[0] !== "") rows.push(row); row = []; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+async function load1b() {
+  if (!existsSync(CSV_PATH)) throw new Error(`channels.csv が見つかりません (${CSV_PATH})。Kaggle の VTuber 1B Elements からダウンロードして置いてください`);
+  const [head, ...rows] = parseCsv(readFileSync(CSV_PATH, "utf-8"));
+  const ix = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  return rows.map((r) => ({
+    id: r[ix.channelId], name: str(r[ix.name]), nameEn: str(r[ix.englishName]), group: str(r[ix.affiliation]), thumbnail: str(r[ix.photo]),
+    subscriberCount: num(r[ix.subscriptionCount]), isActive: r[ix.group] === "INACTIVE" ? false : undefined, // 古い可能性があるので、活動中とは断定しない
+  }));
+}
+
+async function loadTaiwan() {
+  const r = await fetch(TAIWAN_URL);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  const list = Array.isArray(j) ? j : j.VTubers ?? j.vtubers ?? [];
+  const nat = { TW: "cn", HK: "cn", JP: "jp" }; // 国籍からの推定
+  const out = list.filter((v) => v?.YouTube?.id).map((v) => ({
+    id: v.YouTube.id, name: str(v.name), thumbnail: str(v.imgUrl), group: str(v.group),
+    subscriberCount: v.YouTube.subscriber?.tag === "has" ? num(v.YouTube.subscriber.count) : undefined,
+    language: nat[v.nationality] ? [nat[v.nationality]] : undefined,
+    country: /^[A-Z]{2}$/.test(v.nationality ?? "") ? v.nationality : undefined,
+    isActive: v.activity === "graduate" ? false : v.activity === "active" ? true : undefined,
+  }));
+  if (!out.length) throw new Error("想定したJSON構造ではありませんでした(0件)");
+  return out;
+}
+
+// discover-youtube.mjs が溜めた候補。最後の投稿が180日以内なら活動中とみなす
+async function loadYoutube() {
+  const f = new URL("./sources/discovered.json", import.meta.url);
+  if (!existsSync(f)) throw new Error("未実行です(node scripts/discover-youtube.mjs で作成できます)");
+  const { accepted = {} } = JSON.parse(readFileSync(f, "utf-8"));
+  const limit = Date.now() - 180 * 86400000;
+  return Object.values(accepted).map((r) => ({
+    id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount, language: r.language, country: r.country,
+    isActive: !r.checkedAt ? undefined : r.lastUpload ? Date.parse(r.lastUpload) > limit : false, // 未確認は不明のまま(活動中扱い)
+  }));
+}
+
+// サイトの /submit から投稿された分。検証済みのチャンネル情報がそのまま入っている
+async function loadSubmissions() {
+  const f = new URL("./sources/submissions.json", import.meta.url);
+  if (!existsSync(f)) throw new Error("submissions.json がありません");
+  const rows = JSON.parse(readFileSync(f, "utf-8"));
+  if (!Array.isArray(rows)) throw new Error("submissions.json の形式が違います(配列ではありません)");
+  return rows.map((r) => ({
+    id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount,
+    language: r.language, country: r.country, isActive: r.isActive ?? true,
+  }));
+}
+
+const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions]];
+const PRI = { // 項目ごとの優先順位
+  name: ["youtube", "ytt", "submission", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
+  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "submission", "youtube"], thumbnail: ["holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
+  subscriberCount: ["holodex", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
+};
+
+const merged = new Map(); // channelId -> { source: partial }
+const stat = {}, failed = [];
+let raw = 0;
+for (const [src, fn] of SOURCES) {
+  try {
+    console.log(`[${src}] 取得中...`);
+    const rows = (await fn()).filter((x) => ID_RE.test(x.id ?? "")); // IDが無い・不正なものは除外
+    stat[src] = rows.length; raw += rows.length;
+    for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id)[src] = x; }
+    console.log(`[${src}] ${rows.length}件`);
+  } catch (e) {
+    failed.push(src);
+    console.error(`[${src}] 失敗: ${e.message}`); // 失敗しても他のソースで続行
+  }
+}
+if (!merged.size) throw new Error("どのソースからも取得できませんでした。既存の vtubers.json は変更していません");
+
+// YouTubeのチャンネル設定にある「国」(discover-youtube.mjs が既知のVtuberにも集めたもの)
+try {
+  const { countries = {}, titles = {} } = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
+  for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
+  // 名前は、YouTube上の正式なチャンネル名をそのまま優先して使う
+  for (const [id, t] of Object.entries(titles)) if (t && merged.has(id)) merged.get(id).ytt = { id, name: t };
+} catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
+
+const pick = (parts, field) => {
+  for (const s of PRI[field]) { const v = parts[s]?.[field]; if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return v; }
+};
+const ovr = existsSync(OVR) ? JSON.parse(readFileSync(OVR, "utf-8")) : {};
+let multi = 0, nameless = 0;
+const list = [];
+for (const [id, parts] of merged) {
+  const sources = Object.keys(parts);
+  if (sources.length > 1) multi++;
+  // 名前の候補を優先順に並べ、括弧だけのもの(事務所名などのタグ)は避ける
+  const cands = [...PRI.name.map((s) => parts[s]?.name), ...PRI.nameEn.map((s) => parts[s]?.nameEn), ...PRI.nameJp.map((s) => parts[s]?.nameJp)].filter(Boolean);
+  const name = cands.find((x) => !BRACKETED.test(x));
+  if (!name) { nameless++; continue; }
+  const g = pick(parts, "group");
+  // 国: ソースの国 > 言語からの推定。Taiwanソースで言語cnならTWと推定し、名前にカナがあればJPと推定する
+  const lang0 = (pick(parts, "language") ?? [])[0];
+  let country = pick(parts, "country") ?? LANG_COUNTRY[lang0];
+  if (!country && sources.includes("taiwan") && lang0 === "cn") country = "TW";
+  if (!country && KANA.test(name)) country = "JP";
+  list.push({
+    id, name, nameJp: pick(parts, "nameJp"), nameEn: pick(parts, "nameEn"),
+    channelUrl: `https://www.youtube.com/channel/${id}`,
+    thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
+    group: !g || /^indep/i.test(g) ? "Independent" : g,
+    language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
+    country,
+    ...(ovr[id] ?? {}),
+  });
+}
+list.sort((a, b) => (a.id < b.id ? -1 : 1));
+// 一部のソースが落ちて、データが急に減ったまま公開されるのを防ぐ(意図的に減らすときは FORCE=1)
+if (existsSync(OUT) && !process.env.FORCE) {
+  let prev = 0;
+  try { prev = JSON.parse(readFileSync(OUT, "utf-8")).length; } catch { /* 読めなければ比較しない */ }
+  if (list.length < prev * 0.8) throw new Error(`件数が前回(${prev})より2割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+}
+writeFileSync(OUT, JSON.stringify(list, null, 1));
+writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), count: list.length })); // /about の「データ取得日」用
+
+const n = (x) => x.toLocaleString("ja-JP");
+console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));
+console.log(`複数ソースで一致: ${n(multi)}件 / 名前なし・括弧だけで除外: ${nameless}件 / 登録者数あり: ${n(list.filter((v) => v.subscriberCount != null).length)}件 / 国あり: ${n(list.filter((v) => v.country).length)}件`);
+if (failed.length) console.warn(`失敗したソース: ${failed.join(", ")}`);
+if (Object.keys(stat).length < 2 || !stat.vdb || !stat.holodex) console.warn("⚠ vdb と Holodex の両方がマージされていません(完成条件を満たしていません)");

@@ -1,0 +1,212 @@
+// YouTube Data API v3 で、日本の個人勢を中心にVtuberチャンネルの候補を探して scripts/sources/discovered.json に溜める (Node 18+)
+//   $env:YOUTUBE_API_KEY="キー"; node scripts/discover-youtube.mjs [--searches=95] [--budget=9000] [--queries=6] [--pages=4] [--crawl]
+//   --no-search  検索をせず、チャンネル名と国の取得だけ行う
+//   --crawl  既知のVtuberの「おすすめチャンネル」と公開の登録チャンネルをたどって、新しい候補を集める(検索の枠は使わない)
+//   --slice=quarter  チャンネル開設時期(3か月ごと)で区切って検索。取れる数が増える(--slice=month でさらに細かく)
+// 実行するたびに、検索語を日替わりでずらして新しい候補を追加します(1日1回程度が目安)。
+// 終わったら `npm run data` を実行すると、vtubers.json にマージされます。
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+
+const KEY = process.env.YOUTUBE_API_KEY;
+if (!KEY) throw new Error("YOUTUBE_API_KEY を環境変数に設定してください");
+const arg = (n, d) => { const m = process.argv.find((a) => a.startsWith(`--${n}=`)); return m ? Number(m.split("=")[1]) : d; };
+const SEARCH_MAX = arg("searches", 95); // search.list は1日100回までの別枠。余裕を残す
+const UNITS_MAX = arg("budget", 9000); // それ以外(channels, playlistItems)は1日10,000ユニットまで
+const SLICE = (process.argv.find((a) => a.startsWith("--slice=")) ?? "").split("=")[1]; // quarter | month: チャンネル開設時期で区切って検索し、取れる数を増やす
+const PAGES = arg("pages", SLICE ? 1 : 4);
+const NQ = arg("queries", SLICE ? 2 : 6);
+const CRAWL = process.argv.includes("--crawl");
+const NOSEARCH = process.argv.includes("--no-search"); // 検索をせず、チャンネル名・国の取得だけ行う(数百ユニットで済む)
+const SEEDS = arg("seeds", 3000); // 1回にたどるチャンネル数(1チャンネル2ユニット+登録チャンネルのページ数)
+const CRAWL_UNITS = arg("crawl-units", 5000); // たどるのに使うユニットの上限
+const CACHE = new URL("./sources/discovered.json", import.meta.url);
+const KNOWN = new URL("../public/data/vtubers.json", import.meta.url);
+const DAY = 86400000;
+
+const QUERIES = ["個人勢Vtuber", "新人Vtuber", "Vtuber 初配信", "バーチャルYouTuber 個人勢", "Vtuber 歌ってみた", "Vtuber ゲーム実況", "Vtuber 雑談配信", "Vtuber 自己紹介",
+  "Vtuber ASMR", "Vtuber 歌枠", "Vtuber ホラーゲーム", "Vtuber マイクラ", "Vtuber APEX", "Vtuber 雀魂", "Vtuber 料理", "Vtuber 朗読", "Vtuber お絵描き", "Vtuber 解説",
+  "Vtuber ボイスドラマ", "男性Vtuber", "Vtuber 準備中", "Vtuber 3D", "動物 Vtuber", "魔王 Vtuber", "天使 Vtuber", "猫 Vtuber", "狐 Vtuber", "犬 Vtuber", "龍 Vtuber", "ロボット Vtuber",
+  "ご当地Vtuber", "大学生 Vtuber", "社会人 Vtuber", "声優志望 Vtuber", "VSinger", "Vtuber 作曲", "Vtuber 英語", "Vtuber 韓国", "Vtuber RPG", "Vtuber レトロゲーム"];
+const ORDERS = SLICE ? ["relevance"] : ["relevance", "date", "viewCount"];
+function windows(kind) {
+  const step = kind === "month" ? 1 : 3, out = [], now = new Date();
+  for (let d = new Date(Date.UTC(2017, 9, 1)); d < now; ) {
+    const e = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + step, 1));
+    out.push({ after: d.toISOString(), before: e.toISOString() });
+    d = e;
+  }
+  return out;
+}
+const WINDOWS = SLICE ? windows(SLICE) : [null];
+
+// 判定: Vtuberらしい語があり、切り抜き・まとめ等のチャンネルは除く
+const IS_V = /v\s?-?tuber|ぶいちゅーばー|ブイチューバー|バーチャル\s?(?:youtuber|ユーチューバー|ライバー|タレント|配信者|アイドル|シンガー)|個人勢|vライバー|v\s?singer|virtual\s?(?:youtuber|streamer|idol)/i;
+const BAD_TITLE = /切り抜き|切抜|clip|highlight|まとめ|反応集|リアクション|reaction|ランキング|ニュース|news|compil|アーカイブ|翻訳|字幕|非公式|ファンch|ファンチャンネル|紹介|解説|情報局/i;
+const BRACKET_ONLY = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/; // 【事務所名】だけ、のような名前
+const BAD_DESC = /切り抜きチャンネル|切り抜き動画を|非公式(?:の)?ファン|ファンチャンネル|まとめチャンネル|反応集/;
+
+// クォータは太平洋時間の0時にリセットされる(日本時間の午後4〜5時ごろ)。使用量は discovered.json に記録して、1日の累計で管理する
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+class Stop extends Error {}
+async function api(path, params, soft = false) {
+  const isSearch = path === "search";
+  if (isSearch ? usage.search >= SEARCH_MAX : usage.units >= UNITS_MAX)
+    throw new Stop(`${isSearch ? "検索の回数" : "ユニット"}の今日の予算に達したので、ここまでで保存します`);
+  const u = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
+  u.search = new URLSearchParams({ ...params, key: KEY });
+  const r = await fetch(u);
+  if (isSearch) usage.search++; else usage.units++; // 失敗しても最低1は消費されるので数える
+  if (!r.ok) {
+    const t = await r.text();
+    if (r.status === 429 || (r.status === 403 && /quota/i.test(t))) throw new Stop("YouTube APIの1日の上限に達しました(太平洋時間の0時にリセット)。ここまでで保存します");
+    if (r.status === 404 || soft) return { items: [] }; // 登録チャンネル非公開(403)などは、空として扱う
+    throw new Error(`YouTube API ${r.status}: ${t.slice(0, 200)}`);
+  }
+  return r.json();
+}
+async function channels(ids) {
+  const map = new Map();
+  for (let i = 0; i < ids.length; i += 50) {
+    const r = await api("channels", { part: "snippet,statistics", id: ids.slice(i, i + 50).join(","), maxResults: 50 });
+    for (const it of r.items ?? []) map.set(it.id, it);
+  }
+  return map;
+}
+const lastUpload = async (id) =>
+  (await api("playlistItems", { part: "contentDetails", playlistId: "UU" + id.slice(2), maxResults: 1 })).items?.[0]?.contentDetails?.videoPublishedAt ?? null;
+
+const judge = (it) => {
+  const s = it.snippet ?? {};
+  const title = s.title ?? "", desc = s.description ?? "";
+  return IS_V.test(`${title}\n${desc}`) && !BRACKET_ONLY.test(title) && !BAD_TITLE.test(title) && !BAD_DESC.test(desc) && Number(it.statistics?.videoCount ?? 0) >= 1;
+};
+const langOf = (it) => {
+  const s = it.snippet ?? {}, t = `${s.title ?? ""}${s.description ?? ""}`;
+  if (s.country === "JP" || /[\u3040-\u30ff]/.test(t)) return "jp";
+  if (/[\uac00-\ud7af]/.test(t)) return "kr";
+  if (/[\u4e00-\u9fff]/.test(t)) return "cn";
+  return "en";
+};
+const toRec = (it, old = {}) => {
+  const t = it.snippet?.thumbnails;
+  return { ...old, id: it.id, name: it.snippet?.title ?? old.name, thumbnail: (t?.high ?? t?.medium ?? t?.default)?.url ?? old.thumbnail ?? "",
+    subscriberCount: it.statistics && !it.statistics.hiddenSubscriberCount ? Number(it.statistics.subscriberCount) : undefined,
+    videoCount: Number(it.statistics?.videoCount ?? 0), language: old.language ?? [langOf(it)], country: it.snippet?.country ?? old.country };
+};
+
+const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf-8")) : { accepted: {}, rejected: [] };
+const usage = cache.usage?.day === today ? cache.usage : { day: today, search: 0, units: 0 };
+cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= [];
+const rejected = new Set(cache.rejected);
+const knownRaw = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, "utf-8")) : [];
+const known = new Set(knownRaw.map((v) => v.id));
+const knownActive = knownRaw.filter((v) => v.isActive !== false).map((v) => v.id);
+let added = 0, rejectedNew = 0, removed = 0;
+const found = new Set();
+let queue = [], done = 0, queueReady = false; // 判定待ちの候補。止まっても、次回に持ち越す
+
+try {
+  // 1) 検索で候補を集める(検索語は日替わりでずらす)
+  const start = (Math.floor(Date.now() / DAY) * NQ) % QUERIES.length;
+  const picked = Array.from({ length: Math.min(NQ, QUERIES.length) }, (_, i) => QUERIES[(start + i) % QUERIES.length]);
+  console.log(`今日の検索語: ${picked.join(" / ")}`);
+  const jobs = NOSEARCH ? [] : picked.flatMap((q) => WINDOWS.flatMap((w) => ORDERS.map((order) => ({ q, order, w, token: undefined, done: false }))));
+  console.log(`検索 ${jobs.length}本 × 最大${PAGES}ページ(最大${jobs.length * PAGES}回。今日の残り ${SEARCH_MAX - usage.search}回)`);
+  try {
+  for (let p = 0; p < PAGES; p++) {
+    for (const j of jobs) {
+      if (j.done) continue;
+      const r = await api("search", { part: "snippet", type: "channel", q: j.q, order: j.order, regionCode: "JP", relevanceLanguage: "ja", maxResults: 50, ...(j.w ? { publishedAfter: j.w.after, publishedBefore: j.w.before } : {}), ...(j.token ? { pageToken: j.token } : {}) });
+      for (const it of r.items ?? []) if (it.id?.channelId) found.add(it.id.channelId);
+      j.token = r.nextPageToken;
+      if (!j.token) j.done = true;
+    }
+    process.stdout.write(`\r検索 ${p + 1}/${PAGES}ページ目 候補 ${found.size}件`);
+  }
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    console.warn(`\n${e.message}`); // 検索が止まっても、見つけた分の判定は続ける
+  }
+  console.log();
+
+  // 1b) たどる: 既知のVtuberの「おすすめチャンネル」と公開の登録チャンネルから、新しいチャンネルIDを集める
+  if (CRAWL) {
+    try {
+      const seeds = [...new Set([...knownActive, ...Object.keys(cache.accepted)])];
+      const todo = seeds.filter((id) => { const d = cache.crawled[id]; return !d || Date.now() - Date.parse(d) > 60 * DAY; }).slice(0, SEEDS);
+      console.log(`たどる: 今回 ${todo.length}件(シード全体 ${seeds.length}件)`);
+      const u0 = usage.units;
+      let n = 0;
+      for (const id of todo) {
+        if (usage.units - u0 >= CRAWL_UNITS) break;
+        const sec = await api("channelSections", { part: "contentDetails", channelId: id }, true);
+        for (const x of sec.items ?? []) for (const c of x.contentDetails?.channels ?? []) found.add(c);
+        // 登録チャンネルは50件で止めず、ページをたどって全部見る(最大10ページ=500件、1ページ1ユニット)
+        let subToken;
+        for (let page = 0; page < 10; page++) {
+          const sub = await api("subscriptions", { part: "snippet", channelId: id, maxResults: 50, ...(subToken ? { pageToken: subToken } : {}) }, true);
+          for (const x of sub.items ?? []) { const c = x.snippet?.resourceId?.channelId; if (c) found.add(c); }
+          subToken = sub.nextPageToken;
+          if (!subToken) break;
+        }
+        cache.crawled[id] = new Date().toISOString().slice(0, 10);
+        if (++n % 100 === 0) process.stdout.write(`\rたどる ${n}/${todo.length} 候補 ${found.size}件`);
+      }
+      console.log(`\rたどる ${n}件 完了。候補 ${found.size}件`);
+    } catch (e) {
+      if (!(e instanceof Stop)) throw e;
+      console.warn(`\n${e.message}`);
+    }
+  }
+
+  // 2) 新しい候補だけを詳しく調べて、Vtuberらしいものを残す(前回の持ち越し分も含む)
+  queue = [...new Set([...cache.pending, ...found])].filter((id) => !cache.accepted[id] && !rejected.has(id) && !known.has(id));
+  queueReady = true;
+  console.log(`判定する候補: ${queue.length}件`);
+  const ok = [];
+  for (; done < queue.length; done += 50) {
+    const chunk = queue.slice(done, done + 50);
+    const info = await channels(chunk);
+    for (const id of chunk) {
+      const it = info.get(id);
+      if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; }
+      else { rejected.add(id); rejectedNew++; }
+    }
+  }
+  console.log(`判定済み: 採用 ${added} / 除外 ${rejectedNew}`);
+
+  // 3) 既存の採用分の登録者数・サムネを更新(消えたチャンネルは外す)。YouTube APIの情報を古いまま持たないため
+  const cur = Object.keys(cache.accepted).filter((id) => !ok.includes(id));
+  const latest = await channels(cur);
+  for (const id of cur) {
+    const it = latest.get(id);
+    if (it && judge(it)) cache.accepted[id] = toRec(it, cache.accepted[id]);
+    else { delete cache.accepted[id]; removed++; if (it) rejected.add(id); } // 消えた or 今の基準で外れたものを整理
+  }
+
+  // 3b) YouTube上の正式なチャンネル名と、チャンネル設定の国を、既知のVtuberにも集める(未確認の分だけ。名前は30日ごとに取り直す)
+  cache.titles ??= {};
+  if (!cache.titlesAt || Date.now() - Date.parse(cache.titlesAt) > 30 * DAY) { cache.titles = {}; cache.titlesAt = new Date().toISOString(); }
+  const needInfo = [...known].filter((id) => cache.countries[id] === undefined || cache.titles[id] === undefined);
+  for (let i = 0; i < needInfo.length; i += 50) {
+    const chunk = needInfo.slice(i, i + 50);
+    const got = await channels(chunk);
+    for (const id of chunk) {
+      cache.countries[id] = got.get(id)?.snippet?.country ?? "";
+      cache.titles[id] = got.get(id)?.snippet?.title ?? "";
+    }
+  }
+  if (needInfo.length) console.log(`チャンネル名・国の確認: ${needInfo.length}件`);
+
+  // 4) 最新の投稿日(活動中かどうかの目安)。新規と、30日以上確認していない分
+  const need = Object.values(cache.accepted).filter((r) => !r.checkedAt || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
+  for (const r of need) { r.lastUpload = await lastUpload(r.id); r.checkedAt = new Date().toISOString(); }
+} catch (e) {
+  if (!(e instanceof Stop)) throw e;
+  console.warn(`\n${e.message}`);
+} finally {
+  mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt,
+    pending: (queueReady ? queue.slice(done) : [...new Set([...cache.pending, ...found])]).slice(0, 300000) }));
+  console.log(`今日の累計: 検索 ${usage.search}回・その他 ${usage.units}ユニット / 今回の追加 ${added}件 / 削除 ${removed}件 / 採用済み合計 ${Object.keys(cache.accepted).length}件`);
+}
