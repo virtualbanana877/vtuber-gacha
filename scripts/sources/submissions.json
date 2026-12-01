@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "id": "tw:vtubercypress",
+  "platform": "twitch",
+  "name": "VtuberCypress",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/381cb514-c95f-4e1a-b916-da0a4746c677-profile_image-300x300.png",
+  "subscriberCount": 75789,
+  "language": [
+   "en"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-01T04:51:30.841Z"
+ }
+]
