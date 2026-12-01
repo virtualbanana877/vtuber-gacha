@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const OUT = new URL("../public/data/vtubers.json", import.meta.url);
-const OVR = new URL("./overrides.json", import.meta.url); // 任意: { "<channelId>": { "group": "...", "isActive": false } }
+const OVR = new URL("./overrides.json", import.meta.url); // 任意: { "<channelId>": { "group": "...", "isActive": false, "exclude": true } }
 // VTuber 1B の channels.csv は Kaggle(VTuber 1B Elements)から手動でダウンロードして置く
 const CSV_PATH = process.env.VTUBER_1B_CSV ?? fileURLToPath(new URL("./sources/channels.csv", import.meta.url));
 const HOLODEX_KEY = process.env.HOLODEX_API_KEY;
@@ -224,6 +224,8 @@ const ovr = existsSync(OVR) ? JSON.parse(readFileSync(OVR, "utf-8")) : {};
 let multi = 0, nameless = 0, noVideo = 0;
 const list = [];
 for (const [id, parts] of merged) {
+  // 上書きリストで exclude 指定された人は、どのソースに入っていても出さない(Vtuberではない人など)
+  if (ovr[id]?.exclude) continue;
   const sources = Object.keys(parts);
   if (sources.length > 1) multi++;
   // 名前の候補を優先順に並べ、括弧だけのもの(事務所名などのタグ)は避ける
