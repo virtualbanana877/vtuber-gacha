@@ -280,7 +280,7 @@ writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringi
   count: list.length,
   yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
   tw: list.filter((v) => v.platform === "twitch").length,
-  pickup: pickupPool.slice(0, 24).map((v) => ({ id: v.id, name: v.name, thumbnail: v.thumbnail, channelUrl: v.channelUrl })),
+  pickup: pickupPool.slice(0, 18).map((v) => ({ id: v.id, name: v.name, thumbnail: v.thumbnail, channelUrl: v.channelUrl })),
 }));
 
 const n = (x) => x.toLocaleString("ja-JP");

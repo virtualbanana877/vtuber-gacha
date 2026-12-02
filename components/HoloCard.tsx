@@ -43,7 +43,7 @@ export default function HoloCard({ v }: { v: VTuber }) {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="holo-border relative h-[440px] w-[290px] rounded-[22px] p-[3px] shadow-[0_0_50px_rgba(95,242,255,.35)]"
+        className="holo-border relative h-[440px] w-[290px] rounded-[22px] p-[3px] shadow-[0_0_26px_rgba(95,242,255,.30)]"
       >
         <div className="flex h-full flex-col gap-2.5 overflow-hidden rounded-[19px] bg-[#10101a] p-3.5">
           <div className="flex items-center justify-between gap-2 text-xs" style={{ fontFamily: "var(--font-grotesk)" }}>

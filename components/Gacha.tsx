@@ -225,6 +225,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           <p className="text-center text-xs text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
             {fmt(t.statsTotal, { n: (list.length || meta?.count || 0).toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
           </p>
+          {showCapsule && (<>
           <p className="mt-3 text-center text-[10px] tracking-[.25em] text-[#6d6d82]" style={{ fontFamily: "var(--font-grotesk)" }}>{t.pickup}</p>
           <div className="marquee mt-1.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <div className="marquee-track flex w-max gap-3 py-1">
@@ -237,6 +238,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
               ))}
             </div>
           </div>
+          </>)}
         </div>
       )}
 
