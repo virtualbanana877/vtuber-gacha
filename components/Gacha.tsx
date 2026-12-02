@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { channelUrlOf, type VTuber } from "@/lib/types";
+import { channelUrlOf, thumbSm, type VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
@@ -231,7 +231,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
               {[...pickup, ...pickup].map((v, i) => (
                 <a key={`${v.id}-${i}`} href={v.channelUrl} target="_blank" rel="noopener noreferrer" aria-hidden={i >= pickup.length} tabIndex={i >= pickup.length ? -1 : undefined} className="flex w-14 shrink-0 flex-col items-center gap-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 rounded-full border border-white/15 object-cover" />
+                  <img src={thumbSm(v.thumbnail)} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 rounded-full border border-white/15 object-cover" />
                   <span className="w-full truncate text-center text-[9px] text-[#9a9aae]">{v.name}</span>
                 </a>
               ))}
@@ -284,7 +284,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pr-1">
             {ten.map((v) => (
               <button key={v.id} onClick={() => view(v)} className="flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
-                {v.thumbnail && <img src={v.thumbnail} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
+                {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold">{v.name}</span>
                   <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</span>

@@ -17,6 +17,12 @@ export type VTuber = {
   sources?: string[]; // どのソースから取れたか(デバッグ用、現在のデータには含まれない)
 };
 
+// 小さく表示する場所用に、YouTubeのアイコン画像を小さいサイズで取り直す(URLの =s数字 を差し替えるだけ)。
+// データに入っているのは 800px で、小さな表示でも大きな画像を落としてしまうため。
+export function thumbSm(url: string, size = 96): string {
+  return url.replace(/=s\d+/, `=s${size}`);
+}
+
 // チャンネルのURLは id から決まるので、データには持たせずここで組み立てる
 export function channelUrlOf(v: { id: string; platform?: string; channelUrl?: string }): string {
   if (v.channelUrl) return v.channelUrl;
