@@ -77,7 +77,7 @@ npm run dev   # http://localhost:3000
 
 ## 自動更新(GitHub Actions)
 
-`.github/workflows/update-data.yml` が毎日(日本時間 17:30)に実行されます。
+`.github/workflows/update-data.yml` が毎日(日本時間 朝6:00)に実行されます。
 
 1. YouTube の候補探索(検索 + おすすめ/登録チャンネルのたどり)+ 既知チャンネルの情報更新
 2. Twitch の候補探索
