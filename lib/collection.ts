@@ -38,3 +38,23 @@ export function addToCollection(v: VTuber): Record<string, Collected> {
   try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(all)); } catch { /* 無視 */ }
   return all;
 }
+
+// 複数人をまとめて追加する(10連用。1人ずつだと保存データ全体の読み書きが人数ぶん繰り返されるため)
+export function addManyToCollection(vs: VTuber[]): Record<string, Collected> {
+  const all = loadCollection();
+  const now = new Date().toISOString();
+  for (const v of vs) {
+    const prev = all[v.id];
+    all[v.id] = {
+      id: v.id,
+      name: v.name,
+      thumbnail: v.thumbnail || undefined,
+      group: v.group,
+      count: (prev?.count ?? 0) + 1,
+      firstAt: prev?.firstAt ?? now,
+      lastAt: now,
+    };
+  }
+  try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(all)); } catch { /* 無視 */ }
+  return all;
+}

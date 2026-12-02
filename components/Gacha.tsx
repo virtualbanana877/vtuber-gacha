@@ -6,7 +6,7 @@ import { channelUrlOf, thumbSm, type VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
-import { addToCollection, loadCollection } from "@/lib/collection";
+import { addManyToCollection, addToCollection, loadCollection } from "@/lib/collection";
 import { checkAndGrant, goalText, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
 import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
 import FilterPanel from "./Filters";
@@ -45,21 +45,15 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const cstats = useMemo(() => countryStats(list), [list]);
   // トップの統計ラインとピックアップ帯は、本データ(約3.5MB)の読み込みを待つと表示が遅れるため、
   // 小さな meta.json を先に読んで表示する。本データが届いたらそちらの値に切り替える。
-  type Meta = { count: number; yt: number; tw: number; pickup: { id: string; name: string; thumbnail: string; channelUrl: string }[] };
+  type Meta = { count: number; yt: number; tw: number };
   const [meta, setMeta] = useState<Meta | null>(null);
   useEffect(() => {
-    fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (m && Array.isArray(m.pickup)) setMeta(m); }).catch(() => { /* 取れなければ本データの表示を待つ */ });
+    fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (m && typeof m.count === "number") setMeta(m); }).catch(() => { /* 取れなければ本データの表示を待つ */ });
   }, []);
   const platCounts = useMemo(() => (list.length ? {
     yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
     tw: list.filter((v) => v.platform === "twitch").length,
   } : { yt: meta?.yt ?? 0, tw: meta?.tw ?? 0 }), [list, meta]);
-  const pickup = useMemo(() => {
-    if (!list.length) return meta?.pickup ?? [];
-    const arr = list.filter((v) => v.thumbnail);
-    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
-    return arr.slice(0, 18);
-  }, [list, meta]);
 
   // 選んだ国は端末に保存して、次回からの初期値にする
   const changeFilters = (f: Filters) => {
@@ -110,8 +104,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     setDaily(isDaily);
     setCurrent(v);
     setPhase("result");
-    collect(v);
     window.history.replaceState(null, "", `?id=${v.id}`);
+    // 保存と実績チェックは重いので、カードを描いた後に回す
+    setTimeout(() => collect(v), 80);
   };
 
   useEffect(() => {
@@ -135,14 +130,17 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     setCurrent(null);
     setPhase("shake");
     playSpin();
+    // 結果の画像は揺れている間に先読みしておく(結果が出た瞬間に読み込み始めると表示が遅れるため)
+    if (next.thumbnail) { const im = new Image(); im.src = next.thumbnail; }
     timers.current = [
       setTimeout(() => { setCurrent(next); setPhase("open"); playPop(); }, 1200),
       setTimeout(() => {
         playReveal();
         setPhase("result");
-        collect(next);
         window.history.replaceState(null, "", `?id=${next.id}`);
-      }, 2100),
+        // 保存と実績チェックは重いので、カードを描いた後に回す
+        setTimeout(() => collect(next), 80);
+      }, 1550),
     ];
   };
 
@@ -163,12 +161,15 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const finishTen = (res: VTuber[]) => {
     playTen();
     setDaily(false);
-    res.forEach((v) => addToCollection(v));
-    setCollectedCount(Object.keys(loadCollection()).length);
-    grantCheck(list);
     setTen(res);
     setPhase("ten");
     window.history.replaceState(null, "", window.location.pathname);
+    // 保存と実績チェックは重いので、一覧を描いた後にまとめて回す
+    setTimeout(() => {
+      addManyToCollection(res);
+      setCollectedCount(Object.keys(loadCollection()).length);
+      grantCheck(list);
+    }, 80);
   };
 
   const rollTen = () => { if (!busy && pool.length) finishTen(pickN(pool, 10)); };
@@ -225,20 +226,6 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           <p className="text-center text-xs text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
             {fmt(t.statsTotal, { n: (list.length || meta?.count || 0).toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
           </p>
-          {showCapsule && (<>
-          <p className="mt-3 text-center text-[10px] tracking-[.25em] text-[#6d6d82]" style={{ fontFamily: "var(--font-grotesk)" }}>{t.pickup}</p>
-          <div className="marquee mt-1.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="marquee-track flex w-max gap-3 py-1">
-              {[...pickup, ...pickup].map((v, i) => (
-                <a key={`${v.id}-${i}`} href={v.channelUrl} target="_blank" rel="noopener noreferrer" aria-hidden={i >= pickup.length} tabIndex={i >= pickup.length ? -1 : undefined} className="flex w-14 shrink-0 flex-col items-center gap-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumbSm(v.thumbnail)} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 rounded-full border border-white/15 object-cover" />
-                  <span className="w-full truncate text-center text-[9px] text-[#9a9aae]">{v.name}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-          </>)}
         </div>
       )}
 
@@ -249,21 +236,21 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           <div className="relative h-[200px] w-[176px]">
             <motion.div
               className="absolute left-0 top-0 h-[88px] w-[176px] rounded-t-full border border-cyan-glow bg-cyan-glow/10"
-              animate={phase === "idle" ? float : phase === "shake" ? shake : { y: -120, x: -50, rotate: -26, opacity: 0, transition: { duration: 0.8 } }}
+              animate={phase === "idle" ? float : phase === "shake" ? shake : { y: -120, x: -50, rotate: -26, opacity: 0, transition: { duration: 0.45 } }}
             />
             <motion.div
               className="absolute left-0 top-[92px] h-[78px] w-[176px] rounded-b-full border border-pink-glow bg-pink-glow/10"
-              animate={phase === "idle" ? float : phase === "shake" ? shake : { y: 30, opacity: 0, transition: { duration: 0.8, delay: 0.15 } }}
+              animate={phase === "idle" ? float : phase === "shake" ? shake : { y: 30, opacity: 0, transition: { duration: 0.45, delay: 0.08 } }}
             />
             {phase === "open" && (
               <>
                 <motion.div className="absolute left-3 top-[88px] h-[3px] w-[152px] bg-white shadow-[0_0_40px_16px_rgba(255,255,255,.6)]"
-                  initial={{ scaleX: 0, opacity: 1 }} animate={{ scaleX: 1.8, opacity: 0 }} transition={{ duration: 0.9 }} />
+                  initial={{ scaleX: 0, opacity: 1 }} animate={{ scaleX: 1.8, opacity: 0 }} transition={{ duration: 0.45 }} />
                 {Array.from({ length: 14 }).map((_, i) => (
                   <motion.span key={i} className="absolute left-1/2 top-[90px] h-1.5 w-1.5 rounded-full bg-cyan-glow"
                     initial={{ x: 0, y: 0, opacity: 1 }}
                     animate={{ x: Math.cos((i / 14) * Math.PI * 2) * 130, y: Math.sin((i / 14) * Math.PI * 2) * 130, opacity: 0 }}
-                    transition={{ duration: 0.9, ease: "easeOut" }} />
+                    transition={{ duration: 0.45, ease: "easeOut" }} />
                 ))}
               </>
             )}
@@ -272,9 +259,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
         {phase === "result" && current && (
           <motion.div
-            initial={{ y: 90, opacity: 0, scale: 0.8 }}
+            initial={{ y: 36, opacity: 0, scale: 0.94 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
           >
             <a href={channelUrlOf(current)} target="_blank" rel="noopener noreferrer" className="block" aria-label={current.platform === "twitch" ? t.watchTwitch : current.platform === "bilibili" ? t.watchBilibili : t.watch}>
               <HoloCard v={current} />

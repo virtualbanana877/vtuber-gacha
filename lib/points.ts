@@ -120,10 +120,18 @@ export function computeGoals(list: VTuber[], col: Record<string, Collected>): Go
   // カップリング: lib/pairs.ts の定義リスト。全員集めると解除。
   // 登録名はチャンネル名由来で「鷹嶺ルイ - holoX -」のような飾りが付くことがあるため、飾りを落とした形でも照合する
   const base = (s?: string) => (s ?? "").split(/\s*[-‐–—]\s+/)[0].split(/\s*[/／]\s*/)[0].split("【")[0].split(/\s+@/)[0].trim();
+  // 名前→本人の索引を先に1回だけ作る(以前はペアの人数ぶん全リストを毎回探し直していて、結果表示が遅れる原因になっていた)
+  const nameIndex = new Map<string, VTuber>();
+  for (const v of list) {
+    for (const nm of [v.name, v.nameJp, v.nameEn]) {
+      for (const k of [norm(nm), norm(base(nm))]) {
+        if (k && !nameIndex.has(k)) nameIndex.set(k, v);
+      }
+    }
+  }
   for (const p of PAIRS) {
     const memberGot = p.members.map((m) => {
-      const k = norm(m);
-      const hit = list.find((v) => [v.name, v.nameJp, v.nameEn].some((nm) => norm(nm) === k || norm(base(nm)) === k));
+      const hit = nameIndex.get(norm(m));
       return hit ? !!col[hit.id] : false;
     });
     push({ id: `pair-${p.id}`, kind: "pair", label: { title: p.title, members: p.members.length <= 4 ? p.members.join(" × ") : `${p.members.length}人` }, now: memberGot.filter(Boolean).length, target: p.members.length, points: p.points ?? 40 });

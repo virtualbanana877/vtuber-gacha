@@ -272,15 +272,13 @@ if (existsSync(OUT) && !process.env.FORCE) {
 // 書き出し用に軽くする(読み込み速度のため): channelUrl は id から復元できるので落とす / sources は画面表示に使わない / 空白を付けずに書く
 const out = list.map(({ sources, channelUrl, ...rest }) => rest);
 writeFileSync(OUT, JSON.stringify(out));
-// meta.json: /about の「データ取得日」用 + トップの統計ラインとピックアップ帯を、本データ(3.5MB)を待たずに先に表示するための小さな要約
-const pickupPool = list.filter((v) => v.thumbnail);
-for (let i = pickupPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pickupPool[i], pickupPool[j]] = [pickupPool[j], pickupPool[i]]; }
+// meta.json: /about の「データ取得日」用 + トップの統計ラインを、本データを待たずに先に表示するための小さな要約
+// (ピックアップ帯は動作の重さの原因になるため 2026-12-02 に撤去した)
 writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringify({
   generatedAt: new Date().toISOString(),
   count: list.length,
   yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
   tw: list.filter((v) => v.platform === "twitch").length,
-  pickup: pickupPool.slice(0, 18).map((v) => ({ id: v.id, name: v.name, thumbnail: v.thumbnail, channelUrl: v.channelUrl })),
 }));
 
 const n = (x) => x.toLocaleString("ja-JP");
