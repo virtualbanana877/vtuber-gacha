@@ -269,7 +269,9 @@ if (existsSync(OUT) && !process.env.FORCE) {
   try { prev = JSON.parse(readFileSync(OUT, "utf-8")).length; } catch { /* 読めなければ比較しない */ }
   if (list.length < prev * 0.8) throw new Error(`件数が前回(${prev})より2割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
 }
-writeFileSync(OUT, JSON.stringify(list, null, 1));
+// 書き出し用に軽くする(読み込み速度のため): channelUrl は id から復元できるので落とす / sources は画面表示に使わない / 空白を付けずに書く
+const out = list.map(({ sources, channelUrl, ...rest }) => rest);
+writeFileSync(OUT, JSON.stringify(out));
 // meta.json: /about の「データ取得日」用 + トップの統計ラインとピックアップ帯を、本データ(3.5MB)を待たずに先に表示するための小さな要約
 const pickupPool = list.filter((v) => v.thumbnail);
 for (let i = pickupPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pickupPool[i], pickupPool[j]] = [pickupPool[j], pickupPool[i]]; }

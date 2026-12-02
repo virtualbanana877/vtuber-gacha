@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type { VTuber } from "@/lib/types";
+import { channelUrlOf, type VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
@@ -274,7 +274,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 120, damping: 14 }}
           >
-            <a href={current.channelUrl} target="_blank" rel="noopener noreferrer" className="block" aria-label={current.platform === "twitch" ? t.watchTwitch : current.platform === "bilibili" ? t.watchBilibili : t.watch}>
+            <a href={channelUrlOf(current)} target="_blank" rel="noopener noreferrer" className="block" aria-label={current.platform === "twitch" ? t.watchTwitch : current.platform === "bilibili" ? t.watchBilibili : t.watch}>
               <HoloCard v={current} />
             </a>
           </motion.div>
