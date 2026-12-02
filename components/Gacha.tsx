@@ -210,7 +210,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center px-6 pb-8 pt-12">
       <div className="flex w-full items-center justify-between">
-        <p className="text-xs tracking-[.3em] text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
+        <p className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
           V GACHA
         </p>
         <div className="flex items-center gap-2">
@@ -271,8 +271,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
         {phase === "ten" && (
           <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pr-1">
-            {ten.map((v) => (
-              <button key={v.id} onClick={() => view(v)} className="flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
+            {ten.map((v, i) => (
+              <button key={v.id} onClick={() => view(v)} style={{ animationDelay: `${i * 45}ms` }} className="ten-item flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
                 {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold">{v.name}</span>
@@ -294,7 +294,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             {t.share}
           </button>
         )}
-        <button onClick={roll} disabled={busy || !pool.length}
+        <button onClick={roll} disabled={busy || !pool.length} style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.18)" }}
           className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
