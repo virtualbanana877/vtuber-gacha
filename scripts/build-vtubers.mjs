@@ -270,7 +270,16 @@ if (existsSync(OUT) && !process.env.FORCE) {
   if (list.length < prev * 0.8) throw new Error(`件数が前回(${prev})より2割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
 }
 writeFileSync(OUT, JSON.stringify(list, null, 1));
-writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), count: list.length })); // /about の「データ取得日」用
+// meta.json: /about の「データ取得日」用 + トップの統計ラインとピックアップ帯を、本データ(3.5MB)を待たずに先に表示するための小さな要約
+const pickupPool = list.filter((v) => v.thumbnail);
+for (let i = pickupPool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pickupPool[i], pickupPool[j]] = [pickupPool[j], pickupPool[i]]; }
+writeFileSync(new URL("../public/data/meta.json", import.meta.url), JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  count: list.length,
+  yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
+  tw: list.filter((v) => v.platform === "twitch").length,
+  pickup: pickupPool.slice(0, 24).map((v) => ({ id: v.id, name: v.name, thumbnail: v.thumbnail, channelUrl: v.channelUrl })),
+}));
 
 const n = (x) => x.toLocaleString("ja-JP");
 console.log(`\nソース合計 ${n(raw)}件 → 重複除去後 ${n(list.length)}件 / ` + SOURCES.map(([s]) => `${s}: ${n(stat[s] ?? 0)}`).join(" / "));

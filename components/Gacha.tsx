@@ -43,16 +43,23 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
   const pool = useMemo(() => filterList(list, filters), [list, filters]);
   const cstats = useMemo(() => countryStats(list), [list]);
-  // トップの統計ラインと、ピックアップ帯(画像のある人からランダムに18人)
-  const platCounts = useMemo(() => ({
+  // トップの統計ラインとピックアップ帯は、本データ(約3.5MB)の読み込みを待つと表示が遅れるため、
+  // 小さな meta.json を先に読んで表示する。本データが届いたらそちらの値に切り替える。
+  type Meta = { count: number; yt: number; tw: number; pickup: { id: string; name: string; thumbnail: string; channelUrl: string }[] };
+  const [meta, setMeta] = useState<Meta | null>(null);
+  useEffect(() => {
+    fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (m && Array.isArray(m.pickup)) setMeta(m); }).catch(() => { /* 取れなければ本データの表示を待つ */ });
+  }, []);
+  const platCounts = useMemo(() => (list.length ? {
     yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
     tw: list.filter((v) => v.platform === "twitch").length,
-  }), [list]);
+  } : { yt: meta?.yt ?? 0, tw: meta?.tw ?? 0 }), [list, meta]);
   const pickup = useMemo(() => {
+    if (!list.length) return meta?.pickup ?? [];
     const arr = list.filter((v) => v.thumbnail);
     for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
     return arr.slice(0, 18);
-  }, [list]);
+  }, [list, meta]);
 
   // 選んだ国は端末に保存して、次回からの初期値にする
   const changeFilters = (f: Filters) => {
@@ -213,10 +220,10 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         </div>
       </div>
 
-      {list.length > 0 && (
+      {(list.length > 0 || meta) && (
         <div className="mt-5 w-full">
           <p className="text-center text-xs text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
-            {fmt(t.statsTotal, { n: list.length.toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
+            {fmt(t.statsTotal, { n: (list.length || meta?.count || 0).toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
           </p>
           <p className="mt-3 text-center text-[10px] tracking-[.25em] text-[#6d6d82]" style={{ fontFamily: "var(--font-grotesk)" }}>{t.pickup}</p>
           <div className="marquee mt-1.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">

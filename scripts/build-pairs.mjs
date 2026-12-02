@@ -11,8 +11,14 @@ import { createHash } from "node:crypto";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const SOURCES = [
-  { key: "HOLO", url: "https://dic.pixiv.net/a/" + encodeURIComponent("ホロライブのコンビ・グループタグ一覧") },
-  // にじさんじ側は形式が違う(番号付き表・メンバーは平文)ため、対応したらここに追加する
+  { key: "HOLO", url: "https://dic.pixiv.net/a/" + encodeURIComponent("ホロライブのコンビ・グループタグ一覧"), parser: parseHolo },
+  // にじさんじ側(2026-12-01に取得確認済み。r.jina.ai経由で読めた。429は解消):
+  // 表は「| コンビ名 | メンバー |」「| グループ名 | メンバー |」の2列と、
+  // 同期ユニット系の「| 番号 | ユニット名 | メンバー |」(加入日を使う変形表もあり)の3〜4列。
+  // メンバーはリンク付きで「, 」区切りが原則だが、全角カンマ・読点・＆・スペースなし等のばらつきがあるため、
+  // 区切り文字ではなくリンク自体を抜き出す。卒業メンバーは ([名前]) のように丸括弧付きなので括弧ごと除く。
+  // 「→」を含む行(代理・交代を示す)は解釈が曖昧なため除外し、リンクになっていない平文の名前が残る行も除外する。
+  { key: "NIJI", url: "https://dic.pixiv.net/a/" + encodeURIComponent("にじさんじコンビ・グループタグ一覧"), parser: parseNiji },
 ];
 
 const norm = (s) => (s ?? "").toLowerCase().replace(/\s+/g, "");
@@ -54,12 +60,42 @@ function parseHolo(md) {
   return out;
 }
 
+function parseNiji(md) {
+  const out = [];
+  for (const line of md.split("\n")) {
+    if (!line.startsWith("|") || !line.includes("](")) continue;
+    const cells = line.split("|").map((c) => c.trim()).filter((c) => c !== "");
+    if (cells.length < 2) continue;
+    const memberCell = cells[cells.length - 1];
+    const titleCell = cells[cells.length - 2];
+    // タイトルはリンクで始まるものだけ(「未定(**[はるみや]**&紡)」のような行や見出しを弾く)
+    const tm = titleCell.match(/^\**\[([^\]]+)\]\(https:\/\/dic\.pixiv\.net\/a\/[^)]+\)/);
+    if (!tm) continue;
+    const title = tm[1].trim();
+    if (title === "コンビ名" || title === "グループ名" || title === "ユニット名") continue;
+    if (memberCell.includes("→")) continue; // 代理・交代の行は除外
+    // 卒業・脱退メンバーは ([名前](URL)) のように丸括弧付きなので、括弧ごと除く。
+    // リンクの URL 部分 (https://...) も括弧なので、直前が ] の括弧は残し、それ以外の (注釈) だけ除く。
+    let rest = memberCell
+      .replace(/\(\[[^\]]+\]\([^)]+\)\)/g, "")
+      .replace(/(?<!\])\([^()]*\)/g, "")
+      .replace(/\s*※.*$/, "");
+    const members = [...rest.matchAll(/\[([^\]]+)\]\(https:\/\/dic\.pixiv\.net\/a\/[^)]+\)/g)].map((m) => m[1].trim());
+    if (members.length === 0) continue;
+    // リンクを除いた後に文字が残っていれば、平文の名前が混ざっているので除外
+    const leftover = rest.replace(/\[[^\]]+\]\(https:\/\/dic\.pixiv\.net\/a\/[^)]+\)/g, "").replace(/[\s,，、&・]/g, "");
+    if (/[\p{L}\p{N}]/u.test(leftover)) continue;
+    out.push({ title, members });
+  }
+  return out;
+}
+
 const seen = new Set();
 const pairs = [];
 let parsed = 0, unmatched = 0;
 for (const src of SOURCES) {
   const md = await fetchMd(src);
-  for (const row of parseHolo(md)) {
+  for (const row of src.parser(md)) {
     parsed++;
     const uniq = [...new Set(row.members)];
     if (uniq.length < 2 || uniq.length > 8) continue;
@@ -77,7 +113,7 @@ pairs.sort((a, b) => a.title.localeCompare(b.title, "ja"));
 
 const today = new Date().toISOString().slice(0, 10);
 const body = `// カップリング/グループ実績の定義リスト。scripts/build-pairs.mjs で生成した(手で直す場合は再生成で消える点に注意)。
-// 出典: ピクシブ百科事典「ホロライブのコンビ・グループタグ一覧」(生成日 ${today}、解析 ${parsed} 件中メンバー全員が登録データにいた ${pairs.length} 件を採用)。
+// 出典: ピクシブ百科事典「ホロライブのコンビ・グループタグ一覧」「にじさんじコンビ・グループタグ一覧」(生成日 ${today}、解析 ${parsed} 件中メンバー全員が登録データにいた ${pairs.length} 件を採用)。
 // メンバー全員を集めると実績解除になる。手動で足す場合は PAIRS の後ろに同じ形式で追加する。
 export type PairDef = {
   id: string;
