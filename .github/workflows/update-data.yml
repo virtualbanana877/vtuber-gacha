@@ -2,7 +2,7 @@ name: update-data
 
 on:
   schedule:
-    - cron: "30 8 * * *" # 毎日、日本時間の午後5時30分(YouTube APIの枠がリセットされた直後)
+    - cron: "0 21 * * *" # 毎日、日本時間の朝6時00分(UTCでは前日21時)
   workflow_dispatch: {} # GitHubの Actions 画面から手動でも実行できる
 
 permissions:
@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: update-data
   cancel-in-progress: false
+  queue: max
 
 jobs:
   update:
