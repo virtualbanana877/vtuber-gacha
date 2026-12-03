@@ -1,3 +1,36 @@
 {
   "UCqRkLD5OCNq37AAtxStmm3A": { "exclude": true }
 }
+{
+  "UCqRkLD5OCNq37AAtxStmm3A": {
+    "exclude": true
+  },
+  "UCoSrY_IQQVpmIRZ9Xf-y93g": {
+    "country": "US",
+    "language": [
+      "en"
+    ]
+  },
+  "UCLqCmbd6bgcLaBVz3aA-68A": {
+    "country": "JP",
+    "language": [
+      "jp"
+    ],
+    "exclude": true
+  },
+  "UCvjNdLLy5sinqD92Axk8w-g": {
+    "exclude": true
+  },
+  "UCJFZiqLMntJufDCHc6bQixg": {
+    "language": [
+      "cn",
+      "en",
+      "jp"
+    ]
+  },
+  "UCjLEmnpCNeisMxy134KPwWw": {
+    "language": [
+      "id"
+    ]
+  }
+}
