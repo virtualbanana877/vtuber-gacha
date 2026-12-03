@@ -229,7 +229,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         </div>
       )}
 
-      <div className="relative mt-4 flex h-[470px] w-full items-center justify-center" aria-live="polite">
+      <div className="relative mt-4 flex h-[470px] w-full items-center justify-center overflow-clip" aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (
@@ -270,7 +270,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         )}
 
         {phase === "ten" && (
-          <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pr-1">
+          <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pb-2 pr-1">
             {ten.map((v, i) => (
               <button key={v.id} onClick={() => view(v)} style={{ animationDelay: `${i * 45}ms` }} className="ten-item flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
                 {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
