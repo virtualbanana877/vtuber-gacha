@@ -76,7 +76,7 @@ export default function CollectionPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
       <div className="flex w-full items-center justify-between">
-        <Link href="/" className="text-xs tracking-[.3em] text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
+        <Link href="/" className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
           V GACHA
         </Link>
         <LangSwitch />
