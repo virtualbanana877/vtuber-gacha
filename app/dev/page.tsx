@@ -12,6 +12,7 @@ import { channelUrlOf, thumbSm } from "@/lib/types";
 
 const PAGE = 200;
 const LANG_OPTIONS = ["jp", "en", "cn", "kr", "id", "th", "vi", "es", "pt", "fr", "de", "ru", "it", "ar", "tr", "other"];
+const LANG_LABELS: Record<string, string> = { jp: "日本語", en: "英語", cn: "中国語", kr: "韓国語", id: "インドネシア語", th: "タイ語", vi: "ベトナム語", es: "スペイン語", pt: "ポルトガル語", fr: "フランス語", de: "ドイツ語", ru: "ロシア語", it: "イタリア語", ar: "アラビア語", tr: "トルコ語", other: "その他" };
 const LS_KEY = "dev-pending-overrides";
 const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
 type SortKey = "name" | "subs" | "group";
@@ -465,7 +466,7 @@ export default function DevPage() {
                             <input type="checkbox" checked={form.language.includes(code)}
                               onChange={(e) => setForm({ ...form, language: e.target.checked ? [...form.language, code] : form.language.filter((x) => x !== code) })}
                               className="h-4 w-4" />
-                            {code}
+                            {code}（{LANG_LABELS[code] ?? code}）
                           </label>
                         ))}
                       </div>
