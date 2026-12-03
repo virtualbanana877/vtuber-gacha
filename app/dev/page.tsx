@@ -4,11 +4,17 @@ import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { channelUrlOf, thumbSm } from "@/lib/types";
 
-// 開発用: 登録データを表(Excel風)で確認するページ。サイト内からはリンクしない。
-// 不備(画像なし/登録者数なし/国なし/言語なし)を赤くハイライトし、絞り込みとCSV出力ができる。
+// 開発用: 登録データを表(Excel風)で確認・修正するページ。サイト内からはリンクしない。
+// 修正はこのブラウザ(localStorage)に貯まり、「上書きファイルを作る」で現在の overrides.json と
+// 合体した全文をコピー/ダウンロードできる。それを GitHub の scripts/overrides.json に貼って
+// コミットすると、次回のデータ更新(build-vtubers.mjs が overrides を最優先で反映)で直る。
+// ※ overrides は自動取得より優先されるため、登録者数やアイコンを直すとその人は自動更新で変わらなくなる。
 
 const PAGE = 200;
+const LS_KEY = "dev-pending-overrides";
+const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
 type SortKey = "name" | "subs" | "country" | "group";
+type Edit = Partial<Pick<VTuber, "name" | "nameEn" | "group" | "country" | "language" | "subscriberCount" | "thumbnail" | "isActive">> & { exclude?: boolean };
 
 function problemsOf(v: VTuber): string[] {
   const ps: string[] = [];
@@ -29,23 +35,46 @@ export default function DevPage() {
   const [sortKey, setSortKey] = useState<SortKey>("subs");
   const [sortDir, setSortDir] = useState<1 | -1>(-1);
   const [limit, setLimit] = useState(PAGE);
+  const [edits, setEdits] = useState<Record<string, Edit>>({});
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [form, setForm] = useState<{ name: string; nameEn: string; group: string; country: string; language: string; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
+  const [output, setOutput] = useState<string | null>(null);
+  const [outMsg, setOutMsg] = useState("");
 
   useEffect(() => {
     fetch("/data/vtubers.json")
       .then((r) => r.json())
       .then((d: VTuber[]) => setList(d))
       .catch(() => setList([]));
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) setEdits(JSON.parse(raw));
+    } catch { /* 読めなければ空で始める */ }
   }, []);
+
+  const saveEdits = (next: Record<string, Edit>) => {
+    setEdits(next);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch { /* 保存できなくても画面上は続ける */ }
+  };
+
+  // 表示用: 元データに未反映の修正を重ねたもの
+  const effective = useMemo(() => {
+    if (!list) return null;
+    return list.map((v) => {
+      const e = edits[v.id];
+      return e ? { ...v, ...e } : v;
+    });
+  }, [list, edits]);
 
   const countries = useMemo(() => {
     const m = new Map<string, number>();
-    for (const v of list ?? []) if (v.country) m.set(v.country, (m.get(v.country) ?? 0) + 1);
+    for (const v of effective ?? []) if (v.country) m.set(v.country, (m.get(v.country) ?? 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [list]);
+  }, [effective]);
 
   const stats = useMemo(() => {
     const s = { thumb: 0, subs: 0, country: 0, lang: 0, any: 0 };
-    for (const v of list ?? []) {
+    for (const v of effective ?? []) {
       const ps = problemsOf(v);
       if (ps.includes("画像なし")) s.thumb++;
       if (ps.includes("登録者数なし")) s.subs++;
@@ -54,10 +83,10 @@ export default function DevPage() {
       if (ps.length) s.any++;
     }
     return s;
-  }, [list]);
+  }, [effective]);
 
   const rows = useMemo(() => {
-    let rs = list ?? [];
+    let rs = effective ?? [];
     const needle = q.trim().toLowerCase();
     if (needle)
       rs = rs.filter((v) =>
@@ -76,7 +105,7 @@ export default function DevPage() {
       return (a.group ?? "").localeCompare(b.group ?? "", "ja") * dir;
     });
     return rs;
-  }, [list, q, pf, country, active, problemsOnly, sortKey, sortDir]);
+  }, [effective, q, pf, country, active, problemsOnly, sortKey, sortDir]);
 
   const togglePf = (x: string) => {
     setPf((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x]));
@@ -90,6 +119,87 @@ export default function DevPage() {
     }
   };
   const sortMark = (k: SortKey) => (sortKey === k ? (sortDir === 1 ? " ↑" : " ↓") : "");
+
+  const openEdit = (v: VTuber) => {
+    const orig = list?.find((x) => x.id === v.id) ?? v;
+    const e = edits[v.id] ?? {};
+    const m = { ...orig, ...e };
+    setEditingId(v.id);
+    setForm({
+      name: m.name ?? "", nameEn: m.nameEn ?? "", group: m.group ?? "", country: m.country ?? "",
+      language: (m.language ?? []).join(","), subs: m.subscriberCount != null ? String(m.subscriberCount) : "",
+      thumbnail: m.thumbnail ?? "", active: e.isActive === undefined ? "" : e.isActive ? "active" : "inactive",
+      exclude: !!e.exclude,
+    });
+    setOutput(null); setOutMsg("");
+  };
+
+  const saveEdit = () => {
+    if (!editingId || !form || !list) return;
+    const orig = list.find((x) => x.id === editingId);
+    if (!orig) return;
+    const diff: Edit = {};
+    const name = form.name.trim();
+    if (name && name !== orig.name) diff.name = name;
+    const nameEn = form.nameEn.trim();
+    if (nameEn !== (orig.nameEn ?? "")) diff.nameEn = nameEn;
+    const group = form.group.trim();
+    if (group && group !== (orig.group ?? "")) diff.group = group;
+    const ctry = form.country.trim().toUpperCase();
+    // 国を空欄に戻す指定は overrides では表せない(自動判定に戻る)ため、値がある時だけ記録する
+    if (ctry !== "" && ctry !== (orig.country ?? "")) diff.country = ctry;
+    const langs = form.language.split(/[,\/]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+    if (langs.join(",") !== (orig.language ?? []).join(",")) diff.language = langs;
+    const subs = form.subs.trim() === "" ? null : Number(form.subs);
+    if (subs !== (orig.subscriberCount ?? null) && subs !== null && Number.isFinite(subs)) diff.subscriberCount = subs;
+    const thumb = form.thumbnail.trim();
+    if (thumb !== (orig.thumbnail ?? "")) diff.thumbnail = thumb;
+    if (form.active === "active") diff.isActive = true;
+    if (form.active === "inactive") diff.isActive = false;
+    if (form.exclude) diff.exclude = true;
+    const next = { ...edits };
+    if (Object.keys(diff).length === 0) delete next[editingId];
+    else next[editingId] = diff;
+    saveEdits(next);
+    setEditingId(null); setForm(null);
+  };
+
+  const removeEdit = (id: string) => {
+    const next = { ...edits };
+    delete next[id];
+    saveEdits(next);
+    if (editingId === id) { setEditingId(null); setForm(null); }
+  };
+
+  const buildOutput = async () => {
+    setOutMsg("現在の overrides.json を GitHub から取得中…");
+    let current: Record<string, Edit> = {};
+    try {
+      const r = await fetch(OVR_URL);
+      if (r.ok) current = await r.json();
+      else setOutMsg("取得できなかったため、空の状態から作りました。");
+    } catch { setOutMsg("取得できなかったため、空の状態から作りました。"); }
+    const merged: Record<string, Edit> = { ...current };
+    for (const [id, e] of Object.entries(edits)) merged[id] = { ...(merged[id] ?? {}), ...e };
+    setOutput(JSON.stringify(merged, null, 2));
+    if (!outMsg) setOutMsg("");
+  };
+
+  const copyOutput = async () => {
+    if (!output) return;
+    try { await navigator.clipboard.writeText(output); setOutMsg("コピーしました。GitHub の scripts/overrides.json に貼ってコミットしてください。"); }
+    catch { setOutMsg("コピーできませんでした。下の枠から手でコピーしてください。"); }
+  };
+
+  const downloadOutput = () => {
+    if (!output) return;
+    const blob = new Blob([output], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "overrides.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   const exportCsv = () => {
     const head = "id,name,nameEn,nameJp,platform,group,country,language,subscriberCount,isActive,channelUrl,problems";
@@ -110,14 +220,21 @@ export default function DevPage() {
   };
 
   const sel = "min-w-0 rounded-lg border border-[#3a3a4c] bg-[#12121a] px-2 py-2 text-sm";
+  const inp = "w-full rounded-lg border border-[#3a3a4c] bg-[#12121a] px-2 py-2 text-sm";
   const miss = "bg-red-500/15 text-red-300";
   const thBtn = "cursor-pointer select-none whitespace-nowrap px-2 py-2 text-left font-semibold hover:text-white";
+  const editCount = Object.keys(edits).length;
+  const editingRow = editingId ? rows.find((v) => v.id === editingId) ?? effective?.find((v) => v.id === editingId) : undefined;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-3 py-6">
       <Link href="/" className="text-sm text-[#9a9aae]">← V GACHA</Link>
-      <h1 className="mt-2 text-xl font-bold">データ確認（開発用）</h1>
-      <p className="mt-1 text-xs text-[#9a9aae]">登録データを表で確認するページです。サイト内からはリンクしていません。</p>
+      <h1 className="mt-2 text-xl font-bold">データ確認・修正（開発用）</h1>
+      <p className="mt-1 text-xs leading-relaxed text-[#9a9aae]">
+        登録データを表で確認し、その場で直せるページです。修正はこのブラウザに保存され、
+        「上書きファイルを作る」で GitHub の scripts/overrides.json 用の全文が出ます。
+        それを貼ってコミットすると、次回のデータ更新で反映されます（上書きは自動取得より優先されます）。
+      </p>
 
       {list === null ? (
         <p className="mt-6 text-sm text-[#9a9aae]">読み込み中…</p>
@@ -130,6 +247,7 @@ export default function DevPage() {
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">登録者数なし {stats.subs.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">国なし {stats.country.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">言語なし {stats.lang.toLocaleString()}</span>
+            {editCount > 0 && <span className="rounded-full border border-[#5ff2ff] px-2.5 py-1 text-[#5ff2ff]">未反映の修正 {editCount} 件</span>}
           </div>
 
           <div className="mt-4 rounded-2xl border border-[#2c2c3c] bg-white/[.03] p-3">
@@ -165,10 +283,34 @@ export default function DevPage() {
                 不備ありのみ
               </label>
               <button onClick={exportCsv} className="ml-auto min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">
-                CSVで出す（表示中の {rows.length.toLocaleString()} 件）
+                CSVで出す（{rows.length.toLocaleString()} 件）
               </button>
             </div>
           </div>
+
+          {editCount > 0 && (
+            <div className="mt-3 rounded-2xl border border-[#5ff2ff]/40 bg-[#5ff2ff]/5 p-3">
+              <p className="text-sm">未反映の修正が {editCount} 件あります（このブラウザに保存中）。</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button onClick={buildOutput} className="min-h-[40px] rounded-lg bg-[#5ff2ff] px-3 text-sm font-bold text-black">上書きファイルを作る</button>
+                <button onClick={() => { if (confirm("未反映の修正をすべて消しますか？")) saveEdits({}); }} className="min-h-[40px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">修正をすべて消す</button>
+              </div>
+              {outMsg && <p className="mt-2 text-xs text-[#b4b4c6]">{outMsg}</p>}
+              {output && (
+                <div className="mt-2">
+                  <textarea readOnly value={output} rows={10} className="w-full rounded-lg border border-[#3a3a4c] bg-[#0a0a10] p-2 font-mono text-xs" />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button onClick={copyOutput} className="min-h-[40px] rounded-lg bg-[#5ff2ff] px-3 text-sm font-bold text-black">コピーする</button>
+                    <button onClick={downloadOutput} className="min-h-[40px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">overrides.json をダウンロード</button>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#9a9aae]">
+                    手順: GitHub の vtuber-gacha リポジトリ → scripts/overrides.json → 鉛筆マークで編集 → 全文をこれに置き換えてコミット。
+                    次回のデータ更新（毎朝6時 / 手動実行）で反映されます。反映を確認したら「修正をすべて消す」で大丈夫です。
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
           <p className="mt-3 text-sm text-[#9a9aae]">{rows.length.toLocaleString()} 件（{Math.min(limit, rows.length).toLocaleString()} 件まで表示）</p>
 
@@ -187,12 +329,13 @@ export default function DevPage() {
                   <th className="px-2 py-2 text-left font-semibold">言語</th>
                   <th className={thBtn} onClick={() => toggleSort("subs")}>登録者数{sortMark("subs")}</th>
                   <th className="px-2 py-2 text-left font-semibold">活動</th>
-                  <th className="px-2 py-2 text-left font-semibold">リンク</th>
+                  <th className="px-2 py-2 text-left font-semibold">操作</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.slice(0, limit).map((v, i) => {
                   const ps = problemsOf(v);
+                  const e = edits[v.id];
                   return (
                     <tr key={v.id} className="border-t border-[#23232f] odd:bg-white/[.02]">
                       <td className="px-2 py-1.5 text-right text-[#9a9aae]">{i + 1}</td>
@@ -202,7 +345,10 @@ export default function DevPage() {
                           <img src={thumbSm(v.thumbnail, 48)} alt="" className="h-8 w-8 rounded-full object-cover" loading="lazy" />
                         ) : "なし"}
                       </td>
-                      <td className="max-w-[220px] px-2 py-1.5 font-medium">{v.name}</td>
+                      <td className={`max-w-[220px] px-2 py-1.5 font-medium ${e?.exclude ? "text-red-300 line-through" : ""}`}>
+                        {v.name}
+                        {e && <span className="ml-1 rounded bg-[#5ff2ff]/20 px-1 text-[10px] text-[#5ff2ff]">{e.exclude ? "除外予定" : "修正あり"}</span>}
+                      </td>
                       <td className="max-w-[180px] truncate px-2 py-1.5 text-[#b4b4c6]">{v.nameEn ?? v.nameJp ?? ""}</td>
                       <td className="max-w-[150px] truncate px-2 py-1.5 text-[#9a9aae]">{v.id}</td>
                       <td className="px-2 py-1.5">{v.platform ?? "youtube"}</td>
@@ -213,8 +359,9 @@ export default function DevPage() {
                         {v.subscriberCount != null ? v.subscriberCount.toLocaleString() : "なし"}
                       </td>
                       <td className="px-2 py-1.5">{v.isActive ? "活動中" : "休止"}</td>
-                      <td className="px-2 py-1.5">
+                      <td className="whitespace-nowrap px-2 py-1.5">
                         <a href={channelUrlOf(v)} target="_blank" rel="noreferrer" className="text-[#5ff2ff] underline">開く</a>
+                        <button onClick={() => openEdit(v)} className="ml-2 rounded border border-[#3a3a4c] bg-white/5 px-2 py-1">編集</button>
                         {ps.length > 0 && <span className="ml-1 text-red-300">⚠{ps.length}</span>}
                       </td>
                     </tr>
@@ -228,6 +375,59 @@ export default function DevPage() {
             <button onClick={() => setLimit((l) => l + PAGE)} className="mt-4 min-h-[44px] w-full rounded-xl border border-[#3a3a4c] bg-white/5 text-sm">
               もっと見る（あと {(rows.length - limit).toLocaleString()} 件）
             </button>
+          )}
+
+          {editingId && form && (
+            <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 sm:items-center" onClick={() => { setEditingId(null); setForm(null); }}>
+              <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#3a3a4c] bg-[#12121a] p-4" onClick={(ev) => ev.stopPropagation()}>
+                <h2 className="text-base font-bold">データを直す</h2>
+                <p className="mt-1 break-all text-xs text-[#9a9aae]">{editingRow?.name}（{editingId}）</p>
+                <div className="mt-3 grid gap-3">
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">名前
+                    <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inp} />
+                  </label>
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">英語名
+                    <input value={form.nameEn} onChange={(e) => setForm({ ...form, nameEn: e.target.value })} className={inp} />
+                  </label>
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">グループ（個人勢は Independent）
+                    <input value={form.group} onChange={(e) => setForm({ ...form, group: e.target.value })} className={inp} />
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="grid gap-1 text-xs text-[#b4b4c6]">国（JP / TW など、空欄で不明に戻す）
+                      <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inp} placeholder="JP" />
+                    </label>
+                    <label className="grid gap-1 text-xs text-[#b4b4c6]">言語（jp,en のように）
+                      <input value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className={inp} placeholder="jp" />
+                    </label>
+                  </div>
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">登録者数（直すと自動更新で変わらなくなります）
+                    <input value={form.subs} onChange={(e) => setForm({ ...form, subs: e.target.value })} inputMode="numeric" className={inp} />
+                  </label>
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">アイコン画像URL（直すと自動更新で変わらなくなります）
+                    <input value={form.thumbnail} onChange={(e) => setForm({ ...form, thumbnail: e.target.value })} className={inp} />
+                  </label>
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">活動状態
+                    <select value={form.active} onChange={(e) => setForm({ ...form, active: e.target.value })} className={inp}>
+                      <option value="">指定しない（自動判定のまま）</option>
+                      <option value="active">活動中にする</option>
+                      <option value="inactive">休止・卒業にする</option>
+                    </select>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2 text-sm text-red-300">
+                    <input type="checkbox" checked={form.exclude} onChange={(e) => setForm({ ...form, exclude: e.target.checked })} className="h-5 w-5" />
+                    この人を除外する（VTuberではない等）
+                  </label>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button onClick={saveEdit} className="min-h-[44px] flex-1 rounded-lg bg-[#5ff2ff] px-3 font-bold text-black">修正を保存</button>
+                  <button onClick={() => { setEditingId(null); setForm(null); }} className="min-h-[44px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3">やめる</button>
+                  {edits[editingId] && (
+                    <button onClick={() => removeEdit(editingId)} className="min-h-[44px] rounded-lg border border-red-900 bg-red-500/10 px-3 text-red-300">この人の修正を取り消す</button>
+                  )}
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-[#9a9aae]">保存した修正はこのブラウザに貯まります。上の「上書きファイルを作る」で overrides.json を作って GitHub に貼ると、次回のデータ更新で実際に反映されます。</p>
+              </div>
+            </div>
           )}
         </>
       )}

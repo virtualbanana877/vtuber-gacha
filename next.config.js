@@ -1,14 +1,3 @@
-/** @type {import("next").NextConfig} */
-module.exports = {
-  reactStrictMode: true,
-  async headers() {
-    return [
-      {
-        // 登録データは1日1回の更新なので、ブラウザに1時間キャッシュ+古いデータを使いながら裏で更新する。
-        // 2回目以降のアクセスで、データのダウンロード待ちがほぼ無くなる。
-        source: "/data/:file",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
-      },
-    ];
-  },
-};
+{"name":"vtuber-gacha","version":"0.1.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","data":"node scripts/build-vtubers.mjs"},
+"dependencies":{"framer-motion":"^11.11.0","next":"^14.2.15","react":"^18.3.1","react-dom":"^18.3.1"},
+"devDependencies":{"@types/node":"^20","@types/react":"^18","@types/react-dom":"^18","autoprefixer":"^10.4.20","postcss":"^8.4.47","tailwindcss":"^3.4.14","typescript":"^5"}}
