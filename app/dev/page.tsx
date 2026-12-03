@@ -39,6 +39,10 @@ export default function DevPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<{ name: string; nameEn: string; group: string; language: string[]; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
   const [output, setOutput] = useState<string | null>(null);
+  const [pw, setPw] = useState("");
+  const [pwInput, setPwInput] = useState("");
+  const [writeMsg, setWriteMsg] = useState("");
+  const [writing, setWriting] = useState(false);
   const [outMsg, setOutMsg] = useState("");
 
   useEffect(() => {
@@ -50,6 +54,10 @@ export default function DevPage() {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) setEdits(JSON.parse(raw));
     } catch { /* 読めなければ空で始める */ }
+    try {
+      const saved = sessionStorage.getItem("dev-pw");
+      if (saved) setPw(saved);
+    } catch { /* 無視 */ }
   }, []);
 
   const saveEdits = (next: Record<string, Edit>) => {
@@ -166,6 +174,49 @@ export default function DevPage() {
     if (editingId === id) { setEditingId(null); setForm(null); }
   };
 
+  const unlock = () => {
+    const v = pwInput.trim();
+    if (!v) return;
+    setPw(v);
+    try { sessionStorage.setItem("dev-pw", v); } catch { /* 無視 */ }
+    setPwInput("");
+    setWriteMsg("");
+  };
+  const lock = () => {
+    setPw("");
+    try { sessionStorage.removeItem("dev-pw"); } catch { /* 無視 */ }
+    setEditingId(null); setForm(null);
+  };
+  const writeToGithub = async () => {
+    if (!pw || writing) return;
+    setWriting(true);
+    setWriteMsg("GitHubに書き込み中…");
+    try {
+      const r = await fetch("/api/dev-overrides", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw, edits }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.code === "ok") {
+        saveEdits({});
+        setOutput(null);
+        setWriteMsg(`書き込みました（${j.count}件）。${j.triggered ? "データ更新も起動したので、15分くらいで反映されます。" : "次回のデータ更新（毎朝6時）で反映されます。"}`);
+      } else if (j.code === "wrong_password") {
+        lock();
+        setWriteMsg("パスワードが違いました。もう一度入力してください。");
+      } else if (j.code === "not_configured") {
+        setWriteMsg("サーバー側の設定がまだです。Vercelの環境変数に DEV_PASSWORD を入れて、再デプロイしてください。");
+      } else {
+        setWriteMsg("書き込みに失敗しました。時間をおいてもう一度試してください。");
+      }
+    } catch {
+      setWriteMsg("書き込みに失敗しました。通信環境を確認してください。");
+    } finally {
+      setWriting(false);
+    }
+  };
+
   const buildOutput = async () => {
     setOutMsg("現在の overrides.json を GitHub から取得中…");
     let current: Record<string, Edit> = {};
@@ -244,6 +295,24 @@ export default function DevPage() {
             {editCount > 0 && <span className="rounded-full border border-[#5ff2ff] px-2.5 py-1 text-[#5ff2ff]">未反映の修正 {editCount} 件</span>}
           </div>
 
+          {!pw ? (
+            <div className="mt-4 rounded-2xl border border-[#2c2c3c] bg-white/[.03] p-3">
+              <p className="text-sm">編集するにはパスワードが必要です。</p>
+              <div className="mt-2 flex gap-2">
+                <input type="password" value={pwInput} onChange={(e) => setPwInput(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter") unlock(); }}
+                  placeholder="パスワード" className="min-w-0 flex-1 rounded-lg border border-[#3a3a4c] bg-[#12121a] px-3 py-2 text-sm" />
+                <button onClick={unlock} className="min-h-[40px] shrink-0 rounded-lg bg-[#5ff2ff] px-4 text-sm font-bold text-black">ロック解除</button>
+              </div>
+              {writeMsg && <p className="mt-2 text-xs text-amber-300">{writeMsg}</p>}
+            </div>
+          ) : (
+            <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#5ff2ff]/40 bg-[#5ff2ff]/5 p-3">
+              <p className="text-sm">編集モード中（パスワード解除済み）</p>
+              <button onClick={lock} className="ml-auto min-h-[36px] shrink-0 rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">ロックする</button>
+            </div>
+          )}
+
           <div className="mt-4 rounded-2xl border border-[#2c2c3c] bg-white/[.03] p-3">
             <input
               value={q}
@@ -286,9 +355,11 @@ export default function DevPage() {
             <div className="mt-3 rounded-2xl border border-[#5ff2ff]/40 bg-[#5ff2ff]/5 p-3">
               <p className="text-sm">未反映の修正が {editCount} 件あります（このブラウザに保存中）。</p>
               <div className="mt-2 flex flex-wrap gap-2">
-                <button onClick={buildOutput} className="min-h-[40px] rounded-lg bg-[#5ff2ff] px-3 text-sm font-bold text-black">上書きファイルを作る</button>
+                {pw && <button onClick={writeToGithub} disabled={writing} className="min-h-[40px] rounded-lg bg-[#5ff2ff] px-3 text-sm font-bold text-black disabled:opacity-50">GitHubに書き込む</button>}
+                <button onClick={buildOutput} className="min-h-[40px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">上書きファイルを作る（手動用）</button>
                 <button onClick={() => { if (confirm("未反映の修正をすべて消しますか？")) saveEdits({}); }} className="min-h-[40px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">修正をすべて消す</button>
               </div>
+              {writeMsg && <p className="mt-2 text-xs text-amber-300">{writeMsg}</p>}
               {outMsg && <p className="mt-2 text-xs text-[#b4b4c6]">{outMsg}</p>}
               {output && (
                 <div className="mt-2">
@@ -353,7 +424,7 @@ export default function DevPage() {
                       <td className="px-2 py-1.5">{v.isActive ? "活動中" : "休止"}</td>
                       <td className="whitespace-nowrap px-2 py-1.5">
                         <a href={channelUrlOf(v)} target="_blank" rel="noreferrer" className="text-[#5ff2ff] underline">開く</a>
-                        <button onClick={() => openEdit(v)} className="ml-2 rounded border border-[#3a3a4c] bg-white/5 px-2 py-1">編集</button>
+                        {pw && <button onClick={() => openEdit(v)} className="ml-2 rounded border border-[#3a3a4c] bg-white/5 px-2 py-1">編集</button>}
                         {ps.length > 0 && <span className="ml-1 text-red-300">⚠{ps.length}</span>}
                       </td>
                     </tr>
