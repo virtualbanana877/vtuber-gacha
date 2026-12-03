@@ -21,6 +21,7 @@ export type Goal = {
 
 export const COST_NEW_ONE = 30; // まだ持っていない人だけを1回引く
 export const COST_NEW_TEN = 250; // まだ持っていない人だけを10連で引く
+export const COST_TARGET = 100; // 調べたVを指名して引く(登録Vを調べる画面から)
 
 export function loadPoints(): PointState {
   try {

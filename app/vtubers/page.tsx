@@ -4,6 +4,11 @@ import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { countryLabel, fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { allGroupStats } from "@/lib/filter";
+import { motion } from "framer-motion";
+import HoloCard from "@/components/HoloCard";
+import { addToCollection, loadCollection, type Collected } from "@/lib/collection";
+import { checkAndGrant, loadPoints, spend, COST_TARGET } from "@/lib/points";
+import { playReveal } from "@/lib/sound";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
@@ -17,11 +22,17 @@ export default function VtubersPage() {
   const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
   const [group, setGroup] = useState("");
-  const [pf, setPf] = useState("");
+  const [pf, setPf] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>("subs");
   const [limit, setLimit] = useState(PAGE);
+  const [pts, setPts] = useState(0);
+  const [col, setCol] = useState<Record<string, Collected>>({});
+  const [drawn, setDrawn] = useState<VTuber | null>(null);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
+    setPts(loadPoints().balance);
+    setCol(loadCollection());
     fetch("/data/vtubers.json")
       .then((r) => r.json())
       .then((d: VTuber[]) => setList(d))
@@ -45,7 +56,7 @@ export default function VtubersPage() {
     let rs = list;
     if (country) rs = rs.filter((v) => v.country === country);
     if (group) rs = rs.filter((v) => v.group === group);
-    if (pf) rs = rs.filter((v) => (v.platform ?? "youtube") === pf);
+    if (pf.length) rs = rs.filter((v) => pf.includes(v.platform ?? "youtube"));
     if (query) rs = rs.filter((v) =>
       v.name.toLowerCase().includes(query) ||
       (v.nameEn ?? "").toLowerCase().includes(query) ||
@@ -54,7 +65,26 @@ export default function VtubersPage() {
       sort === "name" ? a.name.localeCompare(b.name, "ja") : (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1));
   }, [list, q, country, group, pf, sort]);
 
-  const searching = q.trim() !== "" || country !== "" || group !== "" || pf !== "";
+  // ポイントを払って、このVを指名して引く
+  const drawTarget = (v: VTuber) => {
+    const after = spend(COST_TARGET);
+    if (!after) { setNotice(t.notEnoughPts); return; }
+    setNotice("");
+    setPts(after.balance);
+    playReveal();
+    setDrawn(v);
+    // 保存と実績チェックは、カードを描いた後に回す(トップのガチャと同じ)
+    setTimeout(() => {
+      addToCollection(v);
+      const c2 = loadCollection();
+      setCol(c2);
+      if (list.length) setPts(checkAndGrant(list, c2).state.balance);
+    }, 80);
+  };
+
+  const togglePf = (x: string) => { setPf((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x])); setLimit(PAGE); };
+
+  const searching = q.trim() !== "" || country !== "" || group !== "" || pf.length > 0;
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
@@ -69,6 +99,8 @@ export default function VtubersPage() {
       <h1 className="mt-6 text-xl font-black">{t.dbTitle}</h1>
       <p className="mt-3 text-sm leading-6 text-[#b4b4c6]">{t.dbDesc}</p>
       {list.length > 0 && <p className="mt-2 text-sm text-[#9a9aae]">{fmt(t.dbCount, { n: list.length.toLocaleString(lang) })}</p>}
+      <p className="mt-1 text-sm text-[#9a9aae]">{t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: pts })}</span></p>
+      {notice && <p className="mt-2 text-sm font-bold text-amber-300" aria-live="polite">{notice}</p>}
 
       <input
         value={q}
@@ -80,7 +112,7 @@ export default function VtubersPage() {
         <select
           value={country}
           onChange={(e) => { setCountry(e.target.value); setGroup(""); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.dbAllCountries}</option>
           {countries.map(([c, n]) => (
@@ -90,7 +122,7 @@ export default function VtubersPage() {
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="subs">{t.zukanSortSubs}</option>
           <option value="name">{t.zukanSortName}</option>
@@ -100,24 +132,22 @@ export default function VtubersPage() {
         <select
           value={group}
           onChange={(e) => { setGroup(e.target.value); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.allGroups}</option>
           {groups.map(([g, n]) => (
             <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
           ))}
         </select>
-        <select
-          value={pf}
-          onChange={(e) => { setPf(e.target.value); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
-          aria-label={t.platform}
-        >
-          <option value="">{t.platform}: {t.any}</option>
-          <option value="youtube">YouTube</option>
-          <option value="twitch">Twitch</option>
-          <option value="bilibili">bilibili</option>
-        </select>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="text-sm text-[#9a9aae]">{t.platform}</span>
+        {[["youtube", "YouTube"], ["twitch", "Twitch"]].map(([x, label]) => (
+          <label key={x} className="flex min-h-[36px] cursor-pointer items-center gap-1.5 text-sm">
+            <input type="checkbox" checked={pf.includes(x)} onChange={() => togglePf(x)} className="h-5 w-5" />
+            {label}
+          </label>
+        ))}
       </div>
 
       {error && <p className="mt-6 text-sm text-[#b4b4c6]">{t.loadError}</p>}
@@ -135,24 +165,30 @@ export default function VtubersPage() {
 
       <div className="mt-5 grid grid-cols-3 gap-2.5">
         {rows.slice(0, limit).map((v) => (
-          <Link key={v.id} href={`/?id=${v.id}`} className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
-            <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
-              {v.thumbnail ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />
-              ) : (
-                <span className="px-2 text-center text-[10px] text-[#5a5a6e]">{v.name}</span>
-              )}
-            </div>
-            <div className="p-2">
-              <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
-              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
-              <p className="truncate text-[10px] text-[#9a9aae]">
-                {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
-                {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
-              </p>
-            </div>
-          </Link>
+          <div key={v.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
+            <Link href={`/?id=${v.id}`} className="block">
+              <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
+                {v.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="px-2 text-center text-[10px] text-[#5a5a6e]">{v.name}</span>
+                )}
+              </div>
+              <div className="p-2">
+                <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
+                <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
+                <p className="truncate text-[10px] text-[#9a9aae]">
+                  {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
+                  {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
+                </p>
+                {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{fmt(t.drawnCount, { n: col[v.id].count })}</p>}
+              </div>
+            </Link>
+            <button onClick={() => drawTarget(v)} className="mt-auto min-h-[40px] border-t border-amber-300/40 px-1 text-[11px] font-bold text-amber-200">
+              {fmt(t.dbDraw, { n: COST_TARGET })}
+            </button>
+          </div>
         ))}
       </div>
 
@@ -160,6 +196,16 @@ export default function VtubersPage() {
         <button onClick={() => setLimit((n) => n + PAGE)} className="mt-4 min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base">
           {t.showMore} ({rows.length - limit})
         </button>
+      )}
+
+      {drawn && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/75 p-6" onClick={() => setDrawn(null)}>
+          <motion.div initial={{ y: 36, opacity: 0, scale: 0.94 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 320, damping: 26 }} onClick={(e) => e.stopPropagation()}>
+            <HoloCard v={drawn} />
+          </motion.div>
+          <p className="text-sm font-bold text-amber-300">{t.dbDrawn}</p>
+          <button onClick={() => setDrawn(null)} className="min-h-[48px] rounded-2xl border border-[#3a3a4c] bg-[#10101a] px-8 text-base">{t.dbClose}</button>
+        </div>
       )}
 
       <Link href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">

@@ -19,12 +19,11 @@ export default function CollectionPage() {
   const [error, setError] = useState(false);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
-  const [showMissing, setShowMissing] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [ptsBalance, setPtsBalance] = useState(0);
   const [fCountry, setFCountry] = useState(""); // "" = すべての国、"__unknown" = 国不明
   const [fGroup, setFGroup] = useState("");
-  const [fPlatform, setFPlatform] = useState("");
+  const [fPlatform, setFPlatform] = useState<string[]>([]);
 
   useEffect(() => {
     const c = loadCollection();
@@ -38,8 +37,8 @@ export default function CollectionPage() {
       .catch(() => setError(true));
   }, []);
 
-  // 絞り込みの選択肢は、表示対象(入手済みのみ / 未入手も含む)の中から作る。国を選ぶと事務所も連動して絞る
-  const baseList = useMemo(() => list.filter((v) => showMissing || col[v.id]), [list, col, showMissing]);
+  // 絞り込みの選択肢は、入手済みの人の中から作る(未入手の人は「登録Vを調べる」画面で探す)。国を選ぶと事務所も連動して絞る
+  const baseList = useMemo(() => list.filter((v) => col[v.id]), [list, col]);
   const countryOpts = useMemo(() => {
     const m = new Map<string, number>();
     for (const v of baseList) m.set(v.country ?? "", (m.get(v.country ?? "") ?? 0) + 1);
@@ -54,11 +53,11 @@ export default function CollectionPage() {
   const rows = useMemo<Row[]>(() => {
     const query = q.trim().toLowerCase();
     let rs: Row[] = list
-      .filter((v) => showMissing || col[v.id])
+      .filter((v) => col[v.id])
       .map((v) => ({ v, c: col[v.id] }));
     if (fCountry) { const target = fCountry === "__unknown" ? "" : fCountry; rs = rs.filter(({ v }) => (v.country ?? "") === target); }
     if (fGroup) rs = rs.filter(({ v }) => v.group === fGroup);
-    if (fPlatform) rs = rs.filter(({ v }) => (v.platform ?? "youtube") === fPlatform);
+    if (fPlatform.length) rs = rs.filter(({ v }) => fPlatform.includes(v.platform ?? "youtube"));
     if (query) rs = rs.filter(({ v }) => v.name.toLowerCase().includes(query) || (v.nameEn ?? "").toLowerCase().includes(query));
     const by: Record<Sort, (a: Row, b: Row) => number> = {
       recent: (a, b) => (b.c?.lastAt ?? "").localeCompare(a.c?.lastAt ?? ""),
@@ -66,9 +65,8 @@ export default function CollectionPage() {
       subs: (a, b) => (b.v.subscriberCount ?? -1) - (a.v.subscriberCount ?? -1),
       count: (a, b) => (b.c?.count ?? 0) - (a.c?.count ?? 0),
     };
-    // 入手済みを先に並べ、その中で選んだ順序にする
-    return rs.sort((a, b) => Number(!!b.c) - Number(!!a.c) || by[sort](a, b));
-  }, [list, col, q, sort, showMissing, fCountry, fGroup, fPlatform]);
+    return rs.sort(by[sort]);
+  }, [list, col, q, sort, fCountry, fGroup, fPlatform]);
 
   const got = Object.keys(col).length;
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
@@ -104,23 +102,19 @@ export default function CollectionPage() {
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="recent">{t.zukanSortRecent}</option>
           <option value="name">{t.zukanSortName}</option>
           <option value="subs">{t.zukanSortSubs}</option>
           <option value="count">{t.zukanSortCount}</option>
         </select>
-        <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={showMissing} onChange={(e) => { setShowMissing(e.target.checked); setLimit(PAGE); }} className="h-5 w-5" />
-          {t.zukanShowMissing}
-        </label>
       </div>
       <div className="mt-3 flex items-center gap-3">
         <select
           value={fCountry}
           onChange={(e) => { setFCountry(e.target.value); setFGroup(""); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.dbAllCountries}</option>
           {countryOpts.map(([c, n]) => (
@@ -130,28 +124,26 @@ export default function CollectionPage() {
         <select
           value={fGroup}
           onChange={(e) => { setFGroup(e.target.value); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
+          className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
           <option value="">{t.allGroups}</option>
           {groupOpts.map(([g, n]) => (
             <option key={g} value={g}>{groupLabel(g, lang)} ({n})</option>
           ))}
         </select>
-        <select
-          value={fPlatform}
-          onChange={(e) => { setFPlatform(e.target.value); setLimit(PAGE); }}
-          className="min-h-[44px] flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
-          aria-label={t.platform}
-        >
-          <option value="">{t.platform}</option>
-          <option value="youtube">YouTube</option>
-          <option value="twitch">Twitch</option>
-          <option value="bilibili">bilibili</option>
-        </select>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="text-sm text-[#9a9aae]">{t.platform}</span>
+        {[["youtube", "YouTube"], ["twitch", "Twitch"]].map(([x, label]) => (
+          <label key={x} className="flex min-h-[36px] cursor-pointer items-center gap-1.5 text-sm">
+            <input type="checkbox" checked={fPlatform.includes(x)} onChange={() => { setFPlatform((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x])); setLimit(PAGE); }} className="h-5 w-5" />
+            {label}
+          </label>
+        ))}
       </div>
 
       {error && <p className="mt-6 text-sm text-[#b4b4c6]">{t.loadError}</p>}
-      {!error && list.length > 0 && got === 0 && !showMissing && (
+      {!error && list.length > 0 && got === 0 && (
         <p className="mt-6 text-sm leading-6 text-[#b4b4c6]">{t.zukanEmpty}</p>
       )}
 
@@ -160,12 +152,12 @@ export default function CollectionPage() {
           <Link
             key={v.id}
             href={`/?id=${v.id}`}
-            className={`overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a] ${c ? "" : "opacity-60"}`}
+            className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]"
           >
             <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
               {v.thumbnail ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className={`h-full w-full object-cover ${c ? "" : "grayscale"}`} />
+                <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />
               ) : (
                 <span className="px-2 text-center text-[10px] text-[#5a5a6e]">{v.name}</span>
               )}
@@ -177,7 +169,7 @@ export default function CollectionPage() {
                 {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
               </p>
-              <p className="mt-0.5 text-[10px] text-cyan-glow">{c ? fmt(t.drawnCount, { n: c.count }) : t.zukanMissing}</p>
+              <p className="mt-0.5 text-[10px] text-cyan-glow">{c ? fmt(t.drawnCount, { n: c.count }) : ""}</p>
             </div>
           </Link>
         ))}
