@@ -317,7 +317,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
           {fmt(t.newTen, { n: COST_NEW_TEN })}
         </button>
-        {notice && <p className="whitespace-pre-line text-center text-sm font-bold leading-relaxed text-amber-300" aria-live="polite">{notice}</p>}
+        {notice && <p className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 whitespace-pre-line rounded-2xl border border-amber-300/50 bg-[#17130a]/95 px-4 py-3 text-center text-sm font-bold leading-relaxed text-amber-200 shadow-xl" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
         <Link href="/collection" className="flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
           {t.zukan}{list.length ? ` (${collectedCount}/${list.length})` : ""}
