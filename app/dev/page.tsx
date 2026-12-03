@@ -205,6 +205,8 @@ export default function DevPage() {
       } else if (j.code === "wrong_password") {
         lock();
         setWriteMsg("パスワードが違いました。もう一度入力してください。");
+      } else if (j.code === "invalid") {
+        setWriteMsg("送った修正データが空か、形が合わなかったみたいです。「修正をすべて消す」をしてから、もう一度直してみてください。");
       } else if (j.code === "not_configured") {
         setWriteMsg("サーバー側の設定がまだです。Vercelの環境変数に DEV_PASSWORD を入れて、再デプロイしてください。");
       } else {

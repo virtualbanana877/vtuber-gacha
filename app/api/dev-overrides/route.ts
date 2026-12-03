@@ -32,17 +32,20 @@ const ALLOWED: Record<string, (v: unknown) => boolean> = {
 function sanitize(edits: unknown): Record<string, Record<string, unknown>> | null {
   if (!edits || typeof edits !== "object" || Array.isArray(edits)) return null;
   const out: Record<string, Record<string, unknown>> = {};
+  const dropped: string[] = [];
   for (const [id, val] of Object.entries(edits as Record<string, unknown>)) {
-    if (typeof id !== "string" || id.length > 80) return null;
-    if (!val || typeof val !== "object" || Array.isArray(val)) return null;
+    if (typeof id !== "string" || id.length > 80) { dropped.push(id); continue; }
+    if (!val || typeof val !== "object" || Array.isArray(val)) { dropped.push(id); continue; }
     const clean: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
       const check = ALLOWED[k];
-      if (!check || !check(v)) return null;
+      // 合わない項目は全体を止めず、その項目だけ落とす(古い画面で作った「国」などの残り対策)
+      if (!check || !check(v)) { dropped.push(`${id}.${k}`); continue; }
       clean[k] = v;
     }
     if (Object.keys(clean).length) out[id] = clean;
   }
+  if (dropped.length) console.error("dev-overrides dropped fields:", dropped.join(", "));
   return Object.keys(out).length && Object.keys(out).length <= 500 ? out : null;
 }
 
