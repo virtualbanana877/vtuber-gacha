@@ -8,9 +8,10 @@ import { channelUrlOf, thumbSm } from "@/lib/types";
 // 修正はこのブラウザ(localStorage)に貯まり、「上書きファイルを作る」で現在の overrides.json と
 // 合体した全文をコピー/ダウンロードできる。それを GitHub の scripts/overrides.json に貼って
 // コミットすると、次回のデータ更新(build-vtubers.mjs が overrides を最優先で反映)で直る。
-// ※ overrides は自動取得より優先されるため、登録者数やアイコンを直すとその人は自動更新で変わらなくなる。
+// ※ 登録者数とアイコンは build 側で「データが無い人の穴埋め」としてだけ効く(自動取得優先)ので固定化しない。
 
 const PAGE = 200;
+const LANG_OPTIONS = ["jp", "en", "cn", "kr", "id", "th", "vi", "es", "pt", "fr", "de", "ru", "it", "ar", "tr", "other"];
 const LS_KEY = "dev-pending-overrides";
 const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
 type SortKey = "name" | "subs" | "country" | "group";
@@ -37,7 +38,7 @@ export default function DevPage() {
   const [limit, setLimit] = useState(PAGE);
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<{ name: string; nameEn: string; group: string; country: string; language: string; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
+  const [form, setForm] = useState<{ name: string; nameEn: string; group: string; country: string; language: string[]; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
   const [output, setOutput] = useState<string | null>(null);
   const [outMsg, setOutMsg] = useState("");
 
@@ -127,7 +128,7 @@ export default function DevPage() {
     setEditingId(v.id);
     setForm({
       name: m.name ?? "", nameEn: m.nameEn ?? "", group: m.group ?? "", country: m.country ?? "",
-      language: (m.language ?? []).join(","), subs: m.subscriberCount != null ? String(m.subscriberCount) : "",
+      language: [...(m.language ?? [])], subs: m.subscriberCount != null ? String(m.subscriberCount) : "",
       thumbnail: m.thumbnail ?? "", active: e.isActive === undefined ? "" : e.isActive ? "active" : "inactive",
       exclude: !!e.exclude,
     });
@@ -148,8 +149,8 @@ export default function DevPage() {
     const ctry = form.country.trim().toUpperCase();
     // 国を空欄に戻す指定は overrides では表せない(自動判定に戻る)ため、値がある時だけ記録する
     if (ctry !== "" && ctry !== (orig.country ?? "")) diff.country = ctry;
-    const langs = form.language.split(/[,\/]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
-    if (langs.join(",") !== (orig.language ?? []).join(",")) diff.language = langs;
+    const langs = [...form.language].sort();
+    if (langs.join(",") !== [...(orig.language ?? [])].sort().join(",")) diff.language = langs;
     const subs = form.subs.trim() === "" ? null : Number(form.subs);
     if (subs !== (orig.subscriberCount ?? null) && subs !== null && Number.isFinite(subs)) diff.subscriberCount = subs;
     const thumb = form.thumbnail.trim();
@@ -393,17 +394,32 @@ export default function DevPage() {
                     <input value={form.group} onChange={(e) => setForm({ ...form, group: e.target.value })} className={inp} />
                   </label>
                   <div className="grid grid-cols-2 gap-3">
-                    <label className="grid gap-1 text-xs text-[#b4b4c6]">国（JP / TW など、空欄で不明に戻す）
-                      <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inp} placeholder="JP" />
+                    <label className="grid gap-1 text-xs text-[#b4b4c6]">国
+                      <select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inp}>
+                        <option value="">指定しない（データのまま）</option>
+                        {countries.map(([c, n]) => (
+                          <option key={c} value={c}>{c} ({n})</option>
+                        ))}
+                        {form.country && !countries.some(([c]) => c === form.country) && <option value={form.country}>{form.country}</option>}
+                      </select>
                     </label>
-                    <label className="grid gap-1 text-xs text-[#b4b4c6]">言語（jp,en のように）
-                      <input value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value })} className={inp} placeholder="jp" />
-                    </label>
+                    <div className="grid gap-1 text-xs text-[#b4b4c6]">言語（複数えらべます）
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-[#3a3a4c] bg-[#12121a] px-2 py-2">
+                        {LANG_OPTIONS.map((code) => (
+                          <label key={code} className="flex cursor-pointer items-center gap-1 text-sm text-white">
+                            <input type="checkbox" checked={form.language.includes(code)}
+                              onChange={(e) => setForm({ ...form, language: e.target.checked ? [...form.language, code] : form.language.filter((x) => x !== code) })}
+                              className="h-4 w-4" />
+                            {code}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <label className="grid gap-1 text-xs text-[#b4b4c6]">登録者数（直すと自動更新で変わらなくなります）
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">登録者数（データが無い人だけに効きます。取れている人は自動取得が優先）
                     <input value={form.subs} onChange={(e) => setForm({ ...form, subs: e.target.value })} inputMode="numeric" className={inp} />
                   </label>
-                  <label className="grid gap-1 text-xs text-[#b4b4c6]">アイコン画像URL（直すと自動更新で変わらなくなります）
+                  <label className="grid gap-1 text-xs text-[#b4b4c6]">アイコン画像URL（データが無い人だけに効きます。取れている人は自動取得が優先）
                     <input value={form.thumbnail} onChange={(e) => setForm({ ...form, thumbnail: e.target.value })} className={inp} />
                   </label>
                   <label className="grid gap-1 text-xs text-[#b4b4c6]">活動状態

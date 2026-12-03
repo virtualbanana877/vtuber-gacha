@@ -249,6 +249,11 @@ for (const [id, parts] of merged) {
   if (!country && KANA.test(name)) country = "JP";
   if (!country && HANGUL.test(name)) country = "KR";
   if (!country) country = scriptCountry(name);
+  const ov = { ...(ovr[id] ?? {}) };
+  // 登録者数とアイコン画像は、上書きを「データが無い人の穴埋め」としてだけ効かせる。
+  // 自動取得で値が取れている人はそちらを優先し、手で入れた値で固定化しない。
+  if (pick(parts, "subscriberCount") != null) delete ov.subscriberCount;
+  if (pick(parts, "thumbnail")) delete ov.thumbnail;
   const platform = parts.vdb?.platform ?? parts.twitch?.platform ?? parts.submission?.platform; // Twitch / bilibili のみの人だけ付く
   if (platform === "bilibili") country = "CN"; // bilibiliは中国本土のプラットフォームなので、国はCNで確定させる
   list.push({
@@ -259,7 +264,7 @@ for (const [id, parts] of merged) {
     group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
     language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
     country,
-    ...(ovr[id] ?? {}),
+    ...ov,
   });
 }
 list.sort((a, b) => (a.id < b.id ? -1 : 1));
