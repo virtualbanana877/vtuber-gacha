@@ -80,8 +80,9 @@ export async function POST(req: Request) {
     if (!ch) return json({ code: "invalid" }, 400);
     const title: string = ch.snippet?.title ?? "";
     const desc: string = ch.snippet?.description ?? "";
-    // 切り抜き等の除外と、Vtuberらしいかの確認(discover-youtube.mjs と同じ基準)
-    if (BAD_TITLE.test(title) || !IS_V.test(`${title}\n${desc}`) || Number(ch.statistics?.videoCount ?? 0) < 1) {
+    // 投稿フォームからは原則通す(「Vtuber」と書いていないだけの人もいるため、文言での判定はしない)。
+    // 最低限、動画が1本以上ある実在チャンネルだけを受ける。自動発見(discover)側の基準は従来どおり。
+    if (Number(ch.statistics?.videoCount ?? 0) < 1) {
       return json({ code: "not_vtuber" }, 422);
     }
     const id: string = ch.id;
@@ -170,10 +171,7 @@ async function handleTwitch(login: string, branch: string) {
 
     const cr = await fetch(`https://api.twitch.tv/helix/channels?broadcaster_id=${user.id}`, { headers });
     const info = cr.ok ? (await cr.json()).data?.[0] : undefined;
-    const hay = `${user.display_name}\n${user.description ?? ""}\n${info?.title ?? ""}\n${(info?.tags ?? []).join(" ")}`;
-    if (BAD_TITLE.test(user.display_name) || !IS_V.test(hay)) {
-      return json({ code: "not_vtuber" }, 422);
-    }
+    // Twitch側も文言での判定はしない(実在すれば通す)
 
     let followers: number | undefined;
     try {
