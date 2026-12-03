@@ -4,17 +4,17 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { channelUrlOf, thumbSm, type VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
-import { DEFAULT_FILTERS, countryStats, filterList, type Filters } from "@/lib/filter";
+import { DEFAULT_FILTERS, filterList, langStats, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addManyToCollection, addToCollection, loadCollection } from "@/lib/collection";
 import { checkAndGrant, goalText, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
 import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
-import CountryPicker from "./CountryPicker";
+import LanguagePicker from "./LanguagePicker";
 import { LangSwitch, useLang } from "./LangProvider";
 
-const COUNTRY_KEY = "vg-countries";
+const LANG_KEY = "vg-langs";
 type Phase = "idle" | "shake" | "open" | "result" | "ten";
 
 const float = { y: [0, -6, 0], transition: { repeat: Infinity, duration: 3, ease: "easeInOut" } };
@@ -42,7 +42,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     noticeTimer.current = setTimeout(() => setNotice(""), 5000);
   };
   const pool = useMemo(() => filterList(list, filters), [list, filters]);
-  const cstats = useMemo(() => countryStats(list), [list]);
+  const lstats = useMemo(() => langStats(list), [list]);
   // トップの統計ラインとピックアップ帯は、本データ(約3.5MB)の読み込みを待つと表示が遅れるため、
   // 小さな meta.json を先に読んで表示する。本データが届いたらそちらの値に切り替える。
   type Meta = { count: number; yt: number; tw: number };
@@ -58,16 +58,16 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   // 選んだ国は端末に保存して、次回からの初期値にする
   const changeFilters = (f: Filters) => {
     setFilters(f);
-    try { localStorage.setItem(COUNTRY_KEY, JSON.stringify(f.countries)); } catch { /* 無視 */ }
+    try { localStorage.setItem(LANG_KEY, JSON.stringify(f.langs)); } catch { /* 無視 */ }
   };
   useEffect(() => {
     let stored: string[] | null = null;
     try {
-      const s = localStorage.getItem(COUNTRY_KEY);
+      const s = localStorage.getItem(LANG_KEY);
       const parsed = s ? JSON.parse(s) : null;
       if (Array.isArray(parsed)) stored = parsed;
     } catch { /* 無視 */ }
-    if (stored) { const st = stored; setFilters((f) => ({ ...f, countries: st })); }
+    if (stored) { const st = stored; setFilters((f) => ({ ...f, langs: st })); }
     else if (!initialId) setNeedPick(true); // シェアされたURLから来た人には、最初に聞かない
   }, [initialId]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -333,7 +333,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         </p>
       </div>
       {needPick && list.length > 0 && (
-        <CountryPicker stats={cstats} onDone={(c) => { changeFilters({ ...filters, countries: c }); setNeedPick(false); }} />
+        <LanguagePicker stats={lstats} onDone={(c) => { changeFilters({ ...filters, langs: c }); setNeedPick(false); }} />
       )}
     </main>
   );

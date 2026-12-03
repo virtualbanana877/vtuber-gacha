@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import type { VTuber } from "@/lib/types";
-import { countryLabel, fmt, groupLabel, langName } from "@/lib/i18n";
+import { fmt, groupLabel, langName } from "@/lib/i18n";
 import { useLang } from "./LangProvider";
 
 // カード右上のプラットフォームバッジ(色は各サービスのブランドカラー)
@@ -65,7 +65,7 @@ export default function HoloCard({ v }: { v: VTuber }) {
           </div>
           <div className="line-clamp-2 break-words text-[21px] font-black leading-tight">{v.name}</div>
           <div className="text-xs text-[#b4b4c6]" style={{ fontFamily: "var(--font-grotesk)" }}>
-            {[v.country ? countryLabel(v.country, lang, t.countryUnknown) : undefined, v.language?.map((l) => langName(l, lang)).join(" / "), subs].filter(Boolean).join(" / ")}
+            {[v.language?.map((l) => langName(l, lang)).join(" / "), subs].filter(Boolean).join(" / ")}
           </div>
         </div>
         <motion.div className="pointer-events-none absolute inset-0 rounded-[22px]" style={{ background: glare }} />

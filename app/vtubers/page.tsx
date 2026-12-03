@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
-import { countryLabel, fmt, groupLabel, platformLabel } from "@/lib/i18n";
+import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import { allGroupStats } from "@/lib/filter";
 import { motion } from "framer-motion";
 import HoloCard from "@/components/HoloCard";
@@ -20,7 +20,7 @@ export default function VtubersPage() {
   const [list, setList] = useState<VTuber[]>([]);
   const [error, setError] = useState(false);
   const [q, setQ] = useState("");
-  const [country, setCountry] = useState("");
+  const [langV, setLangV] = useState("");
   const [group, setGroup] = useState("");
   const [pf, setPf] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>("subs");
@@ -39,22 +39,22 @@ export default function VtubersPage() {
       .catch(() => setError(true));
   }, []);
 
-  const countries = useMemo(() => {
+  const langOpts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const v of list) if (v.country) m.set(v.country, (m.get(v.country) ?? 0) + 1);
+    for (const v of list) for (const l of v.language ?? []) m.set(l, (m.get(l) ?? 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [list]);
 
   // 事務所の選択肢は、選んだ国の中にあるものだけに絞る(ガチャの絞り込みと同じ連動)
   const groups = useMemo(() => {
-    const sub = country ? list.filter((v) => v.country === country) : list;
+    const sub = langV ? list.filter((v) => v.language?.includes(langV)) : list;
     return allGroupStats(sub);
-  }, [list, country]);
+  }, [list, langV]);
 
   const rows = useMemo(() => {
     const query = q.trim().toLowerCase();
     let rs = list;
-    if (country) rs = rs.filter((v) => v.country === country);
+    if (langV) rs = rs.filter((v) => v.language?.includes(langV));
     if (group) rs = rs.filter((v) => v.group === group);
     if (pf.length) rs = rs.filter((v) => pf.includes(v.platform ?? "youtube"));
     if (query) rs = rs.filter((v) =>
@@ -63,7 +63,7 @@ export default function VtubersPage() {
       (v.nameJp ?? "").toLowerCase().includes(query));
     return [...rs].sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name, "ja") : (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1));
-  }, [list, q, country, group, pf, sort]);
+  }, [list, q, langV, group, pf, sort]);
 
   // ポイントを払って、このVを指名して引く
   const drawTarget = (v: VTuber) => {
@@ -84,7 +84,7 @@ export default function VtubersPage() {
 
   const togglePf = (x: string) => { setPf((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x])); setLimit(PAGE); };
 
-  const searching = q.trim() !== "" || country !== "" || group !== "" || pf.length > 0;
+  const searching = q.trim() !== "" || langV !== "" || group !== "" || pf.length > 0;
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
@@ -110,13 +110,13 @@ export default function VtubersPage() {
       />
       <div className="mt-3 flex items-center gap-3">
         <select
-          value={country}
-          onChange={(e) => { setCountry(e.target.value); setGroup(""); setLimit(PAGE); }}
+          value={langV}
+          onChange={(e) => { setLangV(e.target.value); setGroup(""); setLimit(PAGE); }}
           className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
-          <option value="">{t.dbAllCountries}</option>
-          {countries.map(([c, n]) => (
-            <option key={c} value={c}>{countryLabel(c, lang, t.countryUnknown)} ({n})</option>
+          <option value="">{t.langAll}</option>
+          {langOpts.map(([c, n]) => (
+            <option key={c} value={c}>{langName(c, lang)} ({n})</option>
           ))}
         </select>
         <select
@@ -179,7 +179,7 @@ export default function VtubersPage() {
                 <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
                 <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
                 <p className="truncate text-[10px] text-[#9a9aae]">
-                  {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
+                  {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
                   {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
                 </p>
                 {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{fmt(t.drawnCount, { n: col[v.id].count })}</p>}

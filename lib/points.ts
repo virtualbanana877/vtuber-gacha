@@ -1,5 +1,5 @@
 import type { VTuber } from "./types";
-import { countryLabel, fmt, groupLabel, type Dict, type Lang } from "./i18n";
+import { fmt, groupLabel, langName, type Dict, type Lang } from "./i18n";
 import type { Collected } from "./collection";
 import { PAIRS } from "./pairs";
 
@@ -11,8 +11,8 @@ const KEY = "vg-points";
 export type PointState = { balance: number; claimed: string[] };
 export type Goal = {
   id: string;
-  kind: "total" | "groupHalf" | "groupAll" | "country" | "dup" | "dual" | "groupCountry" | "langSet" | "pair";
-  label: { group?: string; country?: string; n?: number; title?: string; members?: string };
+  kind: "total" | "groupHalf" | "groupAll" | "lang" | "dup" | "dual" | "groupLang" | "langSet" | "pair";
+  label: { group?: string; lang?: string; n?: number; title?: string; members?: string };
   now: number;
   target: number;
   points: number;
@@ -63,35 +63,36 @@ export function computeGoals(list: VTuber[], col: Record<string, Collected>): Go
     if (total >= 20) push({ id: `gh-${g}`, kind: "groupHalf", label: { group: g }, now: Math.min(mine, Math.ceil(total / 2)), target: Math.ceil(total / 2), points: 20 });
     if (total >= 10 && total <= 150) push({ id: `ga-${g}`, kind: "groupAll", label: { group: g }, now: mine, target: total, points: 60 });
   }
-  // 国ごと(その国の人を何人集めたか)
-  const cTotal = new Map<string, number>(), cGot = new Map<string, number>();
+  // 言語ごと(その言語の人を何人集めたか。複数言語の人はそれぞれに数える)
+  const lTotal = new Map<string, number>(), lGot = new Map<string, number>();
   for (const v of list) {
-    if (!v.country) continue;
-    cTotal.set(v.country, (cTotal.get(v.country) ?? 0) + 1);
-    if (col[v.id]) cGot.set(v.country, (cGot.get(v.country) ?? 0) + 1);
-  }
-  for (const [c, total] of [...cTotal.entries()].sort((a, b) => b[1] - a[1])) {
-    if (total < 50) continue;
-    const mine = cGot.get(c) ?? 0;
-    for (const [n, pts] of [[10, 15], [50, 40]] as const) {
-      push({ id: `c-${c}-${n}`, kind: "country", label: { country: c, n }, now: Math.min(mine, n), target: n, points: pts });
+    for (const l of v.language ?? []) {
+      lTotal.set(l, (lTotal.get(l) ?? 0) + 1);
+      if (col[v.id]) lGot.set(l, (lGot.get(l) ?? 0) + 1);
     }
   }
-  // 括り: 事務所×国(その組み合わせが20人以上いる場合に、そのうち10人)
-  const gcTotal = new Map<string, number>(), gcGot = new Map<string, number>();
+  for (const [l, total] of [...lTotal.entries()].sort((a, b) => b[1] - a[1])) {
+    if (total < 50) continue;
+    const mine = lGot.get(l) ?? 0;
+    for (const [n, pts] of [[10, 15], [50, 40]] as const) {
+      push({ id: `l-${l}-${n}`, kind: "lang", label: { lang: l, n }, now: Math.min(mine, n), target: n, points: pts });
+    }
+  }
+  // 括り: 事務所×言語(主な言語で数える。その組み合わせが20人以上いる場合に、そのうち10人)
+  const glTotal = new Map<string, number>(), glGot = new Map<string, number>();
   for (const v of list) {
-    if (!v.group || v.group === "Independent" || !v.country) continue;
-    const k = `${v.group}|${v.country}`;
-    gcTotal.set(k, (gcTotal.get(k) ?? 0) + 1);
-    if (col[v.id]) gcGot.set(k, (gcGot.get(k) ?? 0) + 1);
+    if (!v.group || v.group === "Independent" || !v.language?.[0]) continue;
+    const k = `${v.group}|${v.language[0]}`;
+    glTotal.set(k, (glTotal.get(k) ?? 0) + 1);
+    if (col[v.id]) glGot.set(k, (glGot.get(k) ?? 0) + 1);
   }
-  for (const [k, total] of [...gcTotal.entries()].sort((a, b) => b[1] - a[1])) {
+  for (const [k, total] of [...glTotal.entries()].sort((a, b) => b[1] - a[1])) {
     if (total < 20) continue;
-    const [g, c] = k.split("|");
-    const mine = gcGot.get(k) ?? 0;
-    push({ id: `gc-${g}-${c}`, kind: "groupCountry", label: { group: g, country: c, n: 10 }, now: Math.min(mine, 10), target: 10, points: 30 });
+    const [g, l] = k.split("|");
+    const mine = glGot.get(k) ?? 0;
+    push({ id: `gl-${g}-${l}`, kind: "groupLang", label: { group: g, lang: l, n: 10 }, now: Math.min(mine, 10), target: 10, points: 30 });
   }
-  // 括り: 同じ人をYouTube版とTwitch版の両方で引く。
+// 括り: 同じ人をYouTube版とTwitch版の両方で引く。
   // 同一人物の判定は名前(名前/英語名/日本語名を正規化したもの)の一致による。同名の別人では誤判定がありうる。
   const norm = (s?: string) => (s ?? "").toLowerCase().replace(/\s+/g, "");
   const byName = new Map<string, { yt?: string; tw?: string }>();
@@ -167,8 +168,8 @@ export function goalText(g: Goal, t: Dict, lang: Lang): string {
     : g.kind === "groupHalf" ? fmt(t.goalGroupHalf, { group: groupLabel(g.label.group, lang) })
     : g.kind === "groupAll" ? fmt(t.goalGroupAll, { group: groupLabel(g.label.group, lang) })
     : g.kind === "dual" ? fmt(t.goalDual, { n: g.target })
-    : g.kind === "groupCountry" ? fmt(t.goalGroupCountry, { group: groupLabel(g.label.group, lang), country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target })
+    : g.kind === "groupLang" ? fmt(t.goalGroupLang, { group: groupLabel(g.label.group, lang), lang: langName(g.label.lang ?? "", lang), n: g.target })
     : g.kind === "langSet" ? fmt(t.goalLangSet, { n: g.target })
     : g.kind === "pair" ? `${g.label.title ?? ""}（${g.label.members ?? ""}）`
-    : fmt(t.goalCountry, { country: countryLabel(g.label.country ?? "", lang, t.countryUnknown), n: g.target });
+    : fmt(t.goalLang, { lang: langName(g.label.lang ?? "", lang), n: g.target });
 }

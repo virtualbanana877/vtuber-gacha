@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection } from "@/lib/collection";
 import { checkAndGrant, goalText, type Goal } from "@/lib/points";
-import { countryLabel, fmt, groupLabel } from "@/lib/i18n";
+import { fmt, groupLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 // 実績(図鑑のゴール)とポイント残高のページ。図鑑の一覧とは分けた

@@ -14,14 +14,13 @@ const PAGE = 200;
 const LANG_OPTIONS = ["jp", "en", "cn", "kr", "id", "th", "vi", "es", "pt", "fr", "de", "ru", "it", "ar", "tr", "other"];
 const LS_KEY = "dev-pending-overrides";
 const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
-type SortKey = "name" | "subs" | "country" | "group";
-type Edit = Partial<Pick<VTuber, "name" | "nameEn" | "group" | "country" | "language" | "subscriberCount" | "thumbnail" | "isActive">> & { exclude?: boolean };
+type SortKey = "name" | "subs" | "group";
+type Edit = Partial<Pick<VTuber, "name" | "nameEn" | "group" | "language" | "subscriberCount" | "thumbnail" | "isActive">> & { exclude?: boolean };
 
 function problemsOf(v: VTuber): string[] {
   const ps: string[] = [];
   if (!v.thumbnail) ps.push("画像なし");
   if (v.subscriberCount == null) ps.push("登録者数なし");
-  if (!v.country) ps.push("国なし");
   if (!v.language || v.language.length === 0) ps.push("言語なし");
   return ps;
 }
@@ -30,7 +29,7 @@ export default function DevPage() {
   const [list, setList] = useState<VTuber[] | null>(null);
   const [q, setQ] = useState("");
   const [pf, setPf] = useState<string[]>([]);
-  const [country, setCountry] = useState("");
+  const [langF, setLangF] = useState("");
   const [active, setActive] = useState("");
   const [problemsOnly, setProblemsOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("subs");
@@ -38,7 +37,7 @@ export default function DevPage() {
   const [limit, setLimit] = useState(PAGE);
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<{ name: string; nameEn: string; group: string; country: string; language: string[]; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
+  const [form, setForm] = useState<{ name: string; nameEn: string; group: string; language: string[]; subs: string; thumbnail: string; active: string; exclude: boolean } | null>(null);
   const [output, setOutput] = useState<string | null>(null);
   const [outMsg, setOutMsg] = useState("");
 
@@ -67,19 +66,18 @@ export default function DevPage() {
     });
   }, [list, edits]);
 
-  const countries = useMemo(() => {
+  const langOpts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const v of effective ?? []) if (v.country) m.set(v.country, (m.get(v.country) ?? 0) + 1);
+    for (const v of effective ?? []) for (const l of v.language ?? []) m.set(l, (m.get(l) ?? 0) + 1);
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [effective]);
 
   const stats = useMemo(() => {
-    const s = { thumb: 0, subs: 0, country: 0, lang: 0, any: 0 };
+    const s = { thumb: 0, subs: 0, lang: 0, any: 0 };
     for (const v of effective ?? []) {
       const ps = problemsOf(v);
       if (ps.includes("画像なし")) s.thumb++;
       if (ps.includes("登録者数なし")) s.subs++;
-      if (ps.includes("国なし")) s.country++;
       if (ps.includes("言語なし")) s.lang++;
       if (ps.length) s.any++;
     }
@@ -94,7 +92,7 @@ export default function DevPage() {
         [v.name, v.nameEn ?? "", v.nameJp ?? "", v.id].some((x) => x.toLowerCase().includes(needle)),
       );
     if (pf.length) rs = rs.filter((v) => pf.includes(v.platform ?? "youtube"));
-    if (country) rs = rs.filter((v) => v.country === country);
+    if (langF) rs = rs.filter((v) => v.language?.includes(langF));
     if (active === "active") rs = rs.filter((v) => v.isActive);
     if (active === "inactive") rs = rs.filter((v) => !v.isActive);
     if (problemsOnly) rs = rs.filter((v) => problemsOf(v).length > 0);
@@ -102,11 +100,10 @@ export default function DevPage() {
     rs = [...rs].sort((a, b) => {
       if (sortKey === "subs") return ((a.subscriberCount ?? -1) - (b.subscriberCount ?? -1)) * dir;
       if (sortKey === "name") return a.name.localeCompare(b.name, "ja") * dir;
-      if (sortKey === "country") return (a.country ?? "").localeCompare(b.country ?? "") * dir;
       return (a.group ?? "").localeCompare(b.group ?? "", "ja") * dir;
     });
     return rs;
-  }, [effective, q, pf, country, active, problemsOnly, sortKey, sortDir]);
+  }, [effective, q, pf, langF, active, problemsOnly, sortKey, sortDir]);
 
   const togglePf = (x: string) => {
     setPf((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x]));
@@ -127,7 +124,7 @@ export default function DevPage() {
     const m = { ...orig, ...e };
     setEditingId(v.id);
     setForm({
-      name: m.name ?? "", nameEn: m.nameEn ?? "", group: m.group ?? "", country: m.country ?? "",
+      name: m.name ?? "", nameEn: m.nameEn ?? "", group: m.group ?? "",
       language: [...(m.language ?? [])], subs: m.subscriberCount != null ? String(m.subscriberCount) : "",
       thumbnail: m.thumbnail ?? "", active: e.isActive === undefined ? "" : e.isActive ? "active" : "inactive",
       exclude: !!e.exclude,
@@ -146,9 +143,6 @@ export default function DevPage() {
     if (nameEn !== (orig.nameEn ?? "")) diff.nameEn = nameEn;
     const group = form.group.trim();
     if (group && group !== (orig.group ?? "")) diff.group = group;
-    const ctry = form.country.trim().toUpperCase();
-    // 国を空欄に戻す指定は overrides では表せない(自動判定に戻る)ため、値がある時だけ記録する
-    if (ctry !== "" && ctry !== (orig.country ?? "")) diff.country = ctry;
     const langs = [...form.language].sort();
     if (langs.join(",") !== [...(orig.language ?? [])].sort().join(",")) diff.language = langs;
     const subs = form.subs.trim() === "" ? null : Number(form.subs);
@@ -203,12 +197,12 @@ export default function DevPage() {
   };
 
   const exportCsv = () => {
-    const head = "id,name,nameEn,nameJp,platform,group,country,language,subscriberCount,isActive,channelUrl,problems";
+    const head = "id,name,nameEn,nameJp,platform,group,language,subscriberCount,isActive,channelUrl,problems";
     const esc = (x: string) => `"${x.replace(/"/g, '""')}"`;
     const lines = rows.map((v) =>
       [
         v.id, v.name, v.nameEn ?? "", v.nameJp ?? "", v.platform ?? "youtube", v.group ?? "",
-        v.country ?? "", (v.language ?? []).join("/"), v.subscriberCount ?? "", v.isActive ? "active" : "inactive",
+        (v.language ?? []).join("/"), v.subscriberCount ?? "", v.isActive ? "active" : "inactive",
         channelUrlOf(v), problemsOf(v).join("/"),
       ].map((x) => esc(String(x))).join(","),
     );
@@ -246,7 +240,6 @@ export default function DevPage() {
             <span className="rounded-full border border-[#3a3a4c] px-2.5 py-1">不備あり {stats.any.toLocaleString()} 件</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">画像なし {stats.thumb.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">登録者数なし {stats.subs.toLocaleString()}</span>
-            <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">国なし {stats.country.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">言語なし {stats.lang.toLocaleString()}</span>
             {editCount > 0 && <span className="rounded-full border border-[#5ff2ff] px-2.5 py-1 text-[#5ff2ff]">未反映の修正 {editCount} 件</span>}
           </div>
@@ -259,9 +252,9 @@ export default function DevPage() {
               className="w-full rounded-lg border border-[#3a3a4c] bg-[#12121a] px-3 py-2 text-sm"
             />
             <div className="mt-3 flex gap-2">
-              <select value={country} onChange={(e) => { setCountry(e.target.value); setLimit(PAGE); }} className={`${sel} flex-1`}>
-                <option value="">すべての国</option>
-                {countries.map(([c, n]) => (
+              <select value={langF} onChange={(e) => { setLangF(e.target.value); setLimit(PAGE); }} className={`${sel} flex-1`}>
+                <option value="">すべての言語</option>
+                {langOpts.map(([c, n]) => (
                   <option key={c} value={c}>{c} ({n})</option>
                 ))}
               </select>
@@ -326,7 +319,6 @@ export default function DevPage() {
                   <th className="px-2 py-2 text-left font-semibold">ID</th>
                   <th className="px-2 py-2 text-left font-semibold">PF</th>
                   <th className={thBtn} onClick={() => toggleSort("group")}>グループ{sortMark("group")}</th>
-                  <th className={thBtn} onClick={() => toggleSort("country")}>国{sortMark("country")}</th>
                   <th className="px-2 py-2 text-left font-semibold">言語</th>
                   <th className={thBtn} onClick={() => toggleSort("subs")}>登録者数{sortMark("subs")}</th>
                   <th className="px-2 py-2 text-left font-semibold">活動</th>
@@ -354,7 +346,6 @@ export default function DevPage() {
                       <td className="max-w-[150px] truncate px-2 py-1.5 text-[#9a9aae]">{v.id}</td>
                       <td className="px-2 py-1.5">{v.platform ?? "youtube"}</td>
                       <td className="max-w-[140px] truncate px-2 py-1.5">{v.group ?? ""}</td>
-                      <td className={`px-2 py-1.5 ${!v.country ? miss : ""}`}>{v.country ?? "なし"}</td>
                       <td className={`px-2 py-1.5 ${!v.language?.length ? miss : ""}`}>{v.language?.length ? v.language.join("/") : "なし"}</td>
                       <td className={`px-2 py-1.5 text-right ${v.subscriberCount == null ? miss : ""}`}>
                         {v.subscriberCount != null ? v.subscriberCount.toLocaleString() : "なし"}
@@ -393,16 +384,7 @@ export default function DevPage() {
                   <label className="grid gap-1 text-xs text-[#b4b4c6]">グループ（個人勢は Independent）
                     <input value={form.group} onChange={(e) => setForm({ ...form, group: e.target.value })} className={inp} />
                   </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="grid gap-1 text-xs text-[#b4b4c6]">国
-                      <select value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inp}>
-                        <option value="">指定しない（データのまま）</option>
-                        {countries.map(([c, n]) => (
-                          <option key={c} value={c}>{c} ({n})</option>
-                        ))}
-                        {form.country && !countries.some(([c]) => c === form.country) && <option value={form.country}>{form.country}</option>}
-                      </select>
-                    </label>
+                  <div>
                     <div className="grid gap-1 text-xs text-[#b4b4c6]">言語（複数えらべます）
                       <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-[#3a3a4c] bg-[#12121a] px-2 py-2">
                         {LANG_OPTIONS.map((code) => (

@@ -5,7 +5,7 @@ import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
 import { checkAndGrant } from "@/lib/points";
 import { allGroupStats } from "@/lib/filter";
-import { countryLabel, fmt, groupLabel, platformLabel } from "@/lib/i18n";
+import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import { LangSwitch, useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
@@ -21,7 +21,7 @@ export default function CollectionPage() {
   const [sort, setSort] = useState<Sort>("recent");
   const [limit, setLimit] = useState(PAGE);
   const [ptsBalance, setPtsBalance] = useState(0);
-  const [fCountry, setFCountry] = useState(""); // "" = すべての国、"__unknown" = 国不明
+  const [fLang, setFLang] = useState(""); // "" = すべての国、"__unknown" = 国不明
   const [fGroup, setFGroup] = useState("");
   const [fPlatform, setFPlatform] = useState<string[]>([]);
 
@@ -37,25 +37,29 @@ export default function CollectionPage() {
       .catch(() => setError(true));
   }, []);
 
-  // 絞り込みの選択肢は、入手済みの人の中から作る(未入手の人は「登録Vを調べる」画面で探す)。国を選ぶと事務所も連動して絞る
+  // 絞り込みの選択肢は、入手済みの人の中から作る(未入手の人は「登録Vを調べる」画面で探す)。言語を選ぶと事務所も連動して絞る
   const baseList = useMemo(() => list.filter((v) => col[v.id]), [list, col]);
-  const countryOpts = useMemo(() => {
+  const langOpts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const v of baseList) m.set(v.country ?? "", (m.get(v.country ?? "") ?? 0) + 1);
+    for (const v of baseList) {
+      const ls = v.language?.length ? v.language : [""];
+      for (const l of ls) m.set(l, (m.get(l) ?? 0) + 1);
+    }
     return [...m.entries()].sort((a, b) => (a[0] === "") !== (b[0] === "") ? (a[0] === "" ? 1 : -1) : b[1] - a[1]);
   }, [baseList]);
   const groupOpts = useMemo(() => {
-    const target = fCountry === "__unknown" ? "" : fCountry;
-    const sub = fCountry ? baseList.filter((v) => (v.country ?? "") === target) : baseList;
+    const sub = fLang === "__unknown" ? baseList.filter((v) => !v.language?.length)
+      : fLang ? baseList.filter((v) => v.language?.includes(fLang)) : baseList;
     return allGroupStats(sub);
-  }, [baseList, fCountry]);
+  }, [baseList, fLang]);
 
   const rows = useMemo<Row[]>(() => {
     const query = q.trim().toLowerCase();
     let rs: Row[] = list
       .filter((v) => col[v.id])
       .map((v) => ({ v, c: col[v.id] }));
-    if (fCountry) { const target = fCountry === "__unknown" ? "" : fCountry; rs = rs.filter(({ v }) => (v.country ?? "") === target); }
+    if (fLang === "__unknown") rs = rs.filter(({ v }) => !v.language?.length);
+    else if (fLang) rs = rs.filter(({ v }) => v.language?.includes(fLang));
     if (fGroup) rs = rs.filter(({ v }) => v.group === fGroup);
     if (fPlatform.length) rs = rs.filter(({ v }) => fPlatform.includes(v.platform ?? "youtube"));
     if (query) rs = rs.filter(({ v }) => v.name.toLowerCase().includes(query) || (v.nameEn ?? "").toLowerCase().includes(query));
@@ -66,7 +70,7 @@ export default function CollectionPage() {
       count: (a, b) => (b.c?.count ?? 0) - (a.c?.count ?? 0),
     };
     return rs.sort(by[sort]);
-  }, [list, col, q, sort, fCountry, fGroup, fPlatform]);
+  }, [list, col, q, sort, fLang, fGroup, fPlatform]);
 
   const got = Object.keys(col).length;
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
@@ -112,13 +116,13 @@ export default function CollectionPage() {
       </div>
       <div className="mt-3 flex items-center gap-3">
         <select
-          value={fCountry}
-          onChange={(e) => { setFCountry(e.target.value); setFGroup(""); setLimit(PAGE); }}
+          value={fLang}
+          onChange={(e) => { setFLang(e.target.value); setFGroup(""); setLimit(PAGE); }}
           className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[#3a3a4c] bg-[#10101a] px-3 text-sm"
         >
-          <option value="">{t.dbAllCountries}</option>
-          {countryOpts.map(([c, n]) => (
-            <option key={c || "__unknown"} value={c === "" ? "__unknown" : c}>{c ? countryLabel(c, lang, t.countryUnknown) : t.countryUnknown} ({n})</option>
+          <option value="">{t.langAll}</option>
+          {langOpts.map(([c, n]) => (
+            <option key={c || "__unknown"} value={c === "" ? "__unknown" : c}>{c ? langName(c, lang) : t.langUnknown} ({n})</option>
           ))}
         </select>
         <select
@@ -166,7 +170,7 @@ export default function CollectionPage() {
               <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
               <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
               <p className="truncate text-[10px] text-[#9a9aae]">
-                {v.country ? countryLabel(v.country, lang, t.countryUnknown) : t.countryUnknown}
+                {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
               </p>
               <p className="mt-0.5 text-[10px] text-cyan-glow">{c ? fmt(t.drawnCount, { n: c.count }) : ""}</p>

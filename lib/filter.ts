@@ -1,9 +1,9 @@
 import type { VTuber } from "./types";
 import type { Dict } from "./i18n";
 
-export type Filters = { group: string; lang: string; band: string; activeOnly: boolean; countries: string[]; platform: string };
-// 活動中のみは最初からオン。countries が空なら「すべての国」。platform が空なら「すべてのプラットフォーム」
-export const DEFAULT_FILTERS: Filters = { group: "", lang: "", band: "", activeOnly: true, countries: [], platform: "" };
+export type Filters = { group: string; band: string; activeOnly: boolean; langs: string[]; platform: string };
+// 活動中のみは最初からオン。langs が空なら「すべての言語」。platform が空なら「すべてのプラットフォーム」
+export const DEFAULT_FILTERS: Filters = { group: "", band: "", activeOnly: true, langs: [], platform: "" };
 export const INDIE = "Independent";
 export const OTHER = "__other__"; // 人数の少ない事務所をまとめた選択肢
 export const MIN_GROUP = 10;
@@ -27,13 +27,13 @@ export function allGroupStats(list: VTuber[]): [string, number][] {
   return Array.from(c).sort((a, b) => b[1] - a[1]);
 }
 
-// 国ごとの人数(活動中のみ)。国が不明なものは "" にまとめて最後に置く
-export function countryStats(list: VTuber[]): [string, number][] {
+// 言語ごとの人数(活動中のみ)。複数言語の人はそれぞれに数える。言語が無いものは "" にまとめて最後に置く
+export function langStats(list: VTuber[]): [string, number][] {
   const c = new Map<string, number>();
   for (const v of list) {
     if (v.isActive === false) continue;
-    const k = v.country ?? "";
-    c.set(k, (c.get(k) ?? 0) + 1);
+    const ls = v.language?.length ? v.language : [""];
+    for (const l of ls) c.set(l, (c.get(l) ?? 0) + 1);
   }
   return Array.from(c).sort((a, b) => ((a[0] === "") !== (b[0] === "") ? (a[0] === "" ? 1 : -1) : b[1] - a[1]));
 }
@@ -55,10 +55,9 @@ export function filterList(list: VTuber[], f: Filters): VTuber[] {
   const big = f.group === OTHER ? bigGroups(list) : null;
   return list.filter((v) => {
     if (f.platform && (v.platform ?? "youtube") !== f.platform) return false;
-    if (f.countries.length && !f.countries.includes(v.country ?? "")) return false;
+    if (f.langs.length && !f.langs.some((l) => (v.language ?? []).includes(l))) return false;
     if (big) { if (!v.group || v.group === INDIE || big.has(v.group)) return false; }
     else if (f.group && v.group !== f.group) return false;
-    if (f.lang && !v.language?.includes(f.lang)) return false;
     if (f.activeOnly && v.isActive === false) return false;
     if (f.band) {
       if (v.subscriberCount == null) return false;

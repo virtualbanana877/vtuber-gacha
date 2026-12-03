@@ -14,6 +14,7 @@ const ID_RE = /^UC[\w-]{22}$/;
 const PLAT_RE = /^(tw|bili):[\w.-]+$/; // Twitch / bilibili のみの人のID(tw:<login> / bili:<mid>)
 const LANG = { ja: "jp", zh: "cn", ko: "kr" }; // アプリ内の言語コードに揃える
 const LANG_COUNTRY = { jp: "JP", id: "ID", kr: "KR", ko: "KR", th: "TH", vi: "VN" }; // 国が分からないときの、言語からの推定
+const COUNTRY_LANG = { JP: "jp", TW: "cn", HK: "cn", MO: "cn", CN: "cn", KR: "kr", ID: "id", MY: "id", TH: "th", VN: "vi", US: "en", CA: "en", AU: "en", NZ: "en", GB: "en", UK: "en", PH: "en", SG: "en", IN: "en", FR: "fr", DE: "de", ES: "es", MX: "es", AR: "es", BR: "pt", PT: "pt", IT: "it", RU: "ru", TR: "tr", PL: "pl", NL: "nl", SE: "sv" }; // 言語が無いときの、国(公用語)からの補完。アプリは国ではなく言語で扱う
 // 動画の音声言語・言語設定(YouTube APIのコード)から国への対応。地域コード付きのものと、言語だけで国がほぼ決まるものだけを使う(en は国が決まらないので入れない)
 const VIDEO_LANG_COUNTRY = { ja: "JP", ko: "KR", id: "ID", th: "TH", vi: "VN", "zh-TW": "TW", "zh-HK": "HK", "zh-MO": "MO", "zh-CN": "CN", "zh-SG": "SG", "zh-Hans": "CN", "zh-Hant": "TW" };
 const videoLangCountry = (code) => code ? VIDEO_LANG_COUNTRY[code] ?? VIDEO_LANG_COUNTRY[code.split("-")[0]] : undefined;
@@ -262,7 +263,7 @@ for (const [id, parts] of merged) {
     ...(platform ? { platform } : {}),
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
     group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
-    language: pick(parts, "language"), sources, isActive: pick(parts, "isActive") ?? true,
+    language: (pick(parts, "language")?.length ? pick(parts, "language") : (country && COUNTRY_LANG[country] ? [COUNTRY_LANG[country]] : pick(parts, "language"))), sources, isActive: pick(parts, "isActive") ?? true,
     country,
     ...ov,
   });
