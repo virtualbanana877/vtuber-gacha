@@ -45,5 +45,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-03T07:58:44.084Z"
+ },
+ {
+  "id": "tw:figchamu",
+  "platform": "twitch",
+  "name": "ふぃぐちゃむ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/aab3148a-e3f7-45aa-8d75-baaf206d1f37-profile_image-300x300.png",
+  "subscriberCount": 1239,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-04T05:46:45.191Z"
  }
 ]
