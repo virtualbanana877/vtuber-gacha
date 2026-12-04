@@ -298,7 +298,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
-        <button onClick={() => { const v = dailyPick(list); if (v && !busy) show(v, true); }} disabled={busy || !list.length}
+        <button onClick={() => { const v = dailyPick(list.filter((x) => x.isActive !== false)); if (v && !busy) show(v, true); }} disabled={busy || !list.length}
           className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.daily}
         </button>

@@ -234,7 +234,7 @@ for (const [id, parts] of merged) {
   const name = cands.find((x) => !BRACKETED.test(x));
   if (!name) { nameless++; continue; }
   // YouTube側で確認できて「動画が1本もない(0)」または「チャンネルが消えている(-1)」人は除外する。未確認の人は残す
-  if (videoCounts[id] === 0 || videoCounts[id] === -1) { noVideo++; continue; }
+  if (!PLAT_RE.test(id) && (videoCounts[id] === 0 || videoCounts[id] === -1)) { noVideo++; continue; } // 動画数の確認はYouTubeの人だけ(Twitch/bilibiliのみの人は対象外)
   const g = pick(parts, "group");
   // 国の決め方(優先順位):
   //   1. 確定情報: Taiwanデータの国籍 > YouTubeのチャンネル設定の国(ytc) > 投稿・発見時に取得したチャンネル設定の国

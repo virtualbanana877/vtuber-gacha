@@ -100,6 +100,12 @@ const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf-8")) : { a
 const usage = cache.usage?.day === today ? cache.usage : { day: today, search: 0, units: 0 };
 cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= [];
 cache.videoCounts ??= {}; cache.videoLangs ??= {}; cache.photos ??= {}; cache.subs ??= {};
+// Twitch/bilibili のみの人(tw:/bili:)は YouTube API では確認できない。既知リスト経由で紛れ込むと
+// 「チャンネルが消えた(-1)」扱いになり、統合時に全員消えてしまうため、確認用マップからは外しておく
+for (const m of [cache.countries, cache.titles, cache.videoCounts, cache.videoLangs, cache.photos, cache.subs]) {
+  if (!m) continue;
+  for (const id of Object.keys(m)) if (!id.startsWith("UC")) delete m[id];
+}
 const rejected = new Set(cache.rejected);
 const knownRaw = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, "utf-8")) : [];
 const known = new Set(knownRaw.map((v) => v.id));
@@ -190,7 +196,7 @@ try {
   // 3b) YouTube上の正式なチャンネル名・アイコン画像・登録者数と、チャンネル設定の国を、既知のVtuberにも集める(未確認の分だけ。30日ごとに取り直す)
   cache.titles ??= {};
   if (!cache.titlesAt || Date.now() - Date.parse(cache.titlesAt) > 30 * DAY) { cache.titles = {}; cache.videoCounts = {}; cache.photos = {}; cache.subs = {}; cache.titlesAt = new Date().toISOString(); }
-  const needInfo = [...known].filter((id) => cache.countries[id] === undefined || cache.titles[id] === undefined || cache.videoCounts[id] === undefined || cache.photos[id] === undefined || cache.subs[id] === undefined);
+  const needInfo = [...known].filter((id) => id.startsWith("UC") && (cache.countries[id] === undefined || cache.titles[id] === undefined || cache.videoCounts[id] === undefined || cache.photos[id] === undefined || cache.subs[id] === undefined));
   for (let i = 0; i < needInfo.length; i += 50) {
     const chunk = needInfo.slice(i, i + 50);
     const got = await channels(chunk);
@@ -213,7 +219,7 @@ try {
   //     1人あたり playlistItems 1ユニット + videos は50件まとめで1ユニット。1日の上限を分けて、数日かけて集める
   {
     const LANG_UNITS = arg("lang-units", 2000);
-    const targets = knownRaw.filter((v) => !v.country && !cache.countries[v.id] && cache.videoLangs[v.id] === undefined).map((v) => v.id);
+    const targets = knownRaw.filter((v) => v.id.startsWith("UC") && !v.country && !cache.countries[v.id] && cache.videoLangs[v.id] === undefined).map((v) => v.id);
     const u1 = usage.units;
     const vids = [];
     let scanned = 0;
