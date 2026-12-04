@@ -26,6 +26,20 @@ function problemsOf(v: VTuber): string[] {
   return ps;
 }
 
+// 公式チャンネル・別物っぽい名前を拾う(自動で消すのではなく、確認用に印を付けるだけ)
+const ORG_EXACT = ["ホロライブ", "ホロライブプロダクション", "にじさんじ", "VSPO!", "ぶいすぽっ!", "Phase Connect", "Mythos", "EIEN Project", "IZIGENIA", "Aegis-Link", "KoMETA Virtual Live", "VAllure", "Stellar Verse Pro"];
+function reviewOf(v: VTuber): string[] {
+  const rs: string[] = [];
+  const name = (v.name ?? "").trim();
+  const group = (v.group ?? "").trim();
+  if (/^(archived|archive)$/i.test(name)) rs.push("汎用語の名前");
+  else if (/shorts/i.test(name) || /vod/i.test(name) || /アーカイブ|archive/i.test(name)) rs.push("保管庫・切り抜き系かも");
+  if (group && group !== "Independent" && name === group) rs.push("グループ名と同じ");
+  if (ORG_EXACT.includes(name)) rs.push("事務所名そのもの");
+  if (/公式/.test(name) || /official/i.test(name)) rs.push("公式っぽい");
+  return rs;
+}
+
 export default function DevPage() {
   const [list, setList] = useState<VTuber[] | null>(null);
   const [q, setQ] = useState("");
@@ -33,6 +47,7 @@ export default function DevPage() {
   const [langF, setLangF] = useState("");
   const [active, setActive] = useState("");
   const [problemsOnly, setProblemsOnly] = useState(false);
+  const [reviewOnly, setReviewOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("subs");
   const [sortDir, setSortDir] = useState<1 | -1>(-1);
   const [limit, setLimit] = useState(PAGE);
@@ -82,13 +97,14 @@ export default function DevPage() {
   }, [effective]);
 
   const stats = useMemo(() => {
-    const s = { thumb: 0, subs: 0, lang: 0, any: 0 };
+    const s = { thumb: 0, subs: 0, lang: 0, any: 0, review: 0 };
     for (const v of effective ?? []) {
       const ps = problemsOf(v);
       if (ps.includes("画像なし")) s.thumb++;
       if (ps.includes("登録者数なし")) s.subs++;
       if (ps.includes("言語なし")) s.lang++;
       if (ps.length) s.any++;
+      if (reviewOf(v).length) s.review++;
     }
     return s;
   }, [effective]);
@@ -105,6 +121,7 @@ export default function DevPage() {
     if (active === "active") rs = rs.filter((v) => v.isActive);
     if (active === "inactive") rs = rs.filter((v) => !v.isActive);
     if (problemsOnly) rs = rs.filter((v) => problemsOf(v).length > 0);
+    if (reviewOnly) rs = rs.filter((v) => reviewOf(v).length > 0);
     const dir = sortDir;
     rs = [...rs].sort((a, b) => {
       if (sortKey === "subs") return ((a.subscriberCount ?? -1) - (b.subscriberCount ?? -1)) * dir;
@@ -257,7 +274,7 @@ export default function DevPage() {
       [
         v.id, v.name, v.nameEn ?? "", v.nameJp ?? "", v.platform ?? "youtube", v.group ?? "",
         (v.language ?? []).join("/"), v.subscriberCount ?? "", v.isActive ? "active" : "inactive",
-        channelUrlOf(v), problemsOf(v).join("/"),
+        channelUrlOf(v), [...problemsOf(v), ...reviewOf(v).map((r) => `要確認:${r}`)].join("/"),
       ].map((x) => esc(String(x))).join(","),
     );
     const blob = new Blob(["\uFEFF" + head + "\n" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
@@ -295,6 +312,7 @@ export default function DevPage() {
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">画像なし {stats.thumb.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">登録者数なし {stats.subs.toLocaleString()}</span>
             <span className="rounded-full border border-red-900 px-2.5 py-1 text-red-300">言語なし {stats.lang.toLocaleString()}</span>
+            <span className="rounded-full border border-amber-700 px-2.5 py-1 text-amber-300">要確認 {stats.review.toLocaleString()}</span>
             {editCount > 0 && <span className="rounded-full border border-[#5ff2ff] px-2.5 py-1 text-[#5ff2ff]">未反映の修正 {editCount} 件</span>}
           </div>
 
@@ -347,6 +365,10 @@ export default function DevPage() {
               <label className="flex min-h-[36px] cursor-pointer items-center gap-1.5 text-sm">
                 <input type="checkbox" checked={problemsOnly} onChange={(e) => { setProblemsOnly(e.target.checked); setLimit(PAGE); }} className="h-5 w-5" />
                 不備ありのみ
+              </label>
+              <label className="flex min-h-[36px] cursor-pointer items-center gap-1.5 text-sm">
+                <input type="checkbox" checked={reviewOnly} onChange={(e) => { setReviewOnly(e.target.checked); setLimit(PAGE); }} className="h-5 w-5" />
+                要確認のみ
               </label>
               <button onClick={exportCsv} className="ml-auto min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-sm">
                 CSVで出す（{rows.length.toLocaleString()} 件）
@@ -402,6 +424,7 @@ export default function DevPage() {
               <tbody>
                 {rows.slice(0, limit).map((v, i) => {
                   const ps = problemsOf(v);
+                  const rv = reviewOf(v);
                   const e = edits[v.id];
                   return (
                     <tr key={v.id} className="border-t border-[#23232f] odd:bg-white/[.02]">
@@ -415,6 +438,7 @@ export default function DevPage() {
                       <td className={`max-w-[220px] px-2 py-1.5 font-medium ${e?.exclude ? "text-red-300 line-through" : ""}`}>
                         {v.name}
                         {e && <span className="ml-1 rounded bg-[#5ff2ff]/20 px-1 text-[10px] text-[#5ff2ff]">{e.exclude ? "除外予定" : "修正あり"}</span>}
+                        {rv.length > 0 && <div className="text-[10px] font-normal text-amber-300">要確認：{rv.join("・")}</div>}
                       </td>
                       <td className="max-w-[180px] truncate px-2 py-1.5 text-[#b4b4c6]">{v.nameEn ?? v.nameJp ?? ""}</td>
                       <td className="max-w-[150px] truncate px-2 py-1.5 text-[#9a9aae]">{v.id}</td>
