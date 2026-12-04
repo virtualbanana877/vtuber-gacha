@@ -80,7 +80,9 @@ try {
 
   // 2) チャンネル説明をまとめて取り、タグ・タイトル・説明で判定する
   //    (channels は broadcaster_id を複数指定できる。URLSearchParams では表現できないのでクエリを手で組み立てる)
-  const fresh = [...cand.values()].filter((c) => !cache.accepted[c.broadcaster_login] && !rejected.has(c.broadcaster_login) && !knownLogins.has(c.broadcaster_login));
+  const acceptedLower = new Set(Object.keys(cache.accepted).map((l) => l.toLowerCase()));
+  const knownLower = new Set([...knownLogins].map((l) => l.toLowerCase()));
+  const fresh = [...cand.values()].filter((c) => !acceptedLower.has(c.broadcaster_login.toLowerCase()) && !rejected.has(c.broadcaster_login) && !knownLower.has(c.broadcaster_login.toLowerCase()));
   const infoById = new Map();
   for (const part of chunks(fresh, 100)) {
     const qs = part.map((c) => `broadcaster_id=${encodeURIComponent(c.id)}`).join("&");
@@ -118,6 +120,33 @@ try {
     added++;
   }
   for (const c of fresh) if (!cache.accepted[c.broadcaster_login]) rejected.add(c.broadcaster_login);
+
+  // 3.5) すでにデータに載っているTwitchの人(vdb経由など)で、こちらで掴めていない人のアイコン・フォロワー総数を補う。
+  //      すでにVtuberとして載っている前提なので判定はせず、情報だけ取る(これが無いと画像・登録者数がずっと空欄になる)
+  const acceptedKeysLower = new Set(Object.keys(cache.accepted).map((l) => l.toLowerCase()));
+  const missingKnown = [...knownLogins].filter((l) => !acceptedKeysLower.has(l.toLowerCase()) && !rejected.has(l));
+  let filled = 0;
+  for (const part of chunks(missingKnown, 100)) {
+    const qs = part.map((l) => `login=${encodeURIComponent(l)}`).join("&");
+    const r = await fetch(`https://api.twitch.tv/helix/users?${qs}`, { headers: { "Client-Id": CID, Authorization: `Bearer ${TOKEN}` } });
+    if (!r.ok) continue;
+    const j = await r.json();
+    const byLower = new Map((j.data ?? []).map((u) => [u.login.toLowerCase(), u]));
+    for (const login of part) {
+      const u = byLower.get(login.toLowerCase());
+      if (!u) continue;
+      let followers;
+      if (followerCalls < FOLLOWER_CALLS) { followers = await followersTotal(u.id); followerCalls++; }
+      // キーはデータ側の表記(vdbのID)のままにする。APIの小文字表記で入れると、統合時に別人に分かれてしまうため
+      cache.accepted[login] = {
+        login, twitchId: u.id, name: u.display_name,
+        thumbnail: u.profile_image_url || undefined, followers,
+        checkedAt: new Date().toISOString(),
+      };
+      filled++;
+    }
+  }
+  if (missingKnown.length) console.log(`既知のTwitchの人の補完: ${filled}件`);
 
   // 4) 採用済みの再確認(30日ごと): アイコンとフォロワー総数を取り直し、消えた人は外す
   const stale = Object.values(cache.accepted).filter((r) => !r.checkedAt || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
