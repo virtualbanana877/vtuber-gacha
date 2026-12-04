@@ -138,5 +138,10 @@
       "jp",
       "en"
     ]
+  },
+  "tw:vtuberfox": {
+    "language": [
+      "en"
+    ]
   }
 }
