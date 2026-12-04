@@ -10,5 +10,26 @@
   },
   "UCMAEQdzGckZ9FMWJv8tz2zA": {
     "exclude": true
+  },
+  "tw:MoarinVtuber": {
+    "isActive": false,
+    "exclude": true
+  },
+  "tw:Tianmeng_Tenmu": {
+    "isActive": false,
+    "exclude": true
+  },
+  "tw:abxddon": {
+    "isActive": false,
+    "exclude": true
+  },
+  "tw:atvamp": {
+    "exclude": true
+  },
+  "tw:cayenahakaba": {
+    "exclude": true
+  },
+  "tw:konishikoni": {
+    "exclude": true
   }
 }
