@@ -255,6 +255,15 @@ for (const [id, parts] of merged) {
   // 自動取得で値が取れている人はそちらを優先し、手で入れた値で固定化しない。
   if (pick(parts, "subscriberCount") != null) delete ov.subscriberCount;
   if (pick(parts, "thumbnail")) delete ov.thumbnail;
+  // 言語の確定: ソースの言語 > 国からの変換 > 名前の文字からの推定(カナ→jp / ハングル→kr / 漢字→cn / それ以外→en。国はここでは決めない)
+  let language = pick(parts, "language");
+  if (!language?.length && country && COUNTRY_LANG[country]) language = [COUNTRY_LANG[country]];
+  if (!language?.length) {
+    if (KANA.test(name)) language = ["jp"];
+    else if (HANGUL.test(name)) language = ["kr"];
+    else if (/[\u4e00-\u9fff]/.test(name)) language = ["cn"];
+    else language = ["en"];
+  }
   const platform = parts.vdb?.platform ?? parts.twitch?.platform ?? parts.submission?.platform; // Twitch / bilibili のみの人だけ付く
   if (platform === "bilibili") country = "CN"; // bilibiliは中国本土のプラットフォームなので、国はCNで確定させる
   list.push({
@@ -263,7 +272,7 @@ for (const [id, parts] of merged) {
     ...(platform ? { platform } : {}),
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
     group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
-    language: (pick(parts, "language")?.length ? pick(parts, "language") : (country && COUNTRY_LANG[country] ? [COUNTRY_LANG[country]] : pick(parts, "language"))), sources, isActive: pick(parts, "isActive") ?? true,
+    language, sources, isActive: pick(parts, "isActive") ?? true,
     country,
     ...ov,
   });
