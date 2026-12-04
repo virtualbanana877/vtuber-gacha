@@ -43,7 +43,7 @@ const WINDOWS = SLICE ? windows(SLICE) : [null];
 const IS_V = /v\s?-?tuber|ぶいちゅーばー|ブイチューバー|バーチャル\s?(?:youtuber|ユーチューバー|ライバー|タレント|配信者|アイドル|シンガー)|個人勢|vライバー|v\s?singer|virtual\s?(?:youtuber|streamer|idol)/i;
 const BAD_TITLE = /切り抜き|切抜|clip|highlight|まとめ|反応集|リアクション|reaction|ランキング|ニュース|news|compil|アーカイブ|翻訳|字幕|非公式|ファンch|ファンチャンネル|紹介|解説|情報局/i;
 const BRACKET_ONLY = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/; // 【事務所名】だけ、のような名前
-const BAD_DESC = /切り抜きチャンネル|切り抜き動画を|非公式(?:の)?ファン|ファンチャンネル|まとめチャンネル|反応集/;
+const BAD_DESC = /切り抜きチャンネル|切り抜き動画を|非公式(?:の)?ファン|ファンチャンネル|まとめチャンネル|反応集|楽曲提供/; // 楽曲提供: 作曲者が「Vtuber○○へ楽曲提供」と書いていると本人と誤認するため
 
 // クォータは太平洋時間の0時にリセットされる(日本時間の午後4〜5時ごろ)。使用量は discovered.json に記録して、1日の累計で管理する
 const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
