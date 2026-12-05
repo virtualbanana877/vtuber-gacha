@@ -67,7 +67,7 @@ let added = 0, followerCalls = 0;
 try {
   // 1) 検索で候補を集める
   const cand = new Map(); // login -> search result
-  for (const q of ["vtuber", "バーチャル", "vtube", "virtualyoutuber", "バーチャルユーチューバー", "vstreamer", "Vストリーマー", "Vライバー", "vliver"]) {
+  for (const q of ["vtuber", "バーチャル", "vtube", "virtualyoutuber", "バーチャルユーチューバー", "vstreamer", "Vストリーマー", "Vライバー", "vliver", "버튜버"]) {
     let cursor;
     for (let p = 0; p < PAGES; p++) {
       const r = await api("search/channels", { query: q, first: 100, ...(cursor ? { after: cursor } : {}) });
@@ -78,38 +78,27 @@ try {
   }
   console.log(`検索の候補: ${cand.size}件`);
 
-  // 1.5) 「VTuber」カテゴリの配信・アーカイブも候補にする(キーワードを書いていない人を拾うため)。
-  //      カテゴリに入れている時点で本人の申告とみなし、この経路の候補はテキスト判定を免除する
+  // 1.5) 配信中チャンネルのタグ巡回: Twitchに「VTuberカテゴリ」は無く、あるのはタグだけ。
+  //      公式APIで取れる配信一覧(視聴者数の多い順)をめくり、VTuber系タグが付いた人を候補にする。
+  //      タグは本人の申告とみなし、この経路の候補はテキスト判定を免除する
   const catLogins = new Set();
   try {
-    const cats = await api("search/categories", { query: "VTuber", first: 20 });
-    const cat = (cats.data ?? []).find((g) => (g.name ?? "").toLowerCase() === "vtuber");
-    if (cat) {
-      const addCand = (id, login, name, title, tags, lang) => {
-        if (!login) return;
-        catLogins.add(login.toLowerCase());
-        if (!cand.has(login)) cand.set(login, { id, broadcaster_login: login, display_name: name, title, tags, broadcaster_language: lang });
-      };
-      let cursor;
-      for (let pg = 0; pg < 5; pg++) {
-        const r = await api("streams", { game_id: cat.id, first: 100, ...(cursor ? { after: cursor } : {}) });
-        for (const st of r.data ?? []) addCand(st.user_id, st.user_login, st.user_name, st.title, st.tags, st.language);
-        cursor = r.pagination?.cursor;
-        if (!cursor) break;
+    let cursor; let scanned = 0;
+    for (let pg = 0; pg < 20; pg++) {
+      const r = await api("streams", { first: 100, ...(cursor ? { after: cursor } : {}) });
+      for (const st of r.data ?? []) {
+        scanned++;
+        const tags = st.tags ?? [];
+        if (!tags.some((t) => VT_RE.test(t))) continue;
+        catLogins.add(st.user_login.toLowerCase());
+        if (!cand.has(st.user_login)) cand.set(st.user_login, { id: st.user_id, broadcaster_login: st.user_login, display_name: st.user_name, title: st.title, tags, broadcaster_language: st.language });
       }
-      cursor = undefined;
-      for (let pg = 0; pg < 5; pg++) {
-        const r = await api("videos", { game_id: cat.id, first: 100, ...(cursor ? { after: cursor } : {}) });
-        for (const v of r.data ?? []) addCand(v.user_id, v.user_login, v.user_name, v.title, undefined, v.language);
-        cursor = r.pagination?.cursor;
-        if (!cursor) break;
-      }
-      console.log(`カテゴリの候補: ${catLogins.size}件 / 候補合計: ${cand.size}件`);
-    } else {
-      console.log("VTuberカテゴリが見つからなかったため、カテゴリ巡回はスキップ");
+      cursor = r.pagination?.cursor;
+      if (!cursor) break;
     }
+    console.log(`タグ巡回: ${scanned}件の配信を見て、VTuber系タグの候補 ${catLogins.size}件 / 候補合計: ${cand.size}件`);
   } catch (e) {
-    console.log(`カテゴリ巡回でエラー(続行): ${e.message}`);
+    console.log(`タグ巡回でエラー(続行): ${e.message}`);
   }
 
   // 2) チャンネル説明をまとめて取り、タグ・タイトル・説明で判定する
