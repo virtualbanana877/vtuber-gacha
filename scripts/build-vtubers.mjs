@@ -239,16 +239,18 @@ for (const [id, parts] of merged) {
   // 国の決め方(優先順位):
   //   1. 確定情報: Taiwanデータの国籍 > YouTubeのチャンネル設定の国(ytc) > 投稿・発見時に取得したチャンネル設定の国
   //   1b. 最新動画の音声言語に地域が入っている場合(ytv: zh-TW→TW、ja→JP など。en は国が決まらないので使わない)
-  //   2. Taiwanソースに入っている人は TW と推定(国籍が分かる人は1で確定済み。それ以外は台湾のトラッキング対象なので)
-  //   3. 言語からの推定(jp→JP など。cn と en は国が1つに決まらないので、ここでは決めない)
-  //   4. 名前の文字からの推定: カナ→JP / ハングル→KR / 繁体字寄りの漢字→TW / 簡体字寄りの漢字→CN
+  //   2. 言語からの推定(jp→JP など。cn と en は国が1つに決まらないので、ここでは決めない)
+  //   3. 名前の文字からの推定: カナ→JP / ハングル→KR
+  //   4. Taiwanソースに入っている人は TW と推定(一番弱い推定。日本のVtuberも多数収録されているため)
+  //   5. 名前の漢字の寄りからの推定: 繁体字寄り→TW / 簡体字寄り→CN
   //   それでも決まらなければ不明のままにする(適当に埋めない)
   const lang0 = (pick(parts, "language") ?? [])[0];
   let country = pick(parts, "country");
-  if (!country && sources.includes("taiwan")) country = "TW";
   country ??= LANG_COUNTRY[lang0];
   if (!country && KANA.test(name)) country = "JP";
   if (!country && HANGUL.test(name)) country = "KR";
+  // Taiwanソースに入っているだけの人は一番弱い推定にする(日本のVtuberも多数収録されているため、国籍などの確証が無い人をTWと決めつけると言語まで中国語に寄ってしまう)
+  if (!country && sources.includes("taiwan")) country = "TW";
   if (!country) country = scriptCountry(name);
   const ov = { ...(ovr[id] ?? {}) };
   // 登録者数とアイコン画像は、上書きを「データが無い人の穴埋め」としてだけ効かせる。
@@ -264,6 +266,8 @@ for (const [id, parts] of merged) {
     else if (/[\u4e00-\u9fff]/.test(name)) language = ["cn"];
     else language = ["en"];
   }
+  // 名前にカナがあるのに言語が中国語だけの人は、誤判定がほとんど(漢字名の日本人など)。日本語に寄せる
+  if (language?.length === 1 && language[0] === "cn" && KANA.test(name)) language = ["jp"];
   const platform = parts.vdb?.platform ?? parts.twitch?.platform ?? parts.submission?.platform; // Twitch / bilibili のみの人だけ付く
   if (platform === "bilibili") country = "CN"; // bilibiliは中国本土のプラットフォームなので、国はCNで確定させる
   list.push({
