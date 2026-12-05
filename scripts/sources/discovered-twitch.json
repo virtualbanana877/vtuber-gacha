@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:08:30.299Z",
+ "updatedAt": "2026-12-05T14:15:53.848Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -4175,6 +4175,51 @@
    "followers": 29853,
    "lang": "ja",
    "checkedAt": "2026-12-05T14:08:30.298Z"
+  },
+  "rinpenrose": {
+   "login": "rinpenrose",
+   "twitchId": "844443492",
+   "name": "RinPenrose",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/851af9c7-1d05-4a85-a92c-e143fd2226bf-profile_image-300x300.png",
+   "followers": 93905,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:15:53.538Z"
+  },
+  "nunily": {
+   "login": "nunily",
+   "twitchId": "124067959",
+   "name": "Nunily",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8b2bfd2e-b404-4fd2-b3dc-388b2d184397-profile_image-300x300.png",
+   "followers": 150,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:15:53.614Z"
+  },
+  "mahoulelys": {
+   "login": "mahoulelys",
+   "twitchId": "893890740",
+   "name": "魔宝ルリス",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/443868e1-9973-4d77-ba86-94f56578b91a-profile_image-300x300.png",
+   "followers": 21792,
+   "lang": "ja",
+   "checkedAt": "2026-12-05T14:15:53.692Z"
+  },
+  "wildtamsuinese": {
+   "login": "wildtamsuinese",
+   "twitchId": "144313895",
+   "name": "野生的淡水人",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/wildtamsuinese-profile_image-f1f5bd74453791a2-300x300.jpeg",
+   "followers": 21236,
+   "lang": "zh",
+   "checkedAt": "2026-12-05T14:15:53.765Z"
+  },
+  "sadkawaai": {
+   "login": "sadkawaai",
+   "twitchId": "1090684062",
+   "name": "sadkawaai",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/034b2d17-f403-4df5-b684-b94b33a87108-profile_image-300x300.png",
+   "followers": 13985,
+   "lang": "ru",
+   "checkedAt": "2026-12-05T14:15:53.847Z"
   }
  },
  "rejected": [
