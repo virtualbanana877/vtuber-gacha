@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:15:53.848Z",
+ "updatedAt": "2026-12-05T14:17:27.153Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -4220,6 +4220,24 @@
    "followers": 13985,
    "lang": "ru",
    "checkedAt": "2026-12-05T14:15:53.847Z"
+  },
+  "mistyrosey": {
+   "login": "mistyrosey",
+   "twitchId": "586532690",
+   "name": "Mistyrosey",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7044e01a-ba3b-4b94-bc57-c598348563e0-profile_image-300x300.png",
+   "followers": 6080,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:17:27.085Z"
+  },
+  "tsukiko": {
+   "login": "tsukiko",
+   "twitchId": "280622526",
+   "name": "Tsukiko",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0b9d4d14-0b8b-4fd2-8f1e-e87e1b6f0dbe-profile_image-300x300.png",
+   "followers": 7505,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:17:27.152Z"
   }
  },
  "rejected": [
