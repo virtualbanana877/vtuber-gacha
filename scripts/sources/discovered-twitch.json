@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:27:41.502Z",
+ "updatedAt": "2026-12-05T14:33:50.382Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -4310,6 +4310,24 @@
    "followers": 1940,
    "lang": "ja",
    "checkedAt": "2026-12-05T14:27:41.501Z"
+  },
+  "vio": {
+   "login": "vio",
+   "twitchId": "28850398",
+   "name": "Vio",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5ea05a46-7728-4e5b-a7d1-b8c67b5fa6e0-profile_image-300x300.png",
+   "followers": 67237,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:33:50.356Z"
+  },
+  "lacari": {
+   "login": "lacari",
+   "twitchId": "29400754",
+   "name": "Lacari",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/lacari-profile_image-decef76ca583dfaa-300x300.png",
+   "followers": 405614,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:33:50.381Z"
   }
  },
  "rejected": [
