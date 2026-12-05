@@ -26,7 +26,9 @@ const DAY = 86400000;
 const QUERIES = ["個人勢Vtuber", "新人Vtuber", "Vtuber 初配信", "バーチャルYouTuber 個人勢", "Vtuber 歌ってみた", "Vtuber ゲーム実況", "Vtuber 雑談配信", "Vtuber 自己紹介",
   "Vtuber ASMR", "Vtuber 歌枠", "Vtuber ホラーゲーム", "Vtuber マイクラ", "Vtuber APEX", "Vtuber 雀魂", "Vtuber 料理", "Vtuber 朗読", "Vtuber お絵描き", "Vtuber 解説",
   "Vtuber ボイスドラマ", "男性Vtuber", "Vtuber 準備中", "Vtuber 3D", "動物 Vtuber", "魔王 Vtuber", "天使 Vtuber", "猫 Vtuber", "狐 Vtuber", "犬 Vtuber", "龍 Vtuber", "ロボット Vtuber",
-  "ご当地Vtuber", "大学生 Vtuber", "社会人 Vtuber", "声優志望 Vtuber", "VSinger", "Vtuber 作曲", "Vtuber 英語", "Vtuber 韓国", "Vtuber RPG", "Vtuber レトロゲーム"];
+  "ご当地Vtuber", "大学生 Vtuber", "社会人 Vtuber", "声優志望 Vtuber", "VSinger", "Vtuber 作曲", "Vtuber 英語", "Vtuber 韓国", "Vtuber RPG", "Vtuber レトロゲーム",
+  // 他言語の「Vtuber」相当の言葉でも検索する(その言語の人を拾うため)
+  "虚拟主播", "虚拟UP主", "虛擬主播", "虛擬偶像", "버튜버", "วีทูบเบอร์", "витубер", "Vtuber Indonesia"];
 const ORDERS = SLICE ? ["relevance"] : ["relevance", "date", "viewCount"];
 function windows(kind) {
   const step = kind === "month" ? 1 : 3, out = [], now = new Date();
@@ -40,7 +42,7 @@ function windows(kind) {
 const WINDOWS = SLICE ? windows(SLICE) : [null];
 
 // 判定: Vtuberらしい語があり、切り抜き・まとめ等のチャンネルは除く
-const IS_V = /v\s?-?tuber|ぶいちゅーばー|ブイチューバー|バーチャル\s?(?:youtuber|ユーチューバー|ライバー|タレント|配信者|アイドル|シンガー)|個人勢|vライバー|v\s?singer|virtual\s?(?:youtuber|streamer|idol)/i;
+const IS_V = /v\s?-?tuber|ぶいちゅーばー|ブイチューバー|バーチャル\s?(?:youtuber|ユーチューバー|ライバー|タレント|配信者|アイドル|シンガー)|個人勢|vライバー|v\s?singer|virtual\s?(?:youtuber|streamer|idol)|虚拟主播|虛擬主播|虚拟UP主|虚拟偶像|虛擬偶像|버튜버|วีทูบเบอร์|витубер/i;
 const BAD_TITLE = /切り抜き|切抜|clip|highlight|まとめ|反応集|リアクション|reaction|ランキング|ニュース|news|compil|アーカイブ|翻訳|字幕|非公式|ファンch|ファンチャンネル|紹介|解説|情報局/i;
 const BRACKET_ONLY = /^\s*[【\[［（(「『].*[】\]］）)」』]\s*$/; // 【事務所名】だけ、のような名前
 const BAD_DESC = /切り抜きチャンネル|切り抜き動画を|非公式(?:の)?ファン|ファンチャンネル|まとめチャンネル|反応集|楽曲提供/; // 楽曲提供: 作曲者が「Vtuber○○へ楽曲提供」と書いていると本人と誤認するため

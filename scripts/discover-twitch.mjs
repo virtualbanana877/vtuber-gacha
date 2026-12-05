@@ -54,7 +54,7 @@ async function api(path, params = {}) {
   return r.json();
 }
 const chunks = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
-const VT_RE = /vtuber|v-tuber|v[\s-]?streamer|Vストリーマー|Vライバー|vliver|バーチャル|virtual\s?(youtuber|streamer)/i;
+const VT_RE = /vtuber|v-tuber|v[\s-]?streamer|Vストリーマー|Vライバー|vliver|バーチャル|virtual\s?(youtuber|streamer)|虚拟主播|虛擬主播|虚拟UP主|버튜버|วีทูบเบอร์|витубер/i;
 
 async function followersTotal(broadcasterId) {
   try {
@@ -67,7 +67,7 @@ let added = 0, followerCalls = 0;
 try {
   // 1) 検索で候補を集める
   const cand = new Map(); // login -> search result
-  for (const q of ["vtuber", "バーチャル", "vtube", "virtualyoutuber", "バーチャルユーチューバー", "vstreamer", "Vストリーマー", "Vライバー", "vliver", "버튜버"]) {
+  for (const q of ["vtuber", "バーチャル", "vtube", "virtualyoutuber", "バーチャルユーチューバー", "vstreamer", "Vストリーマー", "Vライバー", "vliver", "버튜버", "虚拟主播", "虛擬主播", "วีทูบเบอร์", "витубер"]) {
     let cursor;
     for (let p = 0; p < PAGES; p++) {
       const r = await api("search/channels", { query: q, first: 100, ...(cursor ? { after: cursor } : {}) });
