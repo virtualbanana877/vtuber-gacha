@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:17:27.153Z",
+ "updatedAt": "2026-12-05T14:21:55.478Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -4238,6 +4238,51 @@
    "followers": 7505,
    "lang": "en",
    "checkedAt": "2026-12-05T14:17:27.152Z"
+  },
+  "miri_aetris": {
+   "login": "miri_aetris",
+   "twitchId": "1520342995",
+   "name": "璃みり_沉珀",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/252cde14-5b52-4a86-afeb-2cbd6d090906-profile_image-300x300.png",
+   "followers": 23977,
+   "lang": "zh",
+   "checkedAt": "2026-12-05T14:21:55.386Z"
+  },
+  "theboxlily": {
+   "login": "theboxlily",
+   "twitchId": "906723758",
+   "name": "森森鈴蘭",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/db08c153-31a6-4fb8-b2d3-16ace75ed511-profile_image-300x300.png",
+   "followers": 28794,
+   "lang": "zh",
+   "checkedAt": "2026-12-05T14:21:55.410Z"
+  },
+  "daysofrika": {
+   "login": "daysofrika",
+   "twitchId": "661107421",
+   "name": "DaysofRika",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0601307c-f8f5-4e5a-b158-6abb3c6355e0-profile_image-300x300.png",
+   "followers": 4529,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:21:55.433Z"
+  },
+  "dreaminspirit": {
+   "login": "dreaminspirit",
+   "twitchId": "261873714",
+   "name": "DreamInSpirit",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b8eb1382-c616-4712-8554-113fb1c024e6-profile_image-300x300.png",
+   "followers": 40981,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:21:55.456Z"
+  },
+  "ashbor9": {
+   "login": "ashbor9",
+   "twitchId": "1470989917",
+   "name": "ASHBOR9",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/21e41179-0531-49c6-9da4-2d23f4a1868f-profile_image-300x300.png",
+   "followers": 823,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:21:55.477Z"
   }
  },
  "rejected": [
