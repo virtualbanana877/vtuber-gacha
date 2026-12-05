@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:21:55.478Z",
+ "updatedAt": "2026-12-05T14:27:41.502Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -4283,6 +4283,33 @@
    "followers": 823,
    "lang": "en",
    "checkedAt": "2026-12-05T14:21:55.477Z"
+  },
+  "obkatiekat": {
+   "login": "obkatiekat",
+   "twitchId": "102860313",
+   "name": "obkatiekat",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f0770a67-4919-4537-af41-28ea933a1445-profile_image-300x300.png",
+   "followers": 171956,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:27:41.262Z"
+  },
+  "cowfee": {
+   "login": "cowfee",
+   "twitchId": "251502475",
+   "name": "cowfee",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/663dcff3-6599-456a-af72-f735af791251-profile_image-300x300.png",
+   "followers": 53568,
+   "lang": "en",
+   "checkedAt": "2026-12-05T14:27:41.415Z"
+  },
+  "piyotan_": {
+   "login": "piyotan_",
+   "twitchId": "124068132",
+   "name": "淡鳥ぴよ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/59d522e3-b2ae-4b97-aa06-bc64855a9273-profile_image-300x300.png",
+   "followers": 1940,
+   "lang": "ja",
+   "checkedAt": "2026-12-05T14:27:41.501Z"
   }
  },
  "rejected": [
