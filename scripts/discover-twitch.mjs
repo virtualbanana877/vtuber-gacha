@@ -84,7 +84,7 @@ try {
   const catLogins = new Set();
   try {
     let cursor; let scanned = 0;
-    for (let pg = 0; pg < 20; pg++) {
+    for (let pg = 0; pg < 50; pg++) { // 上位5,000件まで見る(小さいチャンネルにも届かせるため)
       const r = await api("streams", { first: 100, ...(cursor ? { after: cursor } : {}) });
       for (const st of r.data ?? []) {
         scanned++;
