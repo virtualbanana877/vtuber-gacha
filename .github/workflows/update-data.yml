@@ -3,7 +3,8 @@ name: update-data
 on:
   schedule:
     - cron: "0 21 * * *" # 毎日、日本時間の朝6時00分(UTCでは前日21時)
-    - cron: "0 12 * * *" # 毎日、日本時間の夜21時00分(UTCでは12時)。YouTube APIの枠は日本時間17時にリセットされるため、朝の回と合わせて1日に2枠使える
+    - cron: "0 12 * * *" # 毎日、日本時間の夜21時00分(UTCでは12時)
+    - cron: "0 5 * * *" # 毎日、日本時間の昼14時00分(UTCでは5時)。アメリカの夜の配信帯に当たるため、Twitchのタグ巡回で別の顔ぶれを拾う回
   workflow_dispatch: {} # GitHubの Actions 画面から手動でも実行できる
 
 permissions:
