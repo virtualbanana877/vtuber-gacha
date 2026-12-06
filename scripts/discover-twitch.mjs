@@ -20,7 +20,7 @@ if (!CID || !SECRET) {
 const arg = (name, def) => { const v = process.argv.find((a) => a.startsWith(`--${name}=`)); return v ? Number(v.split("=")[1]) : def; };
 const DAY = 86400000;
 const PAGES = arg("pages", 5); // 検索1語あたりのページ数(1ページ100件)
-const FOLLOWER_CALLS = arg("follower-calls", 300); // フォロワー総数を取る件数の上限/回
+const FOLLOWER_CALLS = arg("follower-calls", 1000); // フォロワー総数を取る件数の上限/回
 
 let cache = { accepted: {}, rejected: [] };
 try { cache = { accepted: {}, rejected: [], ...JSON.parse(readFileSync(CACHE, "utf-8")) }; } catch { /* 初回 */ }
@@ -172,7 +172,8 @@ try {
   if (missingKnown.length) console.log(`既知のTwitchの人の補完: ${filled}件`);
 
   // 4) 採用済みの再確認(30日ごと): アイコンとフォロワー総数を取り直し、消えた人は外す
-  const stale = Object.values(cache.accepted).filter((r) => !r.checkedAt || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
+  // フォロワー数が取れていない人は、30日を待たずに毎回取り直す(採用時に上限へ当たって空欄になった人など)
+  const stale = Object.values(cache.accepted).filter((r) => !r.checkedAt || r.followers == null || Date.now() - Date.parse(r.checkedAt) > 30 * DAY);
   for (const part of chunks(stale, 100)) {
     const qs = part.map((r) => `id=${encodeURIComponent(r.twitchId)}`).join("&");
     const res = await fetch(`https://api.twitch.tv/helix/users?${qs}`, { headers: { "Client-Id": CID, Authorization: `Bearer ${TOKEN}` } });
