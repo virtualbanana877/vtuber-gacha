@@ -235,7 +235,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const allTenOpened = ten.length > 0 && tenOpened.length === ten.length && tenOpened.every(Boolean);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center px-6 pb-8 pt-12">
+    <main className="mx-auto flex max-w-md flex-col items-center px-6 pb-8 pt-12">
       <SiteHeader>
         <button onClick={toggleMute} aria-label={muted ? "Sound off" : "Sound on"} title={muted ? "Sound off" : "Sound on"} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3a4c] text-base">
           {muted ? "🔇" : "🔊"}
@@ -345,7 +345,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         {busy ? t.searching : !pool.length && list.length ? t.noMatch : phase === "result" && daily ? t.dailyLabel : phase === "result" ? t.cardHint : phase === "idle" ? t.tagline : ""}
       </p>
 
-      <div className="mt-auto flex w-full flex-col gap-2.5 pt-6">
+      <div className="mt-6 flex w-full flex-col gap-2.5">
         {phase === "result" && current && (
           <button onClick={share} className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base">
             {t.share}

@@ -10,7 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
-type Sort = "recent" | "name" | "subs" | "count";
+type Sort = "recent" | "name" | "subs";
 type Row = { v: VTuber; c?: Collected };
 
 export default function CollectionPage() {
@@ -69,7 +69,6 @@ export default function CollectionPage() {
       recent: (a, b) => (b.c?.lastAt ?? "").localeCompare(a.c?.lastAt ?? ""),
       name: (a, b) => a.v.name.localeCompare(b.v.name, "ja"),
       subs: (a, b) => (b.v.subscriberCount ?? -1) - (a.v.subscriberCount ?? -1),
-      count: (a, b) => (b.c?.count ?? 0) - (a.c?.count ?? 0),
     };
     return rs.sort(by[sort]);
   }, [list, col, q, sort, fLang, fGroup, fPlatform]);
@@ -111,7 +110,6 @@ export default function CollectionPage() {
           <option value="recent">{t.zukanSortRecent}</option>
           <option value="name">{t.zukanSortName}</option>
           <option value="subs">{t.zukanSortSubs}</option>
-          <option value="count">{t.zukanSortCount}</option>
         </select>
       </div>
       <div className="mt-3 flex items-center gap-3">
@@ -173,7 +171,6 @@ export default function CollectionPage() {
                 {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
                 {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
               </p>
-              <p className="mt-0.5 text-[10px] text-cyan-glow">{c ? fmt(t.drawnCount, { n: c.count }) : ""}</p>
             </div>
           </Link>
         ))}

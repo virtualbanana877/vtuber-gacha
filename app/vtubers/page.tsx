@@ -178,7 +178,7 @@ export default function VtubersPage() {
                   {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
                   {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
                 </p>
-                {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{fmt(t.drawnCount, { n: col[v.id].count })}</p>}
+                {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{t.ownedLabel}</p>}
               </div>
             </Link>
             {!col[v.id] && (
