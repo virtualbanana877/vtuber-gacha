@@ -7,7 +7,7 @@ import { allGroupStats } from "@/lib/filter";
 import { motion } from "framer-motion";
 import HoloCard from "@/components/HoloCard";
 import { addToCollection, loadCollection, type Collected } from "@/lib/collection";
-import { checkAndGrant, loadPoints, spend, COST_TARGET } from "@/lib/points";
+import { checkAchievements } from "@/lib/points";
 import { playReveal } from "@/lib/sound";
 import SiteHeader from "@/components/SiteHeader";
 import { useLang } from "@/components/LangProvider";
@@ -26,13 +26,11 @@ export default function VtubersPage() {
   const [pf, setPf] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>("subs");
   const [limit, setLimit] = useState(PAGE);
-  const [pts, setPts] = useState(0);
   const [col, setCol] = useState<Record<string, Collected>>({});
   const [drawn, setDrawn] = useState<VTuber | null>(null);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    setPts(loadPoints().balance);
     setCol(loadCollection());
     fetch("/data/vtubers.json")
       .then((r) => r.json())
@@ -66,12 +64,15 @@ export default function VtubersPage() {
       sort === "name" ? a.name.localeCompare(b.name, "ja") : (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1));
   }, [list, q, langV, group, pf, sort]);
 
-  // ポイントを払って、このVを指名して引く
+  // このVを指名して引く(無料・1日1回まで。ポイント廃止に伴う形)
   const drawTarget = (v: VTuber) => {
-    const after = spend(COST_TARGET);
-    if (!after) { setNotice(t.notEnoughPts); return; }
+    if (col[v.id]) return;
+    const today = new Date().toDateString();
+    try {
+      if (localStorage.getItem("vg-target-day") === today) { setNotice(t.targetUsed); return; }
+      localStorage.setItem("vg-target-day", today);
+    } catch { /* 保存できない環境は無視 */ }
     setNotice("");
-    setPts(after.balance);
     playReveal();
     setDrawn(v);
     // 保存と実績チェックは、カードを描いた後に回す(トップのガチャと同じ)
@@ -79,7 +80,7 @@ export default function VtubersPage() {
       addToCollection(v);
       const c2 = loadCollection();
       setCol(c2);
-      if (list.length) setPts(checkAndGrant(list, c2).state.balance);
+      if (list.length) checkAchievements(list, c2);
     }, 80);
   };
 
@@ -95,7 +96,6 @@ export default function VtubersPage() {
       <h1 className="mt-6 text-xl font-black">{t.dbTitle}</h1>
       <p className="mt-3 text-sm leading-6 text-[#b4b4c6]">{t.dbDesc}</p>
       {list.length > 0 && <p className="mt-2 text-sm text-[#9a9aae]">{fmt(t.dbCount, { n: list.length.toLocaleString(lang) })}</p>}
-      <p className="mt-1 text-sm text-[#9a9aae]">{t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: pts })}</span></p>
       {notice && <p className="mt-2 text-sm font-bold text-amber-300" aria-live="polite">{notice}</p>}
 
       <input
@@ -181,9 +181,11 @@ export default function VtubersPage() {
                 {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{fmt(t.drawnCount, { n: col[v.id].count })}</p>}
               </div>
             </Link>
-            <button onClick={() => drawTarget(v)} className="mt-auto min-h-[40px] border-t border-amber-300/40 bg-amber-300/10 px-1 text-[11px] font-bold text-amber-200">
-              {fmt(t.dbDraw, { n: COST_TARGET })}
-            </button>
+            {!col[v.id] && (
+              <button onClick={() => drawTarget(v)} className="mt-auto min-h-[40px] border-t border-amber-300/40 bg-amber-300/10 px-1 text-[11px] font-bold text-amber-200">
+                {t.dbDraw}
+              </button>
+            )}
           </div>
         ))}
       </div>

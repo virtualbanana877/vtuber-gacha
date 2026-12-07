@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
-import { checkAndGrant } from "@/lib/points";
+import { checkAchievements } from "@/lib/points";
 import { allGroupStats } from "@/lib/filter";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import SiteHeader from "@/components/SiteHeader";
@@ -22,7 +22,6 @@ export default function CollectionPage() {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
   const [limit, setLimit] = useState(PAGE);
-  const [ptsBalance, setPtsBalance] = useState(0);
   const [fLang, setFLang] = useState(""); // "" = すべての国、"__unknown" = 国不明
   const [fGroup, setFGroup] = useState("");
   const [fPlatform, setFPlatform] = useState<string[]>([]);
@@ -34,7 +33,7 @@ export default function CollectionPage() {
       .then((r) => r.json())
       .then((d: VTuber[]) => {
         setList(d);
-        setPtsBalance(checkAndGrant(d, c).state.balance);
+        checkAchievements(d, c);
         setLoaded(true);
       })
       .catch(() => { setError(true); setLoaded(true); });
@@ -93,9 +92,8 @@ export default function CollectionPage() {
         </>
       )}
 
-      <Link href="/goals" className="mt-4 flex min-h-[44px] items-center justify-between rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
+      <Link href="/goals" className="mt-4 flex min-h-[44px] items-center rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
         <span>{t.goalsLink}</span>
-        <span className="font-black text-white">{fmt(t.pts, { n: ptsBalance })}</span>
       </Link>
 
       <input

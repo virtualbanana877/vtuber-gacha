@@ -7,7 +7,7 @@ import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, filterList, langStats, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addManyToCollection, addToCollection, loadCollection } from "@/lib/collection";
-import { checkAndGrant, goalText, loadPoints, spend, COST_NEW_ONE, COST_NEW_TEN } from "@/lib/points";
+import { checkAchievements, goalText } from "@/lib/points";
 import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
@@ -31,7 +31,6 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [daily, setDaily] = useState(false);
   const [collectedCount, setCollectedCount] = useState(0);
-  const [pts, setPts] = useState(0);
   const [notice, setNotice] = useState("");
   const [ten, setTen] = useState<VTuber[]>([]);
   // 10連のカプセル開封状態(開封中/開封済み)。抽選と登録は従来通りで、これは表示だけの状態
@@ -80,21 +79,18 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   useEffect(() => {
     setCollectedCount(Object.keys(loadCollection()).length);
-    setPts(loadPoints().balance);
     setMutedState(isMuted());
   }, []);
 
-  // ゴール達成チェック。達成していたらポイントを加算して知らせる
+  // 実績チェック。新しい達成があれば知らせる(ポイントは廃止し、達成の記録だけ)
   const grantCheck = (fullList: VTuber[]) => {
     if (!fullList.length) return;
-    const { state, granted } = checkAndGrant(fullList, loadCollection());
-    setPts(state.balance);
-    if (granted.length) {
+    const { newly } = checkAchievements(fullList, loadCollection());
+    if (newly.length) {
       playFanfare();
-      const head = fmt(t.goalPopup, { n: granted.reduce((s, g) => s + g.points, 0) });
-      const names = granted.slice(0, 3).map((g) => `「${goalText(g, t, lang)}」`);
-      if (granted.length > 3) names.push(fmt(t.goalMore, { n: granted.length - 3 }));
-      flash([head, ...names].join("\n"));
+      const names = newly.slice(0, 3).map((g) => `「${goalText(g, t, lang)}」`);
+      if (newly.length > 3) names.push(fmt(t.goalMore, { n: newly.length - 3 }));
+      flash([t.goalPopup, ...names].join("\n"));
     }
   };
 
@@ -120,8 +116,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       .then((r) => r.json())
       .then((d: VTuber[]) => {
         setList(d);
-        const { state } = checkAndGrant(d, loadCollection());
-        setPts(state.balance);
+        checkAchievements(d, loadCollection());
         const hit = initialId ? d.find((v) => v.id === initialId) : undefined;
         if (hit) { setCurrent(hit); setPhase("result"); }
       })
@@ -153,9 +148,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const roll = () => {
     if (!pool.length || busy) return;
-    const others = pool.filter((v) => v.id !== current?.id);
-    const cand = others.length ? others : pool;
-    startRoll(cand[Math.floor(Math.random() * cand.length)]);
+    // まだ持っていない人だけを引く(全ての抽選で共通のルール)
+    const col = loadCollection();
+    const fresh = pool.filter((v) => !col[v.id] && v.id !== current?.id);
+    if (!fresh.length) { flash(t.noNewLeft); return; }
+    startRoll(fresh[Math.floor(Math.random() * fresh.length)]);
   };
 
   const pickN = (src: VTuber[], n: number) => {
@@ -211,19 +208,12 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     }, 80);
   };
 
-  const rollTen = () => { if (!busy && pool.length) finishTen(pickN(pool, 10)); };
-
-  // ポイントを払って、まだ持っていない人だけを引く
-  const rollNew = (tenPull: boolean) => {
+  const rollTen = () => {
     if (busy || !pool.length) return;
     const col = loadCollection();
     const fresh = pool.filter((v) => !col[v.id]);
     if (!fresh.length) { flash(t.noNewLeft); return; }
-    const after = spend(tenPull ? COST_NEW_TEN : COST_NEW_ONE);
-    if (!after) { flash(t.notEnoughPts); return; }
-    setPts(after.balance);
-    if (tenPull) finishTen(pickN(fresh, 10));
-    else startRoll(fresh[Math.floor(Math.random() * fresh.length)]);
+    finishTen(pickN(fresh, 10));
   };
 
   // 10連の結果から1人をカードで見るだけ(図鑑には数えない)
@@ -369,24 +359,13 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
-        <button onClick={() => { const v = dailyPick(list.filter((x) => x.isActive !== false)); if (v && !busy) show(v, true); }} disabled={busy || !list.length}
+        <button onClick={() => { if (busy) return; const col = loadCollection(); const v = dailyPick(list.filter((x) => x.isActive !== false && !col[x.id])); if (v) show(v, true); else if (list.length) flash(t.noNewLeft); }} disabled={busy || !list.length}
           className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.daily}
         </button>
         <button onClick={rollTen} disabled={busy || !pool.length}
           className="min-h-[54px] rounded-2xl border border-cyan-glow/50 bg-cyan-glow/10 text-base font-bold disabled:opacity-50">
           {t.tenPull}
-        </button>
-        <Link href="/goals" className="block pt-1 text-center text-sm text-[#b4b4c6] underline">
-          {t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: pts })}</span>
-        </Link>
-        <button onClick={() => rollNew(false)} disabled={busy || !pool.length}
-          className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
-          {fmt(t.newOne, { n: COST_NEW_ONE })}
-        </button>
-        <button onClick={() => rollNew(true)} disabled={busy || !pool.length}
-          className="min-h-[48px] rounded-2xl border border-amber-300/50 text-sm text-amber-200 disabled:opacity-50">
-          {fmt(t.newTen, { n: COST_NEW_TEN })}
         </button>
         {notice && <p className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 whitespace-pre-line rounded-2xl border border-amber-300/50 bg-[#17130a]/95 px-4 py-3 text-center text-sm font-bold leading-relaxed text-amber-200 shadow-xl" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />

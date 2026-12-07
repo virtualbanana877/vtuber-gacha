@@ -3,16 +3,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection } from "@/lib/collection";
-import { checkAndGrant, goalText, type Goal } from "@/lib/points";
+import { checkAchievements, goalText, type Goal } from "@/lib/points";
 import { fmt, groupLabel } from "@/lib/i18n";
 import SiteHeader from "@/components/SiteHeader";
 import { useLang } from "@/components/LangProvider";
 
-// 実績(図鑑のゴール)とポイント残高のページ。図鑑の一覧とは分けた
+// 実績(図鑑のゴール)のページ。図鑑の一覧とは分けた
 export default function GoalsPage() {
   const { t, lang } = useLang();
   const [goals, setGoals] = useState<Goal[]>([]);
-  const [ptsBalance, setPtsBalance] = useState(0);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -20,8 +19,7 @@ export default function GoalsPage() {
     fetch("/data/vtubers.json")
       .then((r) => r.json())
       .then((d: VTuber[]) => {
-        const { state, goals: gs } = checkAndGrant(d, c);
-        setPtsBalance(state.balance);
+        const { goals: gs } = checkAchievements(d, c);
         setGoals([...gs].sort((a, b) => Number(a.done) - Number(b.done) || (b.now / b.target) - (a.now / a.target)));
       })
       .catch(() => setError(true));
@@ -34,17 +32,13 @@ export default function GoalsPage() {
       <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.goalsTitle}</h1>
-      <p className="mt-3 text-sm text-[#b4b4c6]">
-        {t.ptsLabel}: <span className="font-black text-white">{fmt(t.pts, { n: ptsBalance })}</span>
-      </p>
-
       {error && <p className="mt-6 text-sm text-[#b4b4c6]">{t.loadError}</p>}
       <ul className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {goals.map((g) => (
           <li key={g.id} className="flex flex-col justify-center rounded-xl border border-[#2c2c3e] bg-white/5 px-3 py-2">
             <div className="flex items-center justify-between gap-2 text-sm">
               <span className={g.done ? "font-bold text-amber-300" : ""}>{g.done ? "✓ " : ""}{goalText(g, t, lang)}</span>
-              <span className="shrink-0 text-xs text-[#9a9aae]">{g.now}/{g.target} ・ +{g.points}pt</span>
+              <span className="shrink-0 text-xs text-[#9a9aae]">{g.now}/{g.target}</span>
             </div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded bg-white/10">
               <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${Math.min(100, (g.now / g.target) * 100)}%` }} />
