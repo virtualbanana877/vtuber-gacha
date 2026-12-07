@@ -77,10 +77,18 @@ export default function DevPage() {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) setEdits(JSON.parse(raw));
     } catch { /* 読めなければ空で始める */ }
-    fetch(REQ_URL)
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d: RemovalReq[]) => setRemovals(Array.isArray(d) ? d : []))
-      .catch(() => setRemovals([]));
+    fetch("/api/dev-removals", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j.code === "ok" && Array.isArray(j.list)) { setRemovals(j.list as RemovalReq[]); return; }
+        throw new Error("api");
+      })
+      .catch(() =>
+        fetch(REQ_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : []))
+          .then((d: RemovalReq[]) => setRemovals(Array.isArray(d) ? d : []))
+          .catch(() => setRemovals([])),
+      );
     try {
       const saved = sessionStorage.getItem("dev-pw");
       if (saved) setPw(saved);

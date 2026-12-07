@@ -19,6 +19,24 @@ const ghHeaders = (token: string) => ({
 
 type RemovalReq = { id: string; at?: string; status?: string; [k: string]: unknown };
 
+export async function GET() {
+  const { GITHUB_REPO, GITHUB_TOKEN_SUBMIT } = process.env;
+  const branch = process.env.SUBMIT_BRANCH || "main";
+  if (!GITHUB_REPO || !GITHUB_TOKEN_SUBMIT) return json({ code: "not_configured" }, 503);
+  try {
+    const gr = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${REQ_PATH}?ref=${branch}`, { headers: ghHeaders(GITHUB_TOKEN_SUBMIT), cache: "no-store" });
+    if (gr.status === 404) return json({ code: "ok", list: [] });
+    if (!gr.ok) throw new Error(`GitHub API ${gr.status}`);
+    const gj = await gr.json();
+    const text = Buffer.from(String(gj.content ?? ""), "base64").toString("utf-8");
+    const parsed: unknown = text.trim() ? JSON.parse(text) : [];
+    return json({ code: "ok", list: Array.isArray(parsed) ? parsed : [] });
+  } catch (e) {
+    console.error("dev-removals GET failed:", e);
+    return json({ code: "error" }, 500);
+  }
+}
+
 export async function POST(req: Request) {
   const { DEV_PASSWORD, GITHUB_REPO, GITHUB_TOKEN_SUBMIT } = process.env;
   const branch = process.env.SUBMIT_BRANCH || "main";
