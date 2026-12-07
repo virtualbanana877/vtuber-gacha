@@ -235,7 +235,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const allTenOpened = ten.length > 0 && tenOpened.length === ten.length && tenOpened.every(Boolean);
 
   return (
-    <main className="mx-auto flex max-w-md flex-col items-center px-6 pb-8 pt-12">
+    <main className="mx-auto flex max-w-md flex-col items-center px-6 pb-6 pt-5">
       <SiteHeader>
         <button onClick={toggleMute} aria-label={muted ? "Sound off" : "Sound on"} title={muted ? "Sound off" : "Sound on"} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3a4c] text-base">
           {muted ? "🔇" : "🔊"}
@@ -243,7 +243,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       </SiteHeader>
 
       {(list.length > 0 || meta) && (
-        <div className="mt-5 w-full">
+        <div className="mt-3 w-full">
           <p className="text-center text-xs text-[#9a9aae]" style={{ fontFamily: "var(--font-grotesk)" }}>
             {fmt(t.statsTotal, { n: (list.length || meta?.count || 0).toLocaleString(lang) })} ・ YouTube {platCounts.yt.toLocaleString(lang)} ・ Twitch {platCounts.tw.toLocaleString(lang)}
           </p>
@@ -251,7 +251,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       )}
 
       {/* カプセル表示中は背を低くして、キャッチコピーとの間の空白を詰める。結果カード(440px)と10連一覧は従来の高さ */}
-      <div className={`relative mt-4 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[280px]" : "h-[470px]"}`} aria-live="polite">
+      <div className={`relative mt-2 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[232px]" : "h-[452px]"}`} aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (
@@ -342,35 +342,35 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       </div>
 
       <p className="mt-2 h-5 text-sm text-[#b4b4c6]">
-        {busy ? t.searching : !pool.length && list.length ? t.noMatch : phase === "result" && daily ? t.dailyLabel : phase === "result" ? t.cardHint : phase === "idle" ? t.tagline : ""}
+        {busy ? t.searching : !pool.length && list.length ? t.noMatch : phase === "result" && daily ? t.dailyLabel : phase === "result" ? t.cardHint : phase === "ten" ? t.tenHint : phase === "idle" ? t.tagline : ""}
       </p>
 
-      <div className="mt-6 flex w-full flex-col gap-2.5">
+      <div className="mt-3 flex w-full flex-col gap-2">
         {phase === "result" && current && (
-          <button onClick={share} className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base">
+          <button onClick={share} className="min-h-[50px] rounded-2xl border border-[#3a3a4c] text-base">
             {t.share}
           </button>
         )}
         <button onClick={roll} disabled={busy || !pool.length} style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.18), 0 6px 28px rgba(95,242,255,.35)" }}
-          className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
+          className="min-h-[50px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
         <button onClick={() => { if (busy) return; const col = loadCollection(); const v = dailyPick(list.filter((x) => x.isActive !== false && !col[x.id])); if (v) show(v, true); else if (list.length) flash(t.noNewLeft); }} disabled={busy || !list.length}
-          className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
+          className="min-h-[50px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.daily}
         </button>
         <button onClick={rollTen} disabled={busy || !pool.length}
-          className="min-h-[54px] rounded-2xl border border-cyan-glow/50 bg-cyan-glow/10 text-base font-bold disabled:opacity-50">
+          className="min-h-[50px] rounded-2xl border border-cyan-glow/50 bg-cyan-glow/10 text-base font-bold disabled:opacity-50">
           {t.tenPull}
         </button>
         {notice && <p className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 whitespace-pre-line rounded-2xl border border-amber-300/50 bg-[#17130a]/95 px-4 py-3 text-center text-sm font-bold leading-relaxed text-amber-200 shadow-xl" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
-        <Link href="/submit" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
-          {t.submitLink}
-        </Link>
-        <p className="pt-2 text-center text-xs text-[#9a9aae]">
-          <Link href="/about" className="underline">{t.aboutLink}</Link>
-        </p>
+        <div className="flex items-center justify-center gap-8">
+          <Link href="/submit" className="flex min-h-[40px] items-center text-sm text-[#9a9aae] underline">
+            {t.submitLink}
+          </Link>
+          <Link href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
+        </div>
       </div>
       {needPick && list.length > 0 && (
         <LanguagePicker stats={lstats} onDone={(c) => { changeFilters({ ...filters, langs: c }); setNeedPick(false); }} />
