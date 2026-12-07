@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { fmt } from "@/lib/i18n";
-import { LangSwitch, useLang } from "@/components/LangProvider";
+import SiteHeader from "@/components/SiteHeader";
+import { useLang } from "@/components/LangProvider";
 
 type Phase = "idle" | "sending" | "done" | "error";
 type Result = { phase: Phase; message: string };
@@ -50,12 +51,7 @@ export default function SubmitPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
-      <div className="flex w-full items-center justify-between">
-        <Link href="/" className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          V GACHA
-        </Link>
-        <LangSwitch />
-      </div>
+      <SiteHeader />
       <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.submitTitle}</h1>

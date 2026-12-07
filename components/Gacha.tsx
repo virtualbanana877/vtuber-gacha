@@ -12,7 +12,8 @@ import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare 
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
 import LanguagePicker from "./LanguagePicker";
-import { LangSwitch, useLang } from "./LangProvider";
+import SiteHeader from "./SiteHeader";
+import { useLang } from "./LangProvider";
 
 const LANG_KEY = "vg-langs";
 type Phase = "idle" | "shake" | "open" | "result" | "ten";
@@ -33,6 +34,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [pts, setPts] = useState(0);
   const [notice, setNotice] = useState("");
   const [ten, setTen] = useState<VTuber[]>([]);
+  // 10連のカプセル開封状態(開封中/開封済み)。抽選と登録は従来通りで、これは表示だけの状態
+  const [tenOpened, setTenOpened] = useState<boolean[]>([]);
+  const [tenOpening, setTenOpening] = useState<boolean[]>([]);
+  const tenTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const tenBusyRef = useRef<Set<number>>(new Set());
   const [muted, setMutedState] = useState(false);
   const toggleMute = () => { const m = !muted; setMuted(m); setMutedState(m); };
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -120,12 +126,13 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         if (hit) { setCurrent(hit); setPhase("result"); }
       })
       .catch(() => setError(true));
-    return () => timers.current.forEach(clearTimeout);
+    return () => { timers.current.forEach(clearTimeout); tenTimers.current.forEach(clearTimeout); };
   }, [initialId]);
 
   const busy = phase === "shake" || phase === "open";
 
   const startRoll = (next: VTuber) => {
+    clearTenTimers();
     setDaily(false);
     setCurrent(null);
     setPhase("shake");
@@ -158,12 +165,44 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     return out;
   };
 
+  const clearTenTimers = () => { tenTimers.current.forEach(clearTimeout); tenTimers.current = []; };
+
+  // カプセルを1個開ける(開く動き+ポップ音→ミニカード表示)。自動開封からもタップからも使う
+  const openCapsule = (i: number) => {
+    if (tenBusyRef.current.has(i)) return;
+    tenBusyRef.current.add(i);
+    playPop();
+    setTenOpening((s) => s.map((x, j) => (j === i ? true : x)));
+    const id = setTimeout(() => {
+      setTenOpened((s) => s.map((x, j) => (j === i ? true : x)));
+      setTenOpening((s) => s.map((x, j) => (j === i ? false : x)));
+    }, 380);
+    tenTimers.current.push(id);
+  };
+
+  // 全部開ける(スキップ): 残りのカプセルを待ち時間なしで全部開く
+  const openAllCapsules = () => {
+    clearTenTimers();
+    ten.forEach((_, i) => tenBusyRef.current.add(i));
+    playPop();
+    setTenOpening(ten.map(() => false));
+    setTenOpened(ten.map(() => true));
+  };
+
   const finishTen = (res: VTuber[]) => {
     playTen();
     setDaily(false);
     setTen(res);
     setPhase("ten");
     window.history.replaceState(null, "", window.location.pathname);
+    // カプセルを未開封で並べ、並び終わる頃から単発と同じように触らなくても1個ずつ自動で開いていく
+    clearTenTimers();
+    tenBusyRef.current = new Set();
+    setTenOpened(res.map(() => false));
+    setTenOpening(res.map(() => false));
+    res.forEach((_, i) => {
+      tenTimers.current.push(setTimeout(() => openCapsule(i), 650 + i * 430));
+    });
     // 保存と実績チェックは重いので、一覧を描いた後にまとめて回す
     setTimeout(() => {
       addManyToCollection(res);
@@ -190,6 +229,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   // 10連の結果から1人をカードで見るだけ(図鑑には数えない)
   const view = (v: VTuber) => {
     timers.current.forEach(clearTimeout);
+    clearTenTimers();
     setDaily(false);
     setCurrent(v);
     setPhase("result");
@@ -206,20 +246,15 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   const showCapsule = phase !== "result" && phase !== "ten";
+  const allTenOpened = ten.length > 0 && tenOpened.length === ten.length && tenOpened.every(Boolean);
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center px-6 pb-8 pt-12">
-      <div className="flex w-full items-center justify-between">
-        <p className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          V GACHA
-        </p>
-        <div className="flex items-center gap-2">
-          <button onClick={toggleMute} aria-label={muted ? "Sound off" : "Sound on"} title={muted ? "Sound off" : "Sound on"} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3a4c] text-base">
-            {muted ? "🔇" : "🔊"}
-          </button>
-          <LangSwitch />
-        </div>
-      </div>
+      <SiteHeader>
+        <button onClick={toggleMute} aria-label={muted ? "Sound off" : "Sound on"} title={muted ? "Sound off" : "Sound on"} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#3a3a4c] text-base">
+          {muted ? "🔇" : "🔊"}
+        </button>
+      </SiteHeader>
 
       {(list.length > 0 || meta) && (
         <div className="mt-5 w-full">
@@ -229,7 +264,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         </div>
       )}
 
-      <div className="relative mt-4 flex h-[470px] w-full items-center justify-center overflow-clip" aria-live="polite">
+      {/* カプセル表示中は背を低くして、キャッチコピーとの間の空白を詰める。結果カード(440px)と10連一覧は従来の高さ */}
+      <div className={`relative mt-4 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[280px]" : "h-[470px]"}`} aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (
@@ -270,16 +306,51 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         )}
 
         {phase === "ten" && (
-          <div className="grid max-h-[470px] w-full grid-cols-2 gap-2 overflow-y-auto pb-2 pr-1">
-            {ten.map((v, i) => (
-              <button key={v.id} onClick={() => view(v)} style={{ animationDelay: `${i * 45}ms` }} className="ten-item flex items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
-                {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold">{v.name}</span>
-                  <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</span>
-                </span>
+          <div className="flex h-full w-full flex-col">
+            <div className="grid min-h-0 w-full flex-1 grid-cols-2 content-start gap-2 overflow-y-auto pb-2 pr-1">
+              {ten.map((v, i) => tenOpened[i] ? (
+                <button key={v.id} onClick={() => view(v)} className="ten-item flex h-[76px] items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
+                  {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-bold">{v.name}</span>
+                    <span className="block truncate text-[11px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</span>
+                  </span>
+                </button>
+              ) : (
+                <button key={v.id} onClick={() => openCapsule(i)} className="flex h-[76px] items-center justify-center rounded-xl border border-[#3a3a4c] bg-white/5">
+                  <motion.span
+                    className="relative block h-[68px] w-[72px]"
+                    initial={{ scale: 0.4, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: i * 0.06, type: "spring", stiffness: 320, damping: 21 }}
+                  >
+                    <motion.span
+                      className="absolute left-0 top-0 block h-[36px] w-[72px] rounded-t-full border border-cyan-glow bg-cyan-glow/15"
+                      animate={tenOpening[i] ? { y: -26, x: -10, rotate: -24, opacity: 0 } : { y: 0, x: 0, rotate: 0, opacity: 1 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                    />
+                    <motion.span
+                      className="absolute left-0 top-[38px] block h-[30px] w-[72px] rounded-b-full border border-pink-glow bg-pink-glow/15"
+                      animate={tenOpening[i] ? { y: 14, opacity: 0 } : { y: 0, opacity: 1 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                    />
+                    {tenOpening[i] && (
+                      <motion.span
+                        className="absolute left-1 top-[36px] block h-[3px] w-[64px] bg-white shadow-[0_0_24px_10px_rgba(255,255,255,.55)]"
+                        initial={{ scaleX: 0, opacity: 1 }}
+                        animate={{ scaleX: 1.6, opacity: 0 }}
+                        transition={{ duration: 0.35 }}
+                      />
+                    )}
+                  </motion.span>
+                </button>
+              ))}
+            </div>
+            {!allTenOpened && (
+              <button onClick={openAllCapsules} className="mt-1 min-h-[44px] w-full shrink-0 rounded-xl border border-cyan-glow/50 bg-cyan-glow/10 text-sm font-bold">
+                {t.openAll}
               </button>
-            ))}
+            )}
           </div>
         )}
       </div>
@@ -294,7 +365,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             {t.share}
           </button>
         )}
-        <button onClick={roll} disabled={busy || !pool.length} style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.18)" }}
+        <button onClick={roll} disabled={busy || !pool.length} style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.18), 0 6px 28px rgba(95,242,255,.35)" }}
           className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
@@ -303,7 +374,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           {t.daily}
         </button>
         <button onClick={rollTen} disabled={busy || !pool.length}
-          className="min-h-[54px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
+          className="min-h-[54px] rounded-2xl border border-cyan-glow/50 bg-cyan-glow/10 text-base font-bold disabled:opacity-50">
           {t.tenPull}
         </button>
         <Link href="/goals" className="block pt-1 text-center text-sm text-[#b4b4c6] underline">

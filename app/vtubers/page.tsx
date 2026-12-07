@@ -9,7 +9,8 @@ import HoloCard from "@/components/HoloCard";
 import { addToCollection, loadCollection, type Collected } from "@/lib/collection";
 import { checkAndGrant, loadPoints, spend, COST_TARGET } from "@/lib/points";
 import { playReveal } from "@/lib/sound";
-import { LangSwitch, useLang } from "@/components/LangProvider";
+import SiteHeader from "@/components/SiteHeader";
+import { useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
 type Sort = "name" | "subs";
@@ -87,13 +88,8 @@ export default function VtubersPage() {
   const searching = q.trim() !== "" || langV !== "" || group !== "" || pf.length > 0;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
-      <div className="flex w-full items-center justify-between">
-        <Link href="/" className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          V GACHA
-        </Link>
-        <LangSwitch />
-      </div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl lg:max-w-5xl">
+      <SiteHeader />
       <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.dbTitle}</h1>
@@ -163,7 +159,7 @@ export default function VtubersPage() {
         </div>
       )}
 
-      <div className="mt-5 grid grid-cols-3 gap-2.5">
+      <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
         {rows.slice(0, limit).map((v) => (
           <div key={v.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
             <Link href={`/?id=${v.id}`} className="block">
@@ -185,7 +181,7 @@ export default function VtubersPage() {
                 {col[v.id] && <p className="mt-0.5 text-[10px] text-cyan-glow">{fmt(t.drawnCount, { n: col[v.id].count })}</p>}
               </div>
             </Link>
-            <button onClick={() => drawTarget(v)} className="mt-auto min-h-[40px] border-t border-amber-300/40 px-1 text-[11px] font-bold text-amber-200">
+            <button onClick={() => drawTarget(v)} className="mt-auto min-h-[40px] border-t border-amber-300/40 bg-amber-300/10 px-1 text-[11px] font-bold text-amber-200">
               {fmt(t.dbDraw, { n: COST_TARGET })}
             </button>
           </div>

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata = { title: "出典・免責・プライバシー | Vガチャ" };
 
@@ -18,8 +19,9 @@ export default function About() {
   const m = readMeta();
   const date = m ? new Date(m.generatedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }) : null;
   return (
-    <main className="mx-auto max-w-md px-6 py-12 text-sm leading-7">
-      <h1 className="text-2xl font-black">出典・免責・プライバシー</h1>
+    <main className="mx-auto w-full max-w-[560px] px-6 py-12 text-sm leading-7">
+      <SiteHeader />
+      <h1 className="mt-8 text-2xl font-black">出典・免責・プライバシー</h1>
       <p className="mt-3"><Link href="/" className="underline">← ガチャに戻る</Link></p>
       <p className="mt-4">このアプリは、インターネットで公開されている情報を、YouTubeやTwitchの公式APIなどの正規の方法で集めて作った、個人運営のサイトです。現在、広告や課金はありません。</p>
 

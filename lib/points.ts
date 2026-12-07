@@ -34,6 +34,8 @@ export function loadPoints(): PointState {
 
 function save(s: PointState) {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 保存できない環境は無視 */ }
+  // ヘッダーの残高表示をその場で更新するための通知(保存形式は変えない)
+  try { window.dispatchEvent(new Event("vg-points")); } catch { /* 無視 */ }
   return s;
 }
 

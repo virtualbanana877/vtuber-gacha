@@ -6,7 +6,8 @@ import { loadCollection, type Collected } from "@/lib/collection";
 import { checkAndGrant } from "@/lib/points";
 import { allGroupStats } from "@/lib/filter";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
-import { LangSwitch, useLang } from "@/components/LangProvider";
+import SiteHeader from "@/components/SiteHeader";
+import { useLang } from "@/components/LangProvider";
 
 const PAGE = 120;
 type Sort = "recent" | "name" | "subs" | "count";
@@ -16,6 +17,7 @@ export default function CollectionPage() {
   const { t, lang } = useLang();
   const [list, setList] = useState<VTuber[]>([]);
   const [col, setCol] = useState<Record<string, Collected>>({});
+  const [loaded, setLoaded] = useState(false); // 件数はデータが揃ってから出す(読み込み直後の「3/0人」のような不整合を防ぐ)
   const [error, setError] = useState(false);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
@@ -33,8 +35,9 @@ export default function CollectionPage() {
       .then((d: VTuber[]) => {
         setList(d);
         setPtsBalance(checkAndGrant(d, c).state.balance);
+        setLoaded(true);
       })
-      .catch(() => setError(true));
+      .catch(() => { setError(true); setLoaded(true); });
   }, []);
 
   // 絞り込みの選択肢は、入手済みの人の中から作る(未入手の人は「登録Vを調べる」画面で探す)。言語を選ぶと事務所も連動して絞る
@@ -76,20 +79,19 @@ export default function CollectionPage() {
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
-      <div className="flex w-full items-center justify-between">
-        <Link href="/" className="logo-grad text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          V GACHA
-        </Link>
-        <LangSwitch />
-      </div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl lg:max-w-5xl">
+      <SiteHeader />
       <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
-      <h1 className="mt-6 text-xl font-black">{fmt(t.zukanTitle, { x: got, y: list.length })}</h1>
-      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#262634]">
-        <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${pct}%` }} />
-      </div>
-      <p className="mt-1.5 text-xs text-[#9a9aae]">{pct}%</p>
+      {loaded && !error && (
+        <>
+          <h1 className="mt-6 text-xl font-black">{fmt(t.zukanTitle, { x: got, y: list.length })}</h1>
+          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#262634]">
+            <div className="h-full bg-gradient-to-r from-cyan-glow to-pink-glow" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="mt-1.5 text-xs text-[#9a9aae]">{pct}%</p>
+        </>
+      )}
 
       <Link href="/goals" className="mt-4 flex min-h-[44px] items-center justify-between rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
         <span>{t.goalsLink}</span>
@@ -151,7 +153,7 @@ export default function CollectionPage() {
         <p className="mt-6 text-sm leading-6 text-[#b4b4c6]">{t.zukanEmpty}</p>
       )}
 
-      <div className="mt-5 grid grid-cols-3 gap-2.5">
+      <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
         {rows.slice(0, limit).map(({ v, c }) => (
           <Link
             key={v.id}
