@@ -63,6 +63,10 @@ export default function DevPage() {
   const [writing, setWriting] = useState(false);
   const [outMsg, setOutMsg] = useState("");
   const [removals, setRemovals] = useState<RemovalReq[]>([]);
+  const [reqBusy, setReqBusy] = useState("");
+  const [reqOpen, setReqOpen] = useState(false);
+  const [reqShowAll, setReqShowAll] = useState(false);
+  const [reqMsg, setReqMsg] = useState("");
 
   useEffect(() => {
     fetch("/data/vtubers.json")
@@ -86,6 +90,34 @@ export default function DevPage() {
   const saveEdits = (next: Record<string, Edit>) => {
     setEdits(next);
     try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch { /* 保存できなくても画面上は続ける */ }
+  };
+
+  // 削除依頼を閉じる(却下/対応済み)。GitHub の依頼ファイルに即時コミットする
+  const closeRequest = async (r: RemovalReq, status: "rejected" | "done") => {
+    if (!pw) { setReqMsg("先にパスワードでロック解除してください"); return; }
+    const key = r.id + (r.at ?? "");
+    setReqBusy(key);
+    try {
+      const res = await fetch("/api/dev-removals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw, id: r.id, at: r.at, status }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (j.code === "ok") {
+        setRemovals((prev) => prev.map((x) => (x.id === r.id && x.at === r.at ? { ...x, status } : x)));
+        setReqMsg(status === "rejected" ? "依頼を却下しました（保留を取り消しました）" : "対応済みにしました");
+      } else if (j.code === "wrong_password") setReqMsg("パスワードが違います");
+      else setReqMsg("失敗しました");
+    } catch { setReqMsg("失敗しました"); }
+    setReqBusy("");
+  };
+
+  // すでに対象がデータにいない依頼を、まとめて対応済みに閉じる
+  const closeGoneBulk = async () => {
+    const gone = removals.filter((r) => r.status === "pending" && !(list ?? []).some((v) => v.id === r.id));
+    for (const r of gone) await closeRequest(r, "done");
+    if (gone.length) setReqMsg(`データにいない ${gone.length} 件を対応済みにしました`);
   };
 
   // 表示用: 元データに未反映の修正を重ねたもの
@@ -324,40 +356,78 @@ export default function DevPage() {
           </div>
 
           {(() => {
-            const pending = removals.filter((r) => r.status === "pending");
+            const pending = removals
+              .filter((r) => r.status === "pending")
+              .sort((a, b) => String(b.at ?? "").localeCompare(String(a.at ?? "")));
             if (!pending.length) return null;
+            const gone = pending.filter((r) => !list.some((v) => v.id === r.id));
+            const shown = reqShowAll ? pending : pending.slice(0, 5);
             return (
               <div className="mt-4 rounded-2xl border border-pink-500/40 bg-pink-500/5 p-3">
-                <p className="text-sm font-bold text-pink-200">削除依頼（保留中）{pending.length} 件</p>
-                <p className="mt-1 text-xs text-[#9a9aae]">「除外に追加」→ 上の「GitHubに書き込む」で overrides に反映されると、次回のデータ更新でその人が消えます。依頼ファイル側の記録は残ります。</p>
-                <div className="mt-2 space-y-2">
-                  {pending.map((r) => {
-                    const stillListed = list.some((v) => v.id === r.id);
-                    const added = !!edits[r.id]?.exclude;
-                    return (
-                      <div key={r.id + r.at} className="rounded-xl border border-[#3a3a4c] bg-black/20 p-2.5 text-sm">
-                        <p className="font-bold">{r.name} <span className="text-xs font-normal text-[#9a9aae]">{r.id}</span></p>
-                        <p className="mt-0.5 text-xs text-[#b4b4c6]">理由: {r.reason || "—"}</p>
-                        {r.contact && <p className="text-xs text-[#b4b4c6]">連絡先: {r.contact}</p>}
-                        <p className="text-xs text-[#9a9aae]">{r.at ? new Date(r.at).toLocaleString("ja-JP") : ""}{r.url ? <> ・ <a href={r.url} target="_blank" rel="noreferrer" className="underline">チャンネル</a></> : null}</p>
-                        <div className="mt-1.5">
-                          {!stillListed ? (
-                            <span className="text-xs text-[#5ff2ff]">すでにデータにいません（対応済みの可能性）</span>
-                          ) : added ? (
-                            <span className="text-xs text-[#5ff2ff]">除外に追加済み（未反映）</span>
-                          ) : (
-                            <button
-                              onClick={() => saveEdits({ ...edits, [r.id]: { ...(edits[r.id] ?? {}), exclude: true } })}
-                              className="min-h-[36px] rounded-lg bg-pink-500/80 px-3 text-xs font-bold text-white"
-                            >
-                              除外に追加
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                <button onClick={() => setReqOpen(!reqOpen)} className="flex min-h-[36px] w-full items-center text-left">
+                  <span className="text-sm font-bold text-pink-200">削除依頼（保留中）{pending.length} 件</span>
+                  <span className="ml-auto text-xs text-[#9a9aae]">{reqOpen ? "閉じる ▲" : "開く ▼"}</span>
+                </button>
+                {reqMsg && <p className="mt-1 text-xs text-amber-300">{reqMsg}</p>}
+                {reqOpen && (
+                  <>
+                    <p className="mt-1 text-xs text-[#9a9aae]">「除外に追加」→ 上の「GitHubに書き込む」で overrides に反映されると、次回のデータ更新でその人が消えます。閉じた依頼はこの一覧から消えます（記録はファイルに残ります）。</p>
+                    {gone.length >= 2 && (
+                      <button onClick={closeGoneBulk} className="mt-2 min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-xs">
+                        データにいない {gone.length} 件をまとめて対応済みに
+                      </button>
+                    )}
+                    <div className="mt-2 space-y-2">
+                      {shown.map((r) => {
+                        const stillListed = list.some((v) => v.id === r.id);
+                        const added = !!edits[r.id]?.exclude;
+                        return (
+                          <div key={r.id + r.at} className="rounded-xl border border-[#3a3a4c] bg-black/20 p-2.5 text-sm">
+                            <p className="font-bold">{r.name} <span className="text-xs font-normal text-[#9a9aae]">{r.id}</span></p>
+                            <p className="mt-0.5 text-xs text-[#b4b4c6]">理由: {r.reason || "—"}</p>
+                            {r.contact && <p className="text-xs text-[#b4b4c6]">連絡先: {r.contact}</p>}
+                            <p className="text-xs text-[#9a9aae]">{r.at ? new Date(r.at).toLocaleString("ja-JP") : ""}{r.url ? <> ・ <a href={r.url} target="_blank" rel="noreferrer" className="underline">チャンネル</a></> : null}</p>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                              {!stillListed ? (
+                                <>
+                                  <span className="text-xs text-[#5ff2ff]">すでにデータにいません（対応済みの可能性）</span>
+                                  <button
+                                    onClick={() => closeRequest(r, "done")}
+                                    disabled={reqBusy === r.id + (r.at ?? "")}
+                                    className="min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-xs disabled:opacity-50"
+                                  >
+                                    対応済みとして閉じる
+                                  </button>
+                                </>
+                              ) : added ? (
+                                <span className="text-xs text-[#5ff2ff]">除外に追加済み（未反映）</span>
+                              ) : (
+                                <button
+                                  onClick={() => saveEdits({ ...edits, [r.id]: { ...(edits[r.id] ?? {}), exclude: true } })}
+                                  className="min-h-[36px] rounded-lg bg-pink-500/80 px-3 text-xs font-bold text-white"
+                                >
+                                  除外に追加
+                                </button>
+                              )}
+                              <button
+                                onClick={() => closeRequest(r, "rejected")}
+                                disabled={reqBusy === r.id + (r.at ?? "")}
+                                className="min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-xs disabled:opacity-50"
+                              >
+                                却下する（保留を取り消す）
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {!reqShowAll && pending.length > 5 && (
+                      <button onClick={() => setReqShowAll(true)} className="mt-2 min-h-[36px] text-xs text-[#9a9aae] underline">
+                        残り {pending.length - 5} 件を表示
+                      </button>
+                    )}
+                  </>
+                )}
               </div>
             );
           })()}
