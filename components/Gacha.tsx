@@ -30,7 +30,6 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [current, setCurrent] = useState<VTuber | null>(null);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [daily, setDaily] = useState(false);
-  const [collectedCount, setCollectedCount] = useState(0);
   const [notice, setNotice] = useState("");
   const [ten, setTen] = useState<VTuber[]>([]);
   // 10連のカプセル開封状態(開封中/開封済み)。抽選と登録は従来通りで、これは表示だけの状態
@@ -78,7 +77,6 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
-    setCollectedCount(Object.keys(loadCollection()).length);
     setMutedState(isMuted());
   }, []);
 
@@ -95,8 +93,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   const collect = (v: VTuber) => {
-    const col = addToCollection(v);
-    setCollectedCount(Object.keys(col).length);
+    addToCollection(v);
     grantCheck(list);
   };
 
@@ -203,7 +200,6 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     // 保存と実績チェックは重いので、一覧を描いた後にまとめて回す
     setTimeout(() => {
       addManyToCollection(res);
-      setCollectedCount(Object.keys(loadCollection()).length);
       grantCheck(list);
     }, 80);
   };
@@ -369,14 +365,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         </button>
         {notice && <p className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 whitespace-pre-line rounded-2xl border border-amber-300/50 bg-[#17130a]/95 px-4 py-3 text-center text-sm font-bold leading-relaxed text-amber-200 shadow-xl" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
-        <Link href="/collection" className="flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
-          {t.zukan}{list.length ? ` (${collectedCount}/${list.length})` : ""}
-        </Link>
         <Link href="/submit" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
           {t.submitLink}
-        </Link>
-        <Link href="/vtubers" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
-          {t.dbLink}
         </Link>
         <p className="pt-2 text-center text-xs text-[#9a9aae]">
           <Link href="/about" className="underline">{t.aboutLink}</Link>

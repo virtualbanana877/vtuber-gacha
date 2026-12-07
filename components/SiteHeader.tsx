@@ -36,7 +36,7 @@ export default function SiteHeader({ children }: { children?: ReactNode }) {
               key={l.href}
               href={l.href}
               aria-current={active ? "page" : undefined}
-              className={`flex min-h-[36px] items-center rounded-full px-2.5 text-xs min-[420px]:px-3.5 min-[420px]:text-sm ${
+              className={`flex min-h-[36px] flex-1 items-center justify-center rounded-full px-2.5 text-xs min-[420px]:text-sm ${
                 active ? "bg-white/10 font-bold text-white" : "text-[#9a9aae]"
               }`}
             >
