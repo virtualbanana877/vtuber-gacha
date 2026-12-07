@@ -20,7 +20,7 @@ export default function About() {
   const date = m ? new Date(m.generatedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }) : null;
   return (
     <main className="mx-auto w-full max-w-[560px] px-6 py-12 text-sm leading-7">
-      <SiteHeader />
+      <SiteHeader hideNav />
       <h1 className="mt-8 text-2xl font-black">出典・免責・プライバシー</h1>
       <p className="mt-3"><Link href="/" className="underline">← ガチャに戻る</Link></p>
       <p className="mt-4">このアプリは、インターネットで公開されている情報を、YouTubeやTwitchの公式APIなどの正規の方法で集めて作った、個人運営のサイトです。現在、広告や課金はありません。</p>
@@ -58,7 +58,7 @@ export default function About() {
       </p>
 
       <h2 className="mt-8 text-lg font-bold">掲載の修正・削除について</h2>
-      <p className="mt-2">掲載内容の修正や削除をご希望の方は、X(@VirtualBa7)までご連絡ください。</p>
+      <p className="mt-2">掲載内容の削除をご希望の方は、<Link href="/remove" className="underline">削除依頼フォーム</Link>からご依頼ください。運営が内容を確認してから削除します。</p>
 
       <p className="mt-8"><Link href="/" className="underline">ガチャに戻る</Link></p>
     </main>

@@ -6,7 +6,7 @@ import { LangSwitch, useLang } from "./LangProvider";
 
 // 全ページ共通ヘッダー: ロゴ、常駐ナビ(ガチャ/調べる/図鑑/実績)、言語切替。
 // 右端には children でページ固有のボタン(トップの音量ボタンなど)を差し込める。
-export default function SiteHeader({ children }: { children?: ReactNode }) {
+export default function SiteHeader({ children, hideNav }: { children?: ReactNode; hideNav?: boolean }) {
   const { t } = useLang();
   const pathname = usePathname();
 
@@ -28,6 +28,7 @@ export default function SiteHeader({ children }: { children?: ReactNode }) {
           <LangSwitch />
         </div>
       </div>
+{!hideNav && (
       <nav className="mt-3 flex gap-1" aria-label="V GACHA">
         {links.map((l) => {
           const active = pathname === l.href;
@@ -45,6 +46,7 @@ export default function SiteHeader({ children }: { children?: ReactNode }) {
           );
         })}
       </nav>
+      )}
     </header>
   );
 }
