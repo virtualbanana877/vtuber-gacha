@@ -15,6 +15,8 @@ const LANG_OPTIONS = ["jp", "en", "cn", "kr", "id", "th", "vi", "es", "pt", "fr"
 const LANG_LABELS: Record<string, string> = { jp: "日本語", en: "英語", cn: "中国語", kr: "韓国語", id: "インドネシア語", th: "タイ語", vi: "ベトナム語", es: "スペイン語", pt: "ポルトガル語", fr: "フランス語", de: "ドイツ語", ru: "ロシア語", it: "イタリア語", ar: "アラビア語", tr: "トルコ語", other: "その他" };
 const LS_KEY = "dev-pending-overrides";
 const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
+const REQ_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/sources/removal-requests.json";
+type RemovalReq = { id: string; name: string; url?: string; reason?: string; contact?: string; at?: string; status?: string };
 type SortKey = "name" | "subs" | "group";
 type Edit = Partial<Pick<VTuber, "name" | "nameEn" | "group" | "language" | "subscriberCount" | "thumbnail" | "isActive">> & { exclude?: boolean };
 
@@ -60,6 +62,7 @@ export default function DevPage() {
   const [writeMsg, setWriteMsg] = useState("");
   const [writing, setWriting] = useState(false);
   const [outMsg, setOutMsg] = useState("");
+  const [removals, setRemovals] = useState<RemovalReq[]>([]);
 
   useEffect(() => {
     fetch("/data/vtubers.json")
@@ -70,6 +73,10 @@ export default function DevPage() {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) setEdits(JSON.parse(raw));
     } catch { /* 読めなければ空で始める */ }
+    fetch(REQ_URL)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d: RemovalReq[]) => setRemovals(Array.isArray(d) ? d : []))
+      .catch(() => setRemovals([]));
     try {
       const saved = sessionStorage.getItem("dev-pw");
       if (saved) setPw(saved);
@@ -315,6 +322,45 @@ export default function DevPage() {
             <span className="rounded-full border border-amber-700 px-2.5 py-1 text-amber-300">要確認 {stats.review.toLocaleString()}</span>
             {editCount > 0 && <span className="rounded-full border border-[#5ff2ff] px-2.5 py-1 text-[#5ff2ff]">未反映の修正 {editCount} 件</span>}
           </div>
+
+          {(() => {
+            const pending = removals.filter((r) => r.status === "pending");
+            if (!pending.length) return null;
+            return (
+              <div className="mt-4 rounded-2xl border border-pink-500/40 bg-pink-500/5 p-3">
+                <p className="text-sm font-bold text-pink-200">削除依頼（保留中）{pending.length} 件</p>
+                <p className="mt-1 text-xs text-[#9a9aae]">「除外に追加」→ 上の「GitHubに書き込む」で overrides に反映されると、次回のデータ更新でその人が消えます。依頼ファイル側の記録は残ります。</p>
+                <div className="mt-2 space-y-2">
+                  {pending.map((r) => {
+                    const stillListed = list.some((v) => v.id === r.id);
+                    const added = !!edits[r.id]?.exclude;
+                    return (
+                      <div key={r.id + r.at} className="rounded-xl border border-[#3a3a4c] bg-black/20 p-2.5 text-sm">
+                        <p className="font-bold">{r.name} <span className="text-xs font-normal text-[#9a9aae]">{r.id}</span></p>
+                        <p className="mt-0.5 text-xs text-[#b4b4c6]">理由: {r.reason || "—"}</p>
+                        {r.contact && <p className="text-xs text-[#b4b4c6]">連絡先: {r.contact}</p>}
+                        <p className="text-xs text-[#9a9aae]">{r.at ? new Date(r.at).toLocaleString("ja-JP") : ""}{r.url ? <> ・ <a href={r.url} target="_blank" rel="noreferrer" className="underline">チャンネル</a></> : null}</p>
+                        <div className="mt-1.5">
+                          {!stillListed ? (
+                            <span className="text-xs text-[#5ff2ff]">すでにデータにいません（対応済みの可能性）</span>
+                          ) : added ? (
+                            <span className="text-xs text-[#5ff2ff]">除外に追加済み（未反映）</span>
+                          ) : (
+                            <button
+                              onClick={() => saveEdits({ ...edits, [r.id]: { ...(edits[r.id] ?? {}), exclude: true } })}
+                              className="min-h-[36px] rounded-lg bg-pink-500/80 px-3 text-xs font-bold text-white"
+                            >
+                              除外に追加
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           {!pw ? (
             <div className="mt-4 rounded-2xl border border-[#2c2c3c] bg-white/[.03] p-3">

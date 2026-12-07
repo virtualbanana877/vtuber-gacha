@@ -55,7 +55,7 @@ export default function RemovePage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12">
-      <SiteHeader />
+      <SiteHeader hideNav />
       <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.removeTitle}</h1>
