@@ -117,5 +117,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T04:08:44.304Z"
+ },
+ {
+  "id": "tw:kinatsuvt",
+  "platform": "twitch",
+  "name": "kinatsuvt",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/96b9e174-abf9-49cb-9caa-b7e0a4fee411-profile_image-300x300.png",
+  "subscriberCount": 111,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T09:37:19.932Z"
  }
 ]
