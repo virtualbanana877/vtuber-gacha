@@ -758,5 +758,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T11:43:50.051Z"
+ },
+ {
+  "id": "tw:sana_hanayama",
+  "platform": "twitch",
+  "name": "Sana_Hanayama",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2f7e7ff0-9778-43be-b461-c48454944977-profile_image-300x300.png",
+  "subscriberCount": 482,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T11:44:36.621Z"
  }
 ]
