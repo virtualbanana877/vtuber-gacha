@@ -1991,5 +1991,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T20:31:04.221Z"
+ },
+ {
+  "id": "tw:cano_087",
+  "platform": "twitch",
+  "name": "歌乃",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5cb5221f-c928-468d-930f-8c313a4f119f-profile_image-300x300.png",
+  "subscriberCount": 553,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T20:54:06.213Z"
  }
 ]
