@@ -1,7 +1,16 @@
 {
- "updatedAt": "2026-12-08T12:07:15.036Z",
+ "updatedAt": "2026-12-08T12:09:28.797Z",
  "version": 2,
  "accepted": {
+  "96081374": {
+   "login": "96081374",
+   "twitchId": "177307497",
+   "name": "96081374",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/96267f1f-edbd-493d-a5aa-5c4c5616d1af-profile_image-300x300.png",
+   "followers": 1927,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T12:09:28.731Z"
+  },
   "vtuber_inugamirin": {
    "login": "vtuber_inugamirin",
    "twitchId": "106636178",
@@ -33456,6 +33465,24 @@
    "followers": 1053,
    "lang": "ja",
    "checkedAt": "2026-12-08T12:07:15.031Z"
+  },
+  "emikoai_": {
+   "login": "emikoai_",
+   "twitchId": "973373498",
+   "name": "EmikoAi_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/64a355ba-8226-449c-a760-d72f19a3d7e0-profile_image-300x300.png",
+   "followers": 2980,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:09:28.669Z"
+  },
+  "rumi0813": {
+   "login": "rumi0813",
+   "twitchId": "720907582",
+   "name": "Rumi0813",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/48fa87ae-002e-4bcf-bda1-58bb1329b75a-profile_image-300x300.png",
+   "followers": 55577,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:09:28.792Z"
   }
  },
  "rejected": [
