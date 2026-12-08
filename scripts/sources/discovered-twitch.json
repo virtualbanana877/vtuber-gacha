@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:34:16.882Z",
+ "updatedAt": "2026-12-08T12:36:58.161Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33915,6 +33915,24 @@
    "followers": 1337,
    "lang": "pt",
    "checkedAt": "2026-12-08T12:34:16.877Z"
+  },
+  "iammikkaa": {
+   "login": "iammikkaa",
+   "twitchId": "1016753828",
+   "name": "iammikkaa",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/440508e3-4dd8-4591-855e-f30d90a5464b-profile_image-300x300.png",
+   "followers": 1723,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:36:58.101Z"
+  },
+  "vladen69": {
+   "login": "vladen69",
+   "twitchId": "948507181",
+   "name": "vladen69",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4a25ec11-007d-42df-9229-d45964b36418-profile_image-300x300.png",
+   "followers": 1302,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T12:36:58.157Z"
   }
  },
  "rejected": [
