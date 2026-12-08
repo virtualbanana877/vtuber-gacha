@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:06:10.615Z",
+ "updatedAt": "2026-12-08T13:07:56.154Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34318,6 +34318,42 @@
    "followers": 2826,
    "lang": "zh",
    "checkedAt": "2026-12-08T13:06:10.610Z"
+  },
+  "gaertan_art": {
+   "login": "gaertan_art",
+   "twitchId": "65695139",
+   "name": "Gaertan_art",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9b20267a-23fd-4501-bdcd-207217894fa5-profile_image-300x300.png",
+   "followers": 1003,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:07:55.930Z"
+  },
+  "kanenh": {
+   "login": "kanenh",
+   "twitchId": "147638889",
+   "name": "Kanenh",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/79f6082a-3edc-4004-87b7-2ee3b1ca86bc-profile_image-300x300.png",
+   "followers": 10834,
+   "lang": "es",
+   "checkedAt": "2026-12-08T13:07:56.039Z"
+  },
+  "larabellxxx": {
+   "login": "larabellxxx",
+   "twitchId": "272774871",
+   "name": "ララベル",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/34be1e1c-3951-4efc-9832-8d39d905b3a9-profile_image-300x300.png",
+   "followers": 1521,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T13:07:56.093Z"
+  },
+  "kzjle": {
+   "login": "kzjle",
+   "twitchId": "29562355",
+   "name": "KzjLe",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4109ffa0-32e5-43b0-bf3f-fe14a22b3d8d-profile_image-300x300.png",
+   "followers": 593,
+   "lang": "hu",
+   "checkedAt": "2026-12-08T13:07:56.149Z"
   }
  },
  "rejected": [
