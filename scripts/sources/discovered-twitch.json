@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:01:50.771Z",
+ "updatedAt": "2026-12-08T11:05:38.348Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32559,6 +32559,87 @@
    "followers": 1602,
    "lang": "ja",
    "checkedAt": "2026-12-08T11:01:50.768Z"
+  },
+  "yuki_tori_030": {
+   "login": "yuki_tori_030",
+   "twitchId": "69702000",
+   "name": "優姬トリ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c4c10e65-6403-458d-98b2-f2757c00a7f6-profile_image-300x300.png",
+   "followers": 1429,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T11:05:37.705Z"
+  },
+  "gloomyvt": {
+   "login": "gloomyvt",
+   "twitchId": "44485950",
+   "name": "GloomyVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/218541b7-5677-4208-9ca9-8df42d97688a-profile_image-300x300.png",
+   "followers": 2848,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:05:37.848Z"
+  },
+  "seasnow0330": {
+   "login": "seasnow0330",
+   "twitchId": "691256602",
+   "name": "黑鹿季雪",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/25f0b34b-5a8e-45ce-9d52-2003814f3b8c-profile_image-300x300.png",
+   "followers": 1799,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T11:05:37.918Z"
+  },
+  "zti_kurumi": {
+   "login": "zti_kurumi",
+   "twitchId": "796131302",
+   "name": "ぜったい天使くるみと神",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e14d7fdd-a47a-471a-94fc-50cd04fa7a77-profile_image-300x300.png",
+   "followers": 19094,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:05:37.989Z"
+  },
+  "annioka": {
+   "login": "annioka",
+   "twitchId": "113254133",
+   "name": "Annioka",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a9925b7a-a097-4c81-baaf-b27a0c017b23-profile_image-300x300.png",
+   "followers": 1994,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:05:38.059Z"
+  },
+  "pspuer": {
+   "login": "pspuer",
+   "twitchId": "489578426",
+   "name": "PsPuer",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e22509e1-d19d-4aca-8ba3-47e6d2ac0ab4-profile_image-300x300.jpeg",
+   "followers": 671,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:05:38.133Z"
+  },
+  "eshenna": {
+   "login": "eshenna",
+   "twitchId": "737204071",
+   "name": "Eshenna",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8bcf7a20-631c-4675-a633-c1734704601b-profile_image-300x300.jpeg",
+   "followers": 2293,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:05:38.203Z"
+  },
+  "ink_amechi": {
+   "login": "ink_amechi",
+   "twitchId": "1065604763",
+   "name": "あめちいずにゅーはーふ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c5ee0265-ffc7-456f-98c0-07ffaeb3e665-profile_image-300x300.png",
+   "followers": 2746,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:05:38.273Z"
+  },
+  "klda": {
+   "login": "klda",
+   "twitchId": "56839586",
+   "name": "KlDA",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9fb8765a-153f-4d51-bd82-260a472f1825-profile_image-300x300.png",
+   "followers": 1364,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:05:38.344Z"
   }
  },
  "rejected": [
