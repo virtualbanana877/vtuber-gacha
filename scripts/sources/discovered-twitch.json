@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:13:20.859Z",
+ "updatedAt": "2026-12-08T12:17:57.108Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33591,6 +33591,96 @@
    "followers": 807,
    "lang": "zh",
    "checkedAt": "2026-12-08T12:13:20.855Z"
+  },
+  "mea_07311": {
+   "login": "mea_07311",
+   "twitchId": "1067876034",
+   "name": "小碗泡咪",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fec10509-c1d9-4a85-8495-a2aa6af923c2-profile_image-300x300.png",
+   "followers": 18146,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:17:56.352Z"
+  },
+  "ray_4013": {
+   "login": "ray_4013",
+   "twitchId": "1323396646",
+   "name": "小雷です",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a4682595-41c6-43b8-8de8-2d6b0ff82e1c-profile_image-300x300.png",
+   "followers": 2318,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:17:56.496Z"
+  },
+  "cielxxx247": {
+   "login": "cielxxx247",
+   "twitchId": "962088522",
+   "name": "しえるー月乃えるなー",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b03ced7e-cc8e-4f37-9f2c-a04723e3d563-profile_image-300x300.png",
+   "followers": 11137,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:17:56.572Z"
+  },
+  "neoneon_n": {
+   "login": "neoneon_n",
+   "twitchId": "838414402",
+   "name": "霓羊",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/112c9c10-bda7-4d63-93fa-d660067e6710-profile_image-300x300.png",
+   "followers": 7395,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:17:56.648Z"
+  },
+  "nemurice": {
+   "login": "nemurice",
+   "twitchId": "723285654",
+   "name": "nemurice",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/618d9d22-687e-418b-9dad-9f73bc8a64b6-profile_image-300x300.png",
+   "followers": 9822,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:17:56.724Z"
+  },
+  "arujichimi": {
+   "login": "arujichimi",
+   "twitchId": "741537742",
+   "name": "あるじちみ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2613cd07-0065-4cae-b7c0-c64cf9e64c46-profile_image-300x300.png",
+   "followers": 1276,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:17:56.801Z"
+  },
+  "gretel_w": {
+   "login": "gretel_w",
+   "twitchId": "1363519182",
+   "name": "Gretel_W",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/988ef5cc-9424-4cd8-9347-9ce5dbcbdeca-profile_image-300x300.png",
+   "followers": 3014,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T12:17:56.877Z"
+  },
+  "bunoffie": {
+   "login": "bunoffie",
+   "twitchId": "143722535",
+   "name": "bunoffie",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e673e058-6e11-418b-b49e-f7e2a66d6c51-profile_image-300x300.png",
+   "followers": 4181,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:17:56.953Z"
+  },
+  "hoshinex": {
+   "login": "hoshinex",
+   "twitchId": "729385768",
+   "name": "Hoshinex",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7f258f6e-4461-47fc-81e4-060d2dd8f5b5-profile_image-300x300.png",
+   "followers": 943,
+   "lang": "th",
+   "checkedAt": "2026-12-08T12:17:57.028Z"
+  },
+  "murp_the_kobold": {
+   "login": "murp_the_kobold",
+   "twitchId": "154802071",
+   "name": "Murp_The_Kobold",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2a7e7822-a0b9-4f8f-9b0c-9e7b78abf8b6-profile_image-300x300.png",
+   "followers": 1945,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:17:57.103Z"
   }
  },
  "rejected": [
