@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:34:44.866Z",
+ "updatedAt": "2026-12-08T11:39:03.885Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33009,6 +33009,42 @@
    "followers": 762,
    "lang": "zh",
    "checkedAt": "2026-12-08T11:34:44.862Z"
+  },
+  "uki_ism": {
+   "login": "uki_ism",
+   "twitchId": "786497798",
+   "name": "うきオブザイヤー",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/110617e4-8071-418e-a586-1f13ac129636-profile_image-300x300.png",
+   "followers": 2741,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:39:03.623Z"
+  },
+  "raykasuta": {
+   "login": "raykasuta",
+   "twitchId": "169985830",
+   "name": "RayKasuta",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9f9f88ea-3fc1-448a-8778-cfa0134aa781-profile_image-300x300.png",
+   "followers": 4303,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:39:03.735Z"
+  },
+  "janus_grombulus": {
+   "login": "janus_grombulus",
+   "twitchId": "415100171",
+   "name": "Janus_Grombulus",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/748ebf99-fa6f-47c5-b4a8-6db9aab77df4-profile_image-300x300.png",
+   "followers": 505,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:39:03.808Z"
+  },
+  "vovguz": {
+   "login": "vovguz",
+   "twitchId": "103400795",
+   "name": "vovguz",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c99f97b-c042-4566-bf1c-585c1ed58865-profile_image-300x300.jpeg",
+   "followers": 1313,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:39:03.881Z"
   }
  },
  "rejected": [
