@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:24:19.778Z",
+ "updatedAt": "2026-12-08T12:26:10.875Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33798,6 +33798,15 @@
    "followers": 9981,
    "lang": "en",
    "checkedAt": "2026-12-08T12:24:19.774Z"
+  },
+  "nekobacoba": {
+   "login": "nekobacoba",
+   "twitchId": "650783913",
+   "name": "猫葉こば",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d6d547c4-b863-4203-a2e8-2c2e21508ce5-profile_image-300x300.png",
+   "followers": 3673,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:26:10.868Z"
   }
  },
  "rejected": [
