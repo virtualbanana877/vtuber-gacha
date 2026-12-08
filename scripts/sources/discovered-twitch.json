@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:36:58.161Z",
+ "updatedAt": "2026-12-08T12:41:30.071Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33933,6 +33933,41 @@
    "followers": 1302,
    "lang": "ru",
    "checkedAt": "2026-12-08T12:36:58.157Z"
+  },
+  "yunasakura": {
+   "login": "yunasakura",
+   "twitchId": "26800107",
+   "name": "YunaSakura",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/79eb9bfc-ad10-4de8-bcc3-91d0575bec08-profile_image-300x300.png",
+   "followers": 4591,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:41:29.868Z"
+  },
+  "veyberry": {
+   "login": "veyberry",
+   "twitchId": "466450506",
+   "name": "veyberry",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0e257d03-a62b-4390-a1f6-495c19ea3f46-profile_image-300x300.png",
+   "followers": 1825,
+   "lang": "pl",
+   "checkedAt": "2026-12-08T12:41:29.916Z"
+  },
+  "kairinvt": {
+   "login": "kairinvt",
+   "twitchId": "1254466758",
+   "name": "kairinvt",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/02584e87-7424-4827-8df8-29c4834a4da7-profile_image-300x300.png",
+   "followers": 4795,
+   "lang": "es",
+   "checkedAt": "2026-12-08T12:41:29.963Z"
+  },
+  "osashimi_games": {
+   "login": "osashimi_games",
+   "twitchId": "1123498098",
+   "name": "小沙シミ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4a47319c-a11e-44a8-9f61-46ae2ce76a4f-profile_image-300x300.png",
+   "followers": 452,
+   "checkedAt": "2026-12-08T12:41:30.067Z"
   }
  },
  "rejected": [
