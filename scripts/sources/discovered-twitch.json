@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:47:20.245Z",
+ "updatedAt": "2026-12-08T10:50:48.062Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32388,6 +32388,42 @@
    "followers": 5540,
    "lang": "en",
    "checkedAt": "2026-12-08T10:47:20.241Z"
+  },
+  "pekeispeak": {
+   "login": "pekeispeak",
+   "twitchId": "1145175081",
+   "name": "柚鳥ペケ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1c32d8c5-c77e-43d7-a348-def2746a0b18-profile_image-300x300.png",
+   "followers": 33851,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:50:47.767Z"
+  },
+  "mochizuki_aoi_": {
+   "login": "mochizuki_aoi_",
+   "twitchId": "1352193530",
+   "name": "_望月あおい_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/36505ee0-9e6a-4237-803f-3ffb883f314e-profile_image-300x300.png",
+   "followers": 424,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:50:47.935Z"
+  },
+  "sorachannnm": {
+   "login": "sorachannnm",
+   "twitchId": "744497616",
+   "name": "sorachannnm",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5b419807-12f8-4ebd-990b-f5f4d7d1f41e-profile_image-300x300.jpeg",
+   "followers": 1315,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:50:47.998Z"
+  },
+  "n_tmc": {
+   "login": "n_tmc",
+   "twitchId": "705374002",
+   "name": "とまちょむ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5914e619-195e-4b4d-9fe0-f7431746a32b-profile_image-300x300.png",
+   "followers": 987,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:50:48.059Z"
   }
  },
  "rejected": [
