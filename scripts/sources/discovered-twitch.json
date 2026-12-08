@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:39:03.885Z",
+ "updatedAt": "2026-12-08T11:44:12.061Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33045,6 +33045,51 @@
    "followers": 1313,
    "lang": "ru",
    "checkedAt": "2026-12-08T11:39:03.881Z"
+  },
+  "purpleneverland": {
+   "login": "purpleneverland",
+   "twitchId": "712961661",
+   "name": "PurpleNeverland",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/12622590-9167-4697-b2bd-30ec92758a24-profile_image-300x300.png",
+   "followers": 1592,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:44:11.741Z"
+  },
+  "sunnyandpeep": {
+   "login": "sunnyandpeep",
+   "twitchId": "707161165",
+   "name": "SunnyandPeep",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/962628aa-931e-427d-a299-f7044517284e-profile_image-300x300.png",
+   "followers": 777,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:44:11.844Z"
+  },
+  "opalescentinkling": {
+   "login": "opalescentinkling",
+   "twitchId": "814712311",
+   "name": "OpalescentInkling",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/18b34c86-902d-4d5c-a96b-671b266ee515-profile_image-300x300.png",
+   "followers": 161,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:44:11.915Z"
+  },
+  "austinethics": {
+   "login": "austinethics",
+   "twitchId": "693581582",
+   "name": "austinethics",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/06d0d454-eee2-40ae-ae08-e88ebdb8e0c2-profile_image-300x300.png",
+   "followers": 7713,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:44:11.986Z"
+  },
+  "fallen__uwu": {
+   "login": "fallen__uwu",
+   "twitchId": "1192830055",
+   "name": "Fallen__uwu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1025eb12-3938-4dff-b922-271771810a9b-profile_image-300x300.png",
+   "followers": 491,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:44:12.057Z"
   }
  },
  "rejected": [
