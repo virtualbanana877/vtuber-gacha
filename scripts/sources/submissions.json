@@ -722,5 +722,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T11:35:34.208Z"
+ },
+ {
+  "id": "UC_0nSRLwDnXzcspJA_FW2_A",
+  "name": "PashiRim.Channel",
+  "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kcW7R1rwJhVqnc3PEsbjEG-ES1vYSu946AKSrv3L3vOA=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 3300,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-08T11:35:54.191Z"
  }
 ]
