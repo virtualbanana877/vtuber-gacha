@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:44:23.265Z",
+ "updatedAt": "2026-12-08T12:45:40.699Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34040,6 +34040,33 @@
    "followers": 209,
    "lang": "ru",
    "checkedAt": "2026-12-08T12:44:23.261Z"
+  },
+  "shinatsukishiro": {
+   "login": "shinatsukishiro",
+   "twitchId": "661684740",
+   "name": "椎南月白",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/408a71a5-f270-4425-94e9-ca3c52212dc2-profile_image-300x300.png",
+   "followers": 3835,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:45:40.551Z"
+  },
+  "waniteles": {
+   "login": "waniteles",
+   "twitchId": "1257181560",
+   "name": "鰐川ｱﾘｽﾄﾃﾚｽ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f6993fa9-b465-4122-ac3f-082afdf24fb1-profile_image-300x300.jpeg",
+   "followers": 233,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:45:40.623Z"
+  },
+  "molilyqq": {
+   "login": "molilyqq",
+   "twitchId": "30405213",
+   "name": "苒茉莉莉",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6a08cd50-e747-48b4-9d03-eec056dfb356-profile_image-300x300.png",
+   "followers": 4455,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:45:40.695Z"
   }
  },
  "rejected": [
