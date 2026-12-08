@@ -106,7 +106,9 @@ export default function CollectionPage() {
   const HASHTAG: Record<string, string> = { ja: "#運命のVガチャ", en: "#DestinyVGacha", ko: "#운명의V가챠", zh: "#命運V扭蛋" };
   const shareDeck = (d: Deck) => {
     const names = d.members.map((id) => byId.get(id)?.name).filter(Boolean) as string[];
-    const text = `【${d.name}】\n${names.join(" / ")}\n${HASHTAG[lang] ?? HASHTAG.ja}\n${window.location.origin}/`;
+    // 共有先はデッキページ。og画像にメンバーを並べたカード画像が出る
+    const url = `${window.location.origin}/deck?m=${d.members.join(",")}&n=${encodeURIComponent(d.name)}`;
+    const text = `【${d.name}】\n${names.join(" / ")}\n${HASHTAG[lang] ?? HASHTAG.ja}\n${url}`;
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
