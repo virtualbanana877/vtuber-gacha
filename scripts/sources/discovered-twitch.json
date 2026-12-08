@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:29:41.134Z",
+ "updatedAt": "2026-12-08T12:34:16.882Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33879,6 +33879,42 @@
    "followers": 5683,
    "lang": "ru",
    "checkedAt": "2026-12-08T12:29:41.130Z"
+  },
+  "hestiahappiness": {
+   "login": "hestiahappiness",
+   "twitchId": "416444648",
+   "name": "HestiaHappiness",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/47fc4f91-0b8b-49e7-9208-d7b3ede2f71c-profile_image-300x300.png",
+   "followers": 41783,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:34:16.615Z"
+  },
+  "onenne_suyari": {
+   "login": "onenne_suyari",
+   "twitchId": "536206236",
+   "name": "おねんね_すやり",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/84631a58-7436-41d4-a540-2e501da59933-profile_image-300x300.jpeg",
+   "followers": 891,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:34:16.746Z"
+  },
+  "moldavitez": {
+   "login": "moldavitez",
+   "twitchId": "456354697",
+   "name": "Moldavitez",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/145531c6-6353-4411-b9a1-a0d03d9263f1-profile_image-300x300.png",
+   "followers": 844,
+   "lang": "th",
+   "checkedAt": "2026-12-08T12:34:16.812Z"
+  },
+  "debbyfortune": {
+   "login": "debbyfortune",
+   "twitchId": "206367730",
+   "name": "debbyfortune",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/09716ced-071b-4f59-8988-2f98fa5f9f1c-profile_image-300x300.png",
+   "followers": 1337,
+   "lang": "pt",
+   "checkedAt": "2026-12-08T12:34:16.877Z"
   }
  },
  "rejected": [
