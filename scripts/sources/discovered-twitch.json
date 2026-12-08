@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:05:38.348Z",
+ "updatedAt": "2026-12-08T11:08:54.739Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32640,6 +32640,33 @@
    "followers": 1364,
    "lang": "ru",
    "checkedAt": "2026-12-08T11:05:38.344Z"
+  },
+  "xzazariax": {
+   "login": "xzazariax",
+   "twitchId": "147836326",
+   "name": "xZazariax",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5823e3c6-fcb0-4339-a7d2-3232b4afb7f7-profile_image-300x300.png",
+   "followers": 1698,
+   "lang": "de",
+   "checkedAt": "2026-12-08T11:08:54.583Z"
+  },
+  "deeplo": {
+   "login": "deeplo",
+   "twitchId": "193776105",
+   "name": "Deeplo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ace7d020-13f3-4db8-87cd-15f01d5ec794-profile_image-300x300.png",
+   "followers": 583,
+   "lang": "fr",
+   "checkedAt": "2026-12-08T11:08:54.658Z"
+  },
+  "bongocat_queen": {
+   "login": "bongocat_queen",
+   "twitchId": "1414932598",
+   "name": "BongoCat_Queen",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0e08c96c-944f-4b93-a073-980a572f8a4b-profile_image-300x300.png",
+   "followers": 404,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:08:54.733Z"
   }
  },
  "rejected": [
