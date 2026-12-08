@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:47:41.012Z",
+ "updatedAt": "2026-12-08T11:53:09.104Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33153,6 +33153,58 @@
    "followers": 2647,
    "lang": "de",
    "checkedAt": "2026-12-08T11:47:41.007Z"
+  },
+  "daku": {
+   "login": "daku",
+   "twitchId": "591232217",
+   "name": "Daku",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bee7d7e8-57e0-45e6-a39d-26516800c7fe-profile_image-300x300.png",
+   "followers": 36345,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:53:08.588Z"
+  },
+  "satousagi0130": {
+   "login": "satousagi0130",
+   "twitchId": "122579961",
+   "name": "砂糖うさぎ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e5eebb34-d899-4032-8968-1307b1e73863-profile_image-300x300.png",
+   "followers": 9366,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:53:08.736Z"
+  },
+  "charoeru": {
+   "login": "charoeru",
+   "twitchId": "1498615509",
+   "name": "ちゃろえる",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a3406125-ca33-4356-833b-08cbb55f53c6-profile_image-300x300.png",
+   "followers": 224,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:53:08.807Z"
+  },
+  "mavy0": {
+   "login": "mavy0",
+   "twitchId": "441920984",
+   "name": "Mavy0",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/074651cf-8f6b-4507-ae5c-d2d693463572-profile_image-300x300.png",
+   "followers": 3768,
+   "lang": "pl",
+   "checkedAt": "2026-12-08T11:53:08.877Z"
+  },
+  "sana_hanayama": {
+   "login": "sana_hanayama",
+   "twitchId": "247368641",
+   "name": "Sana_Hanayama",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d7276e45-66d2-4deb-940f-fcbb3a0c0529-profile_image-300x300.png",
+   "followers": 482,
+   "checkedAt": "2026-12-08T11:53:09.025Z"
+  },
+  "umino_miu_": {
+   "login": "umino_miu_",
+   "twitchId": "943136599",
+   "name": "海乃みう",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9cab61fc-64b5-43ac-abb9-632856f701d5-profile_image-300x300.png",
+   "followers": 1837,
+   "checkedAt": "2026-12-08T11:53:09.100Z"
   }
  },
  "rejected": [
