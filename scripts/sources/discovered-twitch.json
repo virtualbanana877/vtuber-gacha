@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:53:09.104Z",
+ "updatedAt": "2026-12-08T11:59:43.852Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33205,6 +33205,59 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9cab61fc-64b5-43ac-abb9-632856f701d5-profile_image-300x300.png",
    "followers": 1837,
    "checkedAt": "2026-12-08T11:53:09.100Z"
+  },
+  "nerorumi": {
+   "login": "nerorumi",
+   "twitchId": "702896443",
+   "name": "nerorumi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f86651f7-9889-4f69-a081-45196b2bdf19-profile_image-300x300.png",
+   "followers": 2328,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:59:43.402Z"
+  },
+  "tsukkitamago": {
+   "login": "tsukkitamago",
+   "twitchId": "561666145",
+   "name": "TsukkiTamago",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/03861b73-2457-41a0-8578-df038c6671ca-profile_image-300x300.png",
+   "followers": 11680,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:59:43.520Z"
+  },
+  "fyrablaze": {
+   "login": "fyrablaze",
+   "twitchId": "116738735",
+   "name": "FyraBlaze",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/69a7e7ec-e679-4ff1-a9ff-293facb8d394-profile_image-300x300.png",
+   "followers": 14443,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:59:43.587Z"
+  },
+  "miraibytes": {
+   "login": "miraibytes",
+   "twitchId": "986912737",
+   "name": "MiraiBytes",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/aa1ec2a3-5918-4ebe-90e6-8bc5851c60e3-profile_image-300x300.png",
+   "followers": 1120,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:59:43.649Z"
+  },
+  "luica_pjblue": {
+   "login": "luica_pjblue",
+   "twitchId": "822538079",
+   "name": "LuicA_PJblue",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a15934d6-2e42-4640-bb83-53325f7cece0-profile_image-300x300.png",
+   "followers": 16598,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:59:43.714Z"
+  },
+  "d_r_i_ll": {
+   "login": "d_r_i_ll",
+   "twitchId": "777645400",
+   "name": "d_r_i_ll",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cb53270e-7bbc-4365-8267-af2484cc9d46-profile_image-300x300.png",
+   "followers": 89,
+   "checkedAt": "2026-12-08T11:59:43.849Z"
   }
  },
  "rejected": [
