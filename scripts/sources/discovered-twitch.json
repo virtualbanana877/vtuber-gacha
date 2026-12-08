@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:48:45.187Z",
+ "updatedAt": "2026-12-08T12:50:21.097Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34067,6 +34067,78 @@
    "followers": 4455,
    "lang": "zh",
    "checkedAt": "2026-12-08T12:45:40.695Z"
+  },
+  "kochinosusume": {
+   "login": "kochinosusume",
+   "twitchId": "261490768",
+   "name": "東風_こち",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6e379e74-11ba-4bb9-a519-afe269be37b1-profile_image-300x300.png",
+   "followers": 1049,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:50:20.686Z"
+  },
+  "keikatamori": {
+   "login": "keikatamori",
+   "twitchId": "1138921897",
+   "name": "KeiKatamori",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e76f6e86-e1d7-4bda-9b2f-f3befaf87f29-profile_image-300x300.png",
+   "followers": 1854,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:50:20.752Z"
+  },
+  "puck": {
+   "login": "puck",
+   "twitchId": "193318263",
+   "name": "Puck",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1e32f4de-b94f-41bb-bf1e-6aa628f0f254-profile_image-300x300.png",
+   "followers": 24332,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:50:20.803Z"
+  },
+  "afterathena": {
+   "login": "afterathena",
+   "twitchId": "403150638",
+   "name": "AfterAthena",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d6f088d8-6e38-4665-99ae-095dd3b1b344-profile_image-300x300.png",
+   "followers": 2685,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:50:20.860Z"
+  },
+  "kyrandia1127": {
+   "login": "kyrandia1127",
+   "twitchId": "63450002",
+   "name": "啾比りみつ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/dafa2e6f-5544-452e-b16d-c447182fb06e-profile_image-300x300.png",
+   "followers": 7882,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:50:20.912Z"
+  },
+  "meiniianos": {
+   "login": "meiniianos",
+   "twitchId": "554531353",
+   "name": "meiniianos",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c22b74a2-b4d4-4864-9ef1-07d045dd769d-profile_image-300x300.png",
+   "followers": 3527,
+   "lang": "pt",
+   "checkedAt": "2026-12-08T12:50:20.968Z"
+  },
+  "yp1rac_": {
+   "login": "yp1rac_",
+   "twitchId": "402990969",
+   "name": "ゆぴらし",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4df95b67-357f-4d03-82db-fa2c649dffe9-profile_image-300x300.png",
+   "followers": 2212,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:50:21.021Z"
+  },
+  "vyralle": {
+   "login": "vyralle",
+   "twitchId": "1094203661",
+   "name": "Vyralle",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d9bb54ee-353f-4566-9b49-704941935b8a-profile_image-300x300.png",
+   "followers": 2827,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:50:21.092Z"
   }
  },
  "rejected": [
