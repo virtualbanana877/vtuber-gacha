@@ -1883,5 +1883,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T18:27:24.690Z"
+ },
+ {
+  "id": "tw:kohuku1208",
+  "platform": "twitch",
+  "name": "小福ちゃん",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2e739c91-b466-458b-ba4b-e44bcde1aa60-profile_image-300x300.png",
+  "subscriberCount": 1182,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T18:56:43.239Z"
  }
 ]
