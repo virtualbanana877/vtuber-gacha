@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { channelUrlOf, thumbSm } from "@/lib/types";
+import { fetchData } from "@/lib/data";
 
 // 開発用: 登録データを表(Excel風)で確認・修正するページ。サイト内からはリンクしない。
 // 修正はこのブラウザ(localStorage)に貯まり、「上書きファイルを作る」で現在の overrides.json と
@@ -70,8 +71,7 @@ export default function DevPage() {
   const [reqMsg, setReqMsg] = useState("");
 
   useEffect(() => {
-    fetch("/data/vtubers.json")
-      .then((r) => r.json())
+    fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => setList(d))
       .catch(() => setList([]));
     try {

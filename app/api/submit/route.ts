@@ -128,18 +128,9 @@ export async function POST(req: Request) {
     });
     if (!put.ok) throw new Error(`GitHub API ${put.status}`);
 
-    // データ統合ワークフローをすぐ起動する(失敗しても、毎日の定期実行で取り込まれる)
-    let triggered = false;
-    try {
-      const d = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/update-data.yml/dispatches`, {
-        method: "POST",
-        headers: ghHeaders(GITHUB_TOKEN_SUBMIT),
-        body: JSON.stringify({ ref: branch }),
-      });
-      triggered = d.ok;
-    } catch { /* 任意なので無視 */ }
-
-    return json({ code: "ok", name: title, triggered });
+    // 申請のたびにデータ更新は起動しない(2026-12-08のデプロイ上限事故の対策)。
+    // 申請は submissions.json に積むだけにして、定期実行(6時/14時/21時)でまとめて取り込む。
+    return json({ code: "ok", name: title, triggered: false });
   } catch (e) {
     console.error("submit failed:", e);
     return json({ code: "error" }, 500);
@@ -216,17 +207,8 @@ async function handleTwitch(login: string, branch: string) {
     });
     if (!put.ok) throw new Error(`GitHub API ${put.status}`);
 
-    let triggered = false;
-    try {
-      const d = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/update-data.yml/dispatches`, {
-        method: "POST",
-        headers: ghHeaders(GITHUB_TOKEN_SUBMIT),
-        body: JSON.stringify({ ref: branch }),
-      });
-      triggered = d.ok;
-    } catch { /* 任意なので無視 */ }
-
-    return json({ code: "ok", name, triggered });
+    // YouTube側と同じく、申請ではデータ更新を起動しない(定期実行でまとめて取り込む)
+    return json({ code: "ok", name, triggered: false });
   } catch (e) {
     console.error("submit(twitch) failed:", e);
     return json({ code: "error" }, 500);

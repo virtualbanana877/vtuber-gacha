@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
+import { fetchData } from "@/lib/data";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import { allGroupStats } from "@/lib/filter";
 import { motion } from "framer-motion";
@@ -32,8 +33,7 @@ export default function VtubersPage() {
 
   useEffect(() => {
     setCol(loadCollection());
-    fetch("/data/vtubers.json")
-      .then((r) => r.json())
+    fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => setList(d))
       .catch(() => setError(true));
   }, []);

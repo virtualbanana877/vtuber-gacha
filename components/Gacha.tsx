@@ -7,6 +7,7 @@ import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, filterList, langStats, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
 import { addManyToCollection, addToCollection, loadCollection } from "@/lib/collection";
+import { fetchData } from "@/lib/data";
 import { checkAchievements, goalText } from "@/lib/points";
 import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
 import FilterPanel from "./Filters";
@@ -52,7 +53,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   type Meta = { count: number; yt: number; tw: number };
   const [meta, setMeta] = useState<Meta | null>(null);
   useEffect(() => {
-    fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (m && typeof m.count === "number") setMeta(m); }).catch(() => { /* 取れなければ本データの表示を待つ */ });
+    fetchData<Meta>("meta.json").then((m) => { if (m && typeof m.count === "number") setMeta(m); }).catch(() => { /* 取れなければ本データの表示を待つ */ });
   }, []);
   const platCounts = useMemo(() => (list.length ? {
     yt: list.filter((v) => (v.platform ?? "youtube") === "youtube").length,
@@ -109,9 +110,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   useEffect(() => {
-    fetch("/data/vtubers.json")
-      .then((r) => r.json())
-      .then((d: VTuber[]) => {
+    fetchData<VTuber[]>("vtubers.json")
+      .then((d) => {
         setList(d);
         checkAchievements(d, loadCollection());
         const hit = initialId ? d.find((v) => v.id === initialId) : undefined;

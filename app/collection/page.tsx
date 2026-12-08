@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
 import { loadDecks, storeDecks, DECK_MAX, type Deck } from "@/lib/decks";
+import { fetchData } from "@/lib/data";
 import { checkAchievements } from "@/lib/points";
 import { allGroupStats } from "@/lib/filter";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
@@ -35,8 +36,7 @@ export default function CollectionPage() {
     const c = loadCollection();
     setCol(c);
     setDecks(loadDecks());
-    fetch("/data/vtubers.json")
-      .then((r) => r.json())
+    fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => {
         setList(d);
         checkAchievements(d, c);

@@ -4,6 +4,7 @@ import { preload } from "react-dom";
 import type { Metadata } from "next";
 import Gacha from "@/components/Gacha";
 import type { VTuber } from "@/lib/types";
+import { DATA_BASE } from "@/lib/data";
 
 type Props = { searchParams: { id?: string } };
 
@@ -39,7 +40,7 @@ export function generateMetadata({ searchParams }: Props): Metadata {
 
 export default function Page({ searchParams }: Props) {
   // データのダウンロードを、画面の準備と並行して早く始める(ガチャが回せるようになるまでの短縮)
-  preload("/data/meta.json", { as: "fetch", crossOrigin: "anonymous" });
-  preload("/data/vtubers.json", { as: "fetch", crossOrigin: "anonymous" });
+  preload(`${DATA_BASE}/meta.json`, { as: "fetch", crossOrigin: "anonymous" });
+  preload(`${DATA_BASE}/vtubers.json`, { as: "fetch", crossOrigin: "anonymous" });
   return <Gacha initialId={searchParams.id} />;
 }
