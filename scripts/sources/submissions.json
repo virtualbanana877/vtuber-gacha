@@ -829,5 +829,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T11:48:17.851Z"
+ },
+ {
+  "id": "tw:d_r_i_ll",
+  "platform": "twitch",
+  "name": "d_r_i_ll",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cb53270e-7bbc-4365-8267-af2484cc9d46-profile_image-300x300.png",
+  "subscriberCount": 89,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T11:48:37.533Z"
  }
 ]
