@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:07:56.154Z",
+ "updatedAt": "2026-12-08T13:13:00.024Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34354,6 +34354,69 @@
    "followers": 593,
    "lang": "hu",
    "checkedAt": "2026-12-08T13:07:56.149Z"
+  },
+  "raiki_raibao": {
+   "login": "raiki_raibao",
+   "twitchId": "923342854",
+   "name": "來希",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1ba73803-4404-45d7-9272-75c513958516-profile_image-300x300.png",
+   "followers": 4875,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T13:12:59.837Z"
+  },
+  "daintyprincessalice": {
+   "login": "daintyprincessalice",
+   "twitchId": "1060614594",
+   "name": "DaintyPrincessAlice",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cbca842c-33ec-4c41-a058-e756c2bed7db-profile_image-300x300.png",
+   "followers": 2544,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:12:59.868Z"
+  },
+  "evolite": {
+   "login": "evolite",
+   "twitchId": "534106096",
+   "name": "Evolite",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bd75a382-7568-4d01-9503-06d73bd32f88-profile_image-300x300.png",
+   "followers": 4739,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:12:59.899Z"
+  },
+  "nyxmee": {
+   "login": "nyxmee",
+   "twitchId": "1464786639",
+   "name": "Nyxmee",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/77503e1f-98f4-425d-b058-a38018d0f529-profile_image-300x300.png",
+   "followers": 1178,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:12:59.930Z"
+  },
+  "aplimi": {
+   "login": "aplimi",
+   "twitchId": "177325727",
+   "name": "Aplimi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e1f5447f-7104-4ebc-b4a9-f9a1b1cc9901-profile_image-300x300.png",
+   "followers": 1929,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T13:12:59.959Z"
+  },
+  "ayayathefoxo": {
+   "login": "ayayathefoxo",
+   "twitchId": "890712276",
+   "name": "AyayaTheFoxo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e52495f3-c3e5-45f6-a40e-27a2b63a9d30-profile_image-300x300.png",
+   "followers": 10335,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:12:59.988Z"
+  },
+  "ohachicore": {
+   "login": "ohachicore",
+   "twitchId": "908966742",
+   "name": "おはちーこあ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3304cb45-f91e-45c1-bb3d-2e7234551ed2-profile_image-300x300.png",
+   "followers": 1185,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T13:13:00.019Z"
   }
  },
  "rejected": [
