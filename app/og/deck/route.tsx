@@ -52,7 +52,7 @@ async function toDataUri(url: string): Promise<string | null> {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const ids = (searchParams.get("m") ?? "").split(",").filter(Boolean).slice(0, 10);
+  const ids = (searchParams.get("m") ?? "").split(",").filter(Boolean).slice(0, 12);
   const name = (searchParams.get("n") ?? "デッキ").slice(0, 40);
   const list = loadList();
   const byId = new Map(list.map((v) => [v.id, v]));
@@ -63,14 +63,14 @@ export async function GET(req: Request) {
   if (!fonts.w700) return Response.redirect(new URL("/og-default.png", req.url), 302);
   const icons = await Promise.all(members.map((v) => (v.thumbnail ? toDataUri(v.thumbnail) : Promise.resolve(null))));
 
-  const twoRows = members.length > 5;
+  const twoRows = members.length > 6;
   const perRow = twoRows ? Math.ceil(members.length / 2) : members.length;
   const rows: { v: VTuber; icon: string | null }[][] = [];
   members.forEach((v, i) => {
     const r = twoRows ? Math.floor(i / perRow) : 0;
     (rows[r] ??= []).push({ v, icon: icons[i] });
   });
-  const cardW = twoRows ? 196 : Math.min(216, Math.floor(1120 / members.length) - 16);
+  const cardW = Math.min(216, Math.floor((1120 - (perRow - 1) * 16) / perRow));
   const imgSize = cardW - 24;
 
   return new ImageResponse(

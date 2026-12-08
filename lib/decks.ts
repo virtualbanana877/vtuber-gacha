@@ -1,6 +1,6 @@
 // デッキ編成: 図鑑(手持ち)から作った編成を端末に保存する
 export const DECKS_KEY = "vg-decks";
-export const DECK_MAX = 10;
+export const DECK_MAX = 12;
 
 export type Deck = {
   id: string; // 作成日時ベースのID

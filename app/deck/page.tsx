@@ -19,7 +19,7 @@ return [];
 }
 
 function membersOf(sp: SP): { name: string; members: VTuber[]} {
-const ids = (sp.m?? "").split(",").filter(Boolean).slice(0, 10);
+const ids = (sp.m?? "").split(",").filter(Boolean).slice(0, 12);
 const byId = new Map(loadList().map((v) => [v.id, v]));
 return {
 name: (sp.n?? "デッキ").slice(0, 40),
