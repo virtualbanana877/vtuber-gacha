@@ -4,9 +4,10 @@ import path from "node:path";
 
 export const runtime = "nodejs";
 
-// シェア用画像を、その時点の登録人数で自動生成する(静止画だと人数が古くなるため)
-// 日本語フォントは、使う文字だけに絞ったものを Google Fonts から取る(失敗したら静止画に逃がす)
-const CHARS = "Vガチャ運命の回すたび、知らないに出会える登録人0123456789,GACHAUNMEI";
+// シェア用画像: A案の artwork(public/og-base.png) の上に、その時点の登録人数のピルを重ねて生成する。
+// 人数は public/data/meta.json(データ更新のたびに再生成される)から読むので、増えたら自動で追随する。
+// フォント取得や土台画像の読み込みに失敗したら、静止画(public/og-default.png)に逃がす。
+const CHARS = "Vガチャ運命の回すたび、知らないに出会える登録人以上0123456789,GACHAUNMEI";
 let fontCache: Promise<ArrayBuffer | null> | null = null;
 function loadFont(): Promise<ArrayBuffer | null> {
   if (!fontCache) {
@@ -27,40 +28,55 @@ function loadFont(): Promise<ArrayBuffer | null> {
   return fontCache;
 }
 
+let baseCache: string | null = null;
+function loadBase(): string | null {
+  if (baseCache) return baseCache;
+  try {
+    const buf = fs.readFileSync(path.join(process.cwd(), "public/og-base.png"));
+    baseCache = `data:image/png;base64,${buf.toString("base64")}`;
+    return baseCache;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(req: Request) {
   try {
     let count = 0;
     try {
       const meta = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/meta.json"), "utf-8"));
       count = meta.count ?? 0;
-    } catch { /* 人数が読めないときは 0 のまま(ピルを出さない) */ }
+    } catch { /* 人数が読めないときはピルを出さない */ }
     const font = await loadFont();
-    if (!font) throw new Error("font unavailable");
+    const base = loadBase();
+    if (!font || !base) throw new Error("assets unavailable");
 
     return new ImageResponse(
       (
-        <div style={{ width: "1200px", height: "630px", display: "flex", alignItems: "center", background: "linear-gradient(135deg, #0a0a14 0%, #12121f 100%)", color: "#fff", fontFamily: "NotoSansJP" }}>
-          <div style={{ display: "flex", position: "relative", marginLeft: "118px" }}>
-            <div style={{ width: "336px", height: "336px", borderRadius: "50%", border: "7px solid #fff", background: "linear-gradient(163deg, #40e0f5 0%, #40e0f5 42%, #ffffff 42%, #ffffff 58%, #f540b2 58%, #f540b2 100%)", display: "flex" }} />
-            <div style={{ position: "absolute", top: "42px", left: "58px", width: "86px", height: "86px", borderRadius: "50%", background: "rgba(255,255,255,0.35)", display: "flex" }} />
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", marginLeft: "64px" }}>
-            <div style={{ fontSize: "76px", fontWeight: 900, lineHeight: 1.1 }}>運命のVガチャ</div>
-            <div style={{ fontSize: "40px", fontWeight: 700, color: "#e8e8f0", marginTop: "18px" }}>回すたび、知らないVに</div>
-            <div style={{ fontSize: "40px", fontWeight: 700, color: "#e8e8f0" }}>出会えるガチャ</div>
-            {count > 0 && (
-              <div style={{ display: "flex", marginTop: "30px", border: "3px solid #5ff2ff", borderRadius: "999px", padding: "8px 26px", alignSelf: "flex-start" }}>
-                <span style={{ fontSize: "33px", fontWeight: 700, color: "#5ff2ff" }}>{`登録V ${count.toLocaleString("ja-JP")}人`}</span>
-              </div>
-            )}
-            <div style={{ fontSize: "23px", color: "#8c8c9e", marginTop: "44px", letterSpacing: "6px" }}>UNMEI V GACHA</div>
-          </div>
+        <div style={{ width: "1200px", height: "630px", display: "flex", position: "relative", fontFamily: "NotoSansJP" }}>
+          <img src={base} width={1200} height={630} style={{ position: "absolute", top: 0, left: 0 }} />
+          {count > 0 && (
+            <div
+              style={{
+                position: "absolute",
+                left: "537px",
+                top: "424px",
+                display: "flex",
+                border: "3px solid rgba(95,242,255,0.9)",
+                borderRadius: "999px",
+                padding: "9px 26px",
+                background: "rgba(6,10,22,0.55)",
+              }}
+            >
+              <span style={{ fontSize: "31px", fontWeight: 700, color: "#5ff2ff" }}>{`登録V ${count.toLocaleString("ja-JP")}人`}</span>
+            </div>
+          )}
         </div>
       ),
       {
         width: 1200,
         height: 630,
-        fonts: [{ name: "NotoSansJP", data: font, weight: 700, style: "normal" }, { name: "NotoSansJP", data: font, weight: 900, style: "normal" }],
+        fonts: [{ name: "NotoSansJP", data: font, weight: 700, style: "normal" }],
         headers: { "Cache-Control": "public, max-age=0, s-maxage=3600" },
       }
     );
