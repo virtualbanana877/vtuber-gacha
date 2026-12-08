@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:18:26.746Z",
+ "updatedAt": "2026-12-08T11:21:58.092Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32829,6 +32829,51 @@
    "followers": 4625,
    "lang": "ja",
    "checkedAt": "2026-12-08T11:18:26.743Z"
+  },
+  "foolofatrickster": {
+   "login": "foolofatrickster",
+   "twitchId": "655293228",
+   "name": "FoolOfATrickster",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fe23d8ff-60af-42a5-b580-899295c81f03-profile_image-300x300.png",
+   "followers": 822,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:21:57.986Z"
+  },
+  "ribenchi": {
+   "login": "ribenchi",
+   "twitchId": "695800144",
+   "name": "Ribenchi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4709a5e5-bf55-40c8-a14a-d54d7dc2cee0-profile_image-300x300.png",
+   "followers": 4385,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:21:58.012Z"
+  },
+  "cooperkanga": {
+   "login": "cooperkanga",
+   "twitchId": "488360726",
+   "name": "cooperkanga",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2dc3e553-6d19-4037-b44a-6ecfe3a97e04-profile_image-300x300.png",
+   "followers": 2712,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:21:58.037Z"
+  },
+  "ninochii_": {
+   "login": "ninochii_",
+   "twitchId": "405886167",
+   "name": "Ninochii_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3c73e142-fcca-4247-ab22-9410cf0431ad-profile_image-300x300.png",
+   "followers": 1422,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:21:58.062Z"
+  },
+  "shogun1953": {
+   "login": "shogun1953",
+   "twitchId": "101825914",
+   "name": "Shogun1953",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a3b62e3b-81ee-4ce5-9e00-64aef0eee339-profile_image-300x300.png",
+   "followers": 518,
+   "lang": "th",
+   "checkedAt": "2026-12-08T11:21:58.087Z"
   }
  },
  "rejected": [
