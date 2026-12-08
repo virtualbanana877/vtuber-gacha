@@ -251,7 +251,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       )}
 
       {/* カプセル表示中は背を低くして、キャッチコピーとの間の空白を詰める。結果カード(440px)と10連一覧は従来の高さ */}
-      <div className={`relative mt-2 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[232px]" : "h-[452px]"}`} aria-live="polite">
+      <div className={`relative mt-2 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[232px]" : phase === "ten" ? "h-[476px]" : "h-[452px]"}`} aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (
@@ -293,7 +293,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
         {phase === "ten" && (
           <div className="flex h-full w-full flex-col">
-            <div className="grid min-h-0 w-full flex-1 grid-cols-2 content-start gap-2 overflow-y-auto pb-2 pr-1">
+            <div className="grid min-h-0 w-full flex-1 grid-cols-2 content-start gap-2 pb-2">
               {ten.map((v, i) => tenOpened[i] ? (
                 <button key={v.id} onClick={() => view(v)} className="ten-item flex h-[76px] items-center gap-2 rounded-xl border border-[#3a3a4c] bg-white/5 p-2 text-left">
                   {v.thumbnail && <img src={thumbSm(v.thumbnail)} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />}
