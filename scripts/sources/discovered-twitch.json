@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:28:47.420Z",
+ "updatedAt": "2026-12-08T11:30:42.991Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32937,6 +32937,33 @@
    "followers": 210,
    "lang": "en",
    "checkedAt": "2026-12-08T11:28:47.415Z"
+  },
+  "hatsukapipi": {
+   "login": "hatsukapipi",
+   "twitchId": "207489239",
+   "name": "はつかぴぴ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/aad3569e-e832-4c3d-9e33-9063f78cb83f-profile_image-300x300.png",
+   "followers": 4214,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:30:42.807Z"
+  },
+  "junafurkuro": {
+   "login": "junafurkuro",
+   "twitchId": "1076073588",
+   "name": "JunaFurkuro",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9831c081-f4e4-485b-a532-29bee942095a-profile_image-300x300.png",
+   "followers": 2569,
+   "lang": "de",
+   "checkedAt": "2026-12-08T11:30:42.912Z"
+  },
+  "bubbleberry": {
+   "login": "bubbleberry",
+   "twitchId": "39100125",
+   "name": "BubbleBerry",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/08e85eea-360f-4eb2-b613-755e6f09193f-profile_image-300x300.png",
+   "followers": 5186,
+   "lang": "de",
+   "checkedAt": "2026-12-08T11:30:42.986Z"
   }
  },
  "rejected": [
