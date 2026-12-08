@@ -105,10 +105,10 @@ export default function CollectionPage() {
   const removeDeck = (id: string) => { const next = decks.filter((d) => d.id !== id); setDecks(next); storeDecks(next); };
   const HASHTAG: Record<string, string> = { ja: "#運命のVガチャ", en: "#DestinyVGacha", ko: "#운명의V가챠", zh: "#命運V扭蛋" };
   const shareDeck = (d: Deck) => {
-    const names = d.members.map((id) => byId.get(id)?.name).filter(Boolean) as string[];
-    // 共有先はデッキページ。og画像にメンバーを並べたカード画像が出る
+    // 共有先はデッキページ。メンバー名はog画像(カード画像)に全員載るので、本文には入れない
+    // (12人分の名前を入れるとXの文字数上限を超えてしまうため)
     const url = `${window.location.origin}/deck?m=${d.members.join(",")}&n=${encodeURIComponent(d.name)}`;
-    const text = `【${d.name}】\n${names.join(" / ")}\n${HASHTAG[lang] ?? HASHTAG.ja}\n${url}`;
+    const text = `【${d.name}】\n${HASHTAG[lang] ?? HASHTAG.ja}\n${url}`;
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
