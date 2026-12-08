@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:44:12.061Z",
+ "updatedAt": "2026-12-08T11:47:41.012Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33090,6 +33090,69 @@
    "followers": 491,
    "lang": "ru",
    "checkedAt": "2026-12-08T11:44:12.057Z"
+  },
+  "hayakuti_dayo": {
+   "login": "hayakuti_dayo",
+   "twitchId": "1356893720",
+   "name": "爆熱の悠仁",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3e083808-b014-4683-9660-e4c0f438f2df-profile_image-300x300.png",
+   "followers": 5953,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:47:40.587Z"
+  },
+  "moody_moons": {
+   "login": "moody_moons",
+   "twitchId": "125746577",
+   "name": "Moody_Moons",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d3a9c1db-0153-4fe7-93d6-867802e1430f-profile_image-300x300.png",
+   "followers": 611,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:47:40.696Z"
+  },
+  "astralazurnal": {
+   "login": "astralazurnal",
+   "twitchId": "1065941263",
+   "name": "AstralAzurnal",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7d7b6f8c-244c-4861-b73e-61d53ecc5a2d-profile_image-300x300.png",
+   "followers": 1097,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:47:40.756Z"
+  },
+  "astralnyx": {
+   "login": "astralnyx",
+   "twitchId": "126464204",
+   "name": "AstralNyx",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/de82f808-a5a3-4510-b1d8-a018696033f3-profile_image-300x300.png",
+   "followers": 2211,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:47:40.822Z"
+  },
+  "lady_demont": {
+   "login": "lady_demont",
+   "twitchId": "149514436",
+   "name": "Lady_Demont",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5da920c7-5191-47fc-a24c-747eb41924de-profile_image-300x300.png",
+   "followers": 2206,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:47:40.882Z"
+  },
+  "delynafluff": {
+   "login": "delynafluff",
+   "twitchId": "1460174699",
+   "name": "DelynaFluff",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3efe63a6-a42b-4a0f-8474-5890579c3b24-profile_image-300x300.png",
+   "followers": 746,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:47:40.948Z"
+  },
+  "diekorifee": {
+   "login": "diekorifee",
+   "twitchId": "136861369",
+   "name": "DieKorifee",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/44443a33-8794-41f1-8af2-42321126e2cb-profile_image-300x300.png",
+   "followers": 2647,
+   "lang": "de",
+   "checkedAt": "2026-12-08T11:47:41.007Z"
   }
  },
  "rejected": [
