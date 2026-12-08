@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:21:58.092Z",
+ "updatedAt": "2026-12-08T11:26:40.530Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32874,6 +32874,51 @@
    "followers": 518,
    "lang": "th",
    "checkedAt": "2026-12-08T11:21:58.087Z"
+  },
+  "eyraheart": {
+   "login": "eyraheart",
+   "twitchId": "87668248",
+   "name": "EyraHeart",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2d0d6a6f-75f1-46d7-872e-be5d7c4b767d-profile_image-300x300.png",
+   "followers": 11876,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:26:40.205Z"
+  },
+  "akinai_leone": {
+   "login": "akinai_leone",
+   "twitchId": "905265780",
+   "name": "秋内れおね",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4cf0cbc4-b5d9-47a2-8c9a-d7a5a24911db-profile_image-300x300.png",
+   "followers": 536,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:26:40.297Z"
+  },
+  "roriiexe": {
+   "login": "roriiexe",
+   "twitchId": "848759656",
+   "name": "roriiexe",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7fc11691-1099-4022-baa4-6256b7b94e2d-profile_image-300x300.png",
+   "followers": 5586,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:26:40.373Z"
+  },
+  "witch_fuka": {
+   "login": "witch_fuka",
+   "twitchId": "566568930",
+   "name": "甘魔フウカ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/58fac224-9787-41ca-9fc3-d772dacbb4f6-profile_image-300x300.png",
+   "followers": 1716,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:26:40.451Z"
+  },
+  "leyendaimi": {
+   "login": "leyendaimi",
+   "twitchId": "126747560",
+   "name": "LeyendaImI",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/42b03ce4-0d02-4959-a34c-405790847a45-profile_image-300x300.png",
+   "followers": 1523,
+   "lang": "es",
+   "checkedAt": "2026-12-08T11:26:40.526Z"
   }
  },
  "rejected": [
