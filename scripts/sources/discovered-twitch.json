@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:32:27.287Z",
+ "updatedAt": "2026-12-08T10:33:59.627Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32200,6 +32200,15 @@
    "followers": 2562,
    "lang": "zh-hk",
    "checkedAt": "2026-12-08T10:32:27.283Z"
+  },
+  "cahlawren": {
+   "login": "cahlawren",
+   "twitchId": "250371597",
+   "name": "CahlaWren",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/530fda0f-88e3-4a07-b728-a760938e0498-profile_image-300x300.png",
+   "followers": 2118,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:33:59.621Z"
   }
  },
  "rejected": [
