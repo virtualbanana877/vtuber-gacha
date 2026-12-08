@@ -1799,5 +1799,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T15:34:46.182Z"
+ },
+ {
+  "id": "tw:hutaai27",
+  "platform": "twitch",
+  "name": "二藍ツナ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e1bd9af2-2904-4aa4-a829-45af2d903a1b-profile_image-300x300.png",
+  "subscriberCount": 608,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T15:39:28.171Z"
  }
 ]
