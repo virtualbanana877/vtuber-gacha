@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T14:18:37.227Z",
+ "updatedAt": "2026-12-08T14:56:22.740Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34973,6 +34973,391 @@
    "followers": 2622,
    "lang": "en",
    "checkedAt": "2026-12-08T14:18:37.223Z"
+  },
+  "rhymu_promisu": {
+   "login": "rhymu_promisu",
+   "twitchId": "941389018",
+   "name": "rhymu_promisu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/16a78bd4-680f-4519-8954-e08e7aaed95a-profile_image-300x300.png",
+   "followers": 14877,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:20.037Z"
+  },
+  "itsritafoxx": {
+   "login": "itsritafoxx",
+   "twitchId": "174079537",
+   "name": "ItsRitaFoxx",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8e589632-1e52-45a1-b743-c793a4955f18-profile_image-300x300.png",
+   "followers": 26574,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.122Z"
+  },
+  "silasxch": {
+   "login": "silasxch",
+   "twitchId": "1089975946",
+   "name": "SilasxCh",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/44f4ec55-2f94-46d1-b8f0-eb91e7c6c9e0-profile_image-300x300.png",
+   "followers": 8451,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.185Z"
+  },
+  "nekomiya_cyan": {
+   "login": "nekomiya_cyan",
+   "twitchId": "1525765191",
+   "name": "猫宮しあん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/37fbf147-2afc-4983-bec0-6a6132b1af4d-profile_image-300x300.png",
+   "followers": 1379,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:20.246Z"
+  },
+  "yulind": {
+   "login": "yulind",
+   "twitchId": "35283020",
+   "name": "Yulind",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0b76551a-4223-46bc-b350-16148d6e87b2-profile_image-300x300.png",
+   "followers": 2829,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.308Z"
+  },
+  "jhinxx": {
+   "login": "jhinxx",
+   "twitchId": "142483931",
+   "name": "jhinxx",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3f642d14-bd0d-4bd4-9ac1-c6f2cd258ca9-profile_image-300x300.png",
+   "followers": 38494,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.370Z"
+  },
+  "kaikurayomi": {
+   "login": "kaikurayomi",
+   "twitchId": "890046113",
+   "name": "KaiKurayomi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/dbdc95fc-8d48-4822-b0db-1f393e6fb3f2-profile_image-300x300.png",
+   "followers": 5959,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.433Z"
+  },
+  "djoka": {
+   "login": "djoka",
+   "twitchId": "105698417",
+   "name": "Djoka",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/888b00cf-48ca-48b9-be2d-490c95d70ced-profile_image-300x300.png",
+   "followers": 1740,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.493Z"
+  },
+  "prayerbubu": {
+   "login": "prayerbubu",
+   "twitchId": "1311545465",
+   "name": "神祈ブレス",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4ed02ba4-da0a-42f0-b141-155131efd4c3-profile_image-300x300.png",
+   "followers": 1128,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T14:56:20.557Z"
+  },
+  "popacollaa": {
+   "login": "popacollaa",
+   "twitchId": "57613409",
+   "name": "Popacollaa",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d3acde54-1ec6-4c38-9709-05fdb9decafe-profile_image-300x300.png",
+   "followers": 7726,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.617Z"
+  },
+  "lillyth_vt": {
+   "login": "lillyth_vt",
+   "twitchId": "429998965",
+   "name": "Lillyth_VT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/61748f65-a291-4bd9-8481-b9a57d2d5a1f-profile_image-300x300.png",
+   "followers": 3335,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.680Z"
+  },
+  "zephyruwu": {
+   "login": "zephyruwu",
+   "twitchId": "569915545",
+   "name": "ZephyrUwU",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8986fe29-e63b-4d3f-83de-1d57b4c80738-profile_image-300x300.png",
+   "followers": 12997,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.745Z"
+  },
+  "primrosalie": {
+   "login": "primrosalie",
+   "twitchId": "535433814",
+   "name": "PrimRosalie",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e7b3c361-cb7a-4b0c-95ae-01ac3f693ffe-profile_image-300x300.png",
+   "followers": 3428,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.806Z"
+  },
+  "solsongvt": {
+   "login": "solsongvt",
+   "twitchId": "793162097",
+   "name": "SolSongVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/dd76a824-9076-4ee8-9aee-633cb3464164-profile_image-300x300.png",
+   "followers": 6236,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:20.867Z"
+  },
+  "9dayy": {
+   "login": "9dayy",
+   "twitchId": "613341481",
+   "name": "九日日日日",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/dcaae8a1-c83d-46ad-b16d-0c8655d18bb9-profile_image-300x300.png",
+   "followers": 3586,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T14:56:20.931Z"
+  },
+  "amaochimirua": {
+   "login": "amaochimirua",
+   "twitchId": "655833594",
+   "name": "天堕みるあ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c7f3f943-ee59-4251-be60-2a6cfc69df72-profile_image-300x300.png",
+   "followers": 3593,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:20.992Z"
+  },
+  "icestryker": {
+   "login": "icestryker",
+   "twitchId": "117106987",
+   "name": "IceStryker",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/925e9e03-afbc-4b55-8689-34b4d92056a2-profile_image-300x300.jpeg",
+   "followers": 2093,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.058Z"
+  },
+  "maerchen1313": {
+   "login": "maerchen1313",
+   "twitchId": "524026975",
+   "name": "maerchen1313",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2412beef-2883-440c-bbce-9d76a57e9dfe-profile_image-300x300.png",
+   "followers": 3435,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.118Z"
+  },
+  "konna": {
+   "login": "konna",
+   "twitchId": "412171908",
+   "name": "Konna",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/15bef5fe-6840-4257-b57c-81e2e6c6c1d0-profile_image-300x300.png",
+   "followers": 16889,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.180Z"
+  },
+  "mifuyu": {
+   "login": "mifuyu",
+   "twitchId": "91823593",
+   "name": "Mifuyu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e6f6bccb-09c4-47c4-a561-3dae7fbfd5b3-profile_image-300x300.png",
+   "followers": 58938,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.244Z"
+  },
+  "zerogabriel_st": {
+   "login": "zerogabriel_st",
+   "twitchId": "1038163303",
+   "name": "劫羅",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/360a9ccc-4eea-4e0b-a230-e48e89adf9e6-profile_image-300x300.png",
+   "followers": 2408,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T14:56:21.308Z"
+  },
+  "pumpkinpieman": {
+   "login": "pumpkinpieman",
+   "twitchId": "42389021",
+   "name": "PumpkinPieman",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7c32fba8-3f90-4f14-ab41-95be8ee8151a-profile_image-300x300.png",
+   "followers": 1111,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.370Z"
+  },
+  "jannerith": {
+   "login": "jannerith",
+   "twitchId": "173134068",
+   "name": "Jannerith",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cf773f0b-201c-44dd-b5f0-e4ec114e70df-profile_image-300x300.png",
+   "followers": 2104,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.433Z"
+  },
+  "noi_vt": {
+   "login": "noi_vt",
+   "twitchId": "675393188",
+   "name": "noi_vt",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/af9c8502-6895-45e4-8ef2-5fbe398d828a-profile_image-300x300.png",
+   "followers": 5081,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.494Z"
+  },
+  "mihane_mashiro": {
+   "login": "mihane_mashiro",
+   "twitchId": "535806685",
+   "name": "舞白みはね",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3ca46766-f690-4dff-b2e0-c0eb743b88ee-profile_image-300x300.png",
+   "followers": 4381,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:21.555Z"
+  },
+  "givemebanhammer": {
+   "login": "givemebanhammer",
+   "twitchId": "1130876939",
+   "name": "GiveMeBanHammer",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/de327b00-17b7-4363-ab42-888d3f00c906-profile_image-300x300.png",
+   "followers": 4725,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.616Z"
+  },
+  "dhaelos": {
+   "login": "dhaelos",
+   "twitchId": "36096574",
+   "name": "Dhaelos",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f8153f9a-6825-42f3-a59f-a4ab2c2c056f-profile_image-300x300.png",
+   "followers": 5253,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.682Z"
+  },
+  "cakelette": {
+   "login": "cakelette",
+   "twitchId": "123915202",
+   "name": "Cakelette",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5a92ea2b-f210-4770-9872-0db69b31fbc5-profile_image-300x300.png",
+   "followers": 1882,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.743Z"
+  },
+  "zonaa_a": {
+   "login": "zonaa_a",
+   "twitchId": "1095914632",
+   "name": "がんばるぞな",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/835fd1b6-a78e-4b77-bfd7-df676f44034f-profile_image-300x300.png",
+   "followers": 1847,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:21.806Z"
+  },
+  "akiko_vtuber": {
+   "login": "akiko_vtuber",
+   "twitchId": "36703201",
+   "name": "明子アキコ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/03d20a81-17a6-442f-b2a4-3bfc8f8b30b6-profile_image-300x300.png",
+   "followers": 10612,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T14:56:21.868Z"
+  },
+  "veekaytv": {
+   "login": "veekaytv",
+   "twitchId": "98126129",
+   "name": "VeekayTv",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a070ecfa-01ff-46bc-a922-5f435206cad3-profile_image-300x300.png",
+   "followers": 6943,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.931Z"
+  },
+  "namdanek0": {
+   "login": "namdanek0",
+   "twitchId": "155270109",
+   "name": "NamdaNek0",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d395561b-6ed8-40d5-b681-b7bc672d4313-profile_image-300x300.png",
+   "followers": 376,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:21.992Z"
+  },
+  "x_ark_kresyx": {
+   "login": "x_ark_kresyx",
+   "twitchId": "1095002248",
+   "name": "x_ark_kresyx",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6d9ceb6a-578b-49c9-8d4c-a2d731485c27-profile_image-300x300.png",
+   "followers": 4320,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:22.055Z"
+  },
+  "puppet_gawr": {
+   "login": "puppet_gawr",
+   "twitchId": "940081423",
+   "name": "ぱぺっとがうちゃん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc8507d7-21c1-456e-b1a2-d61b771bb805-profile_image-300x300.png",
+   "followers": 3683,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:22.116Z"
+  },
+  "akichkaa": {
+   "login": "akichkaa",
+   "twitchId": "145950104",
+   "name": "akichkaa",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2c8a2426-6984-4783-914d-51fb0d21d3a6-profile_image-300x300.png",
+   "followers": 1433,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T14:56:22.179Z"
+  },
+  "lifalovegood": {
+   "login": "lifalovegood",
+   "twitchId": "997252477",
+   "name": "LifaLovegood",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d9c344c2-0400-4dd9-93de-6c50696ec635-profile_image-300x300.png",
+   "followers": 1898,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:22.240Z"
+  },
+  "eepyukii": {
+   "login": "eepyukii",
+   "twitchId": "739090878",
+   "name": "eepyukii",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/eaa788ad-45b7-4ddf-8487-bbf838ed37d1-profile_image-300x300.png",
+   "followers": 3165,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:22.303Z"
+  },
+  "aichan_gaming": {
+   "login": "aichan_gaming",
+   "twitchId": "821312345",
+   "name": "凪あい",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f455083c-e3da-44b0-9dcb-6d3498bc5b97-profile_image-300x300.png",
+   "followers": 2271,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:22.363Z"
+  },
+  "okayunohi": {
+   "login": "okayunohi",
+   "twitchId": "824345494",
+   "name": "おかゆの日",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8c2793dc-087f-4ac7-8c5a-8c8fc5e1c6e6-profile_image-300x300.png",
+   "followers": 2696,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T14:56:22.427Z"
+  },
+  "deadanthro": {
+   "login": "deadanthro",
+   "twitchId": "113715232",
+   "name": "Deadanthro",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7d64cfc7-da3a-4d6f-9b4d-a873c3e644e1-profile_image-300x300.png",
+   "followers": 14354,
+   "lang": "en",
+   "checkedAt": "2026-12-08T14:56:22.487Z"
+  },
+  "daidai_yoake": {
+   "login": "daidai_yoake",
+   "twitchId": "812285213",
+   "name": "Daidai_Yoake",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/56c40035-3108-426e-9a66-0f44e0f40fbd-profile_image-300x300.png",
+   "followers": 2851,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T14:56:22.549Z"
+  },
+  "kuru_yuduki": {
+   "login": "kuru_yuduki",
+   "twitchId": "130231676",
+   "name": "柚月くる",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3b92f933-858d-4af5-8397-091b5b8e465d-profile_image-300x300.png",
+   "followers": 885,
+   "checkedAt": "2026-12-08T14:56:22.676Z"
+  },
+  "murakado_kisuke": {
+   "login": "murakado_kisuke",
+   "twitchId": "867135315",
+   "name": "紫門きすけ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/81b5d732-1665-43a3-9b2f-1fa752516e11-profile_image-300x300.png",
+   "followers": 1398,
+   "checkedAt": "2026-12-08T14:56:22.737Z"
   }
  },
  "rejected": [
