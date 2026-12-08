@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:13:00.024Z",
+ "updatedAt": "2026-12-08T13:15:19.685Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34417,6 +34417,33 @@
    "followers": 1185,
    "lang": "ja",
    "checkedAt": "2026-12-08T13:13:00.019Z"
+  },
+  "raora": {
+   "login": "raora",
+   "twitchId": "1100282043",
+   "name": "RAORA",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9bba3510-25aa-445c-afaa-a1d355a5f8d5-profile_image-300x300.png",
+   "followers": 69393,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:15:19.638Z"
+  },
+  "1_czz": {
+   "login": "1_czz",
+   "twitchId": "757382137",
+   "name": "1_CZZ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c64231ec-f6c7-424e-b88c-6638afefc34d-profile_image-300x300.png",
+   "followers": 2062,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T13:15:19.659Z"
+  },
+  "ayvoli": {
+   "login": "ayvoli",
+   "twitchId": "428569024",
+   "name": "ayvoli",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/afbaa25d-8dc0-4987-8e53-2c5387a28bdc-profile_image-300x300.png",
+   "followers": 5046,
+   "lang": "de",
+   "checkedAt": "2026-12-08T13:15:19.681Z"
   }
  },
  "rejected": [
