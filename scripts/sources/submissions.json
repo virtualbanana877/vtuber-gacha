@@ -2075,5 +2075,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T23:03:09.782Z"
+ },
+ {
+  "id": "tw:totoma_ikka",
+  "platform": "twitch",
+  "name": "ととま一花",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a0b4b506-a80b-408a-833c-ffa250aec3ec-profile_image-300x300.png",
+  "subscriberCount": 166,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T23:17:57.472Z"
  }
 ]
