@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:17:29.209Z",
+ "updatedAt": "2026-12-08T13:23:01.609Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34461,6 +34461,68 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7e2c095b-4e3c-441d-999b-49d39647aeb5-profile_image-300x300.png",
    "followers": 137,
    "checkedAt": "2026-12-08T13:17:29.206Z"
+  },
+  "mijiaoas": {
+   "login": "mijiaoas",
+   "twitchId": "921568607",
+   "name": "米角壹熊",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/56ac534c-633f-4409-bda2-c7b078349233-profile_image-300x300.png",
+   "followers": 1965,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T13:23:01.017Z"
+  },
+  "teamcaptain001": {
+   "login": "teamcaptain001",
+   "twitchId": "674994809",
+   "name": "TeamCaptain001",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/90fa374f-635e-4af4-bd47-daa8b4f0640d-profile_image-300x300.png",
+   "followers": 69236,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:23:01.170Z"
+  },
+  "sy_shimizu": {
+   "login": "sy_shimizu",
+   "twitchId": "745308424",
+   "name": "sy_shimizu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/760864a5-d761-49c3-aebe-ae1f520f2a5f-profile_image-300x300.png",
+   "followers": 479,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:23:01.243Z"
+  },
+  "keiichi": {
+   "login": "keiichi",
+   "twitchId": "89446383",
+   "name": "Keiichi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d5094eeb-f682-46e0-bff7-356edd039493-profile_image-300x300.png",
+   "followers": 39435,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T13:23:01.314Z"
+  },
+  "gyawa_vatos": {
+   "login": "gyawa_vatos",
+   "twitchId": "151803977",
+   "name": "Gyawa_Vatos",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3094fb50-4fe2-4e1f-b1b6-8e045bbcc0ff-profile_image-300x300.png",
+   "followers": 1755,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T13:23:01.383Z"
+  },
+  "sherrykind": {
+   "login": "sherrykind",
+   "twitchId": "135354315",
+   "name": "SherryKind",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2f527eb5-b2d4-4774-8cf7-25b458a7ba20-profile_image-300x300.png",
+   "followers": 2290,
+   "lang": "en",
+   "checkedAt": "2026-12-08T13:23:01.455Z"
+  },
+  "wakana_ch": {
+   "login": "wakana_ch",
+   "twitchId": "1268172566",
+   "name": "唐草わかな",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ab01ed7b-4452-4c18-bc0b-d62aec238316-profile_image-300x300.png",
+   "followers": 10,
+   "checkedAt": "2026-12-08T13:23:01.605Z"
   }
  },
  "rejected": [
