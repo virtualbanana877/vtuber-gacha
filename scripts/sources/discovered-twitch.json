@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:44:00.432Z",
+ "updatedAt": "2026-12-08T10:47:20.245Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32352,6 +32352,42 @@
    "followers": 3339,
    "lang": "ja",
    "checkedAt": "2026-12-08T10:44:00.428Z"
+  },
+  "iblank": {
+   "login": "iblank",
+   "twitchId": "68209645",
+   "name": "iBlank",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/eef999a9-5eec-4b91-bad7-fa7835b88e1e-profile_image-300x300.png",
+   "followers": 761,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:47:19.983Z"
+  },
+  "chifuyuki_suzuna": {
+   "login": "chifuyuki_suzuna",
+   "twitchId": "434074084",
+   "name": "茅冬生すずな",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9a0bfcd5-8c0c-4f0a-9e63-afd091091fd6-profile_image-300x300.png",
+   "followers": 4238,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:47:20.092Z"
+  },
+  "athemosvt": {
+   "login": "athemosvt",
+   "twitchId": "89971333",
+   "name": "AthemosVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/aa04ef48-5222-40df-83e7-ada5af1f4f0c-profile_image-300x300.png",
+   "followers": 2036,
+   "lang": "fr",
+   "checkedAt": "2026-12-08T10:47:20.165Z"
+  },
+  "bl00draz": {
+   "login": "bl00draz",
+   "twitchId": "174149729",
+   "name": "Bl00dRaz",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f50802b0-51db-48c4-8936-a45110b7d2a8-profile_image-300x300.png",
+   "followers": 5540,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:47:20.241Z"
   }
  },
  "rejected": [
