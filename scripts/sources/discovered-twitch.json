@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:40:34.242Z",
+ "updatedAt": "2026-12-08T10:44:00.432Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32307,6 +32307,51 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c59a9a29-a0b8-4052-b563-bfd2d8bb9246-profile_image-300x300.png",
    "followers": 203,
    "checkedAt": "2026-12-08T10:40:34.239Z"
+  },
+  "mothxxmaam": {
+   "login": "mothxxmaam",
+   "twitchId": "1336378022",
+   "name": "mothxxmaam",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/38d75459-789b-469b-85f0-354152563053-profile_image-300x300.png",
+   "followers": 1886,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:44:00.142Z"
+  },
+  "skillzyss": {
+   "login": "skillzyss",
+   "twitchId": "448788929",
+   "name": "Skillzyss",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e7c0eaa2-ce2e-4485-8c20-16cbc21986bf-profile_image-300x300.png",
+   "followers": 3786,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:44:00.236Z"
+  },
+  "shizuveil": {
+   "login": "shizuveil",
+   "twitchId": "459651766",
+   "name": "shizuveil",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/64811b56-2add-4711-a659-18db1e3d8238-profile_image-300x300.png",
+   "followers": 4470,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T10:44:00.299Z"
+  },
+  "tubakusama": {
+   "login": "tubakusama",
+   "twitchId": "790333492",
+   "name": "幼少ギミック",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2d336adf-81e3-4f9b-8478-4c5bef910968-profile_image-300x300.png",
+   "followers": 16069,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:44:00.364Z"
+  },
+  "aovell__": {
+   "login": "aovell__",
+   "twitchId": "585942444",
+   "name": "あおい아오이",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/009272d6-d49d-4174-96af-da8338df9047-profile_image-300x300.png",
+   "followers": 3339,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:44:00.428Z"
   }
  },
  "rejected": [
