@@ -770,5 +770,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T11:44:36.621Z"
+ },
+ {
+  "id": "tw:umino_miu_",
+  "platform": "twitch",
+  "name": "海乃みう",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9cab61fc-64b5-43ac-abb9-632856f701d5-profile_image-300x300.png",
+  "subscriberCount": 1837,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T11:45:19.433Z"
  }
 ]
