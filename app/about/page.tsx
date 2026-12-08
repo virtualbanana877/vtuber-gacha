@@ -3,7 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 
-export const metadata = { title: "出典・免責・プライバシー | Vガチャ" };
+export const metadata = { title: "出典・免責・プライバシー | 運命のVガチャ" };
 
 function readMeta(): { generatedAt: string; count: number } | null {
   try {

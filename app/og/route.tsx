@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 
 // シェア用画像を、その時点の登録人数で自動生成する(静止画だと人数が古くなるため)
 // 日本語フォントは、使う文字だけに絞ったものを Google Fonts から取る(失敗したら静止画に逃がす)
-const CHARS = "Vガチャ回すたび、知らないに出会える登録人0123456789,GACHA";
+const CHARS = "Vガチャ運命の回すたび、知らないに出会える登録人0123456789,GACHAUNMEI";
 let fontCache: Promise<ArrayBuffer | null> | null = null;
 function loadFont(): Promise<ArrayBuffer | null> {
   if (!fontCache) {
@@ -45,7 +45,7 @@ export async function GET(req: Request) {
             <div style={{ position: "absolute", top: "42px", left: "58px", width: "86px", height: "86px", borderRadius: "50%", background: "rgba(255,255,255,0.35)", display: "flex" }} />
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginLeft: "64px" }}>
-            <div style={{ fontSize: "110px", fontWeight: 900, lineHeight: 1.1 }}>Vガチャ</div>
+            <div style={{ fontSize: "76px", fontWeight: 900, lineHeight: 1.1 }}>運命のVガチャ</div>
             <div style={{ fontSize: "40px", fontWeight: 700, color: "#e8e8f0", marginTop: "18px" }}>回すたび、知らないVに</div>
             <div style={{ fontSize: "40px", fontWeight: 700, color: "#e8e8f0" }}>出会えるガチャ</div>
             {count > 0 && (
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
                 <span style={{ fontSize: "33px", fontWeight: 700, color: "#5ff2ff" }}>{`登録V ${count.toLocaleString("ja-JP")}人`}</span>
               </div>
             )}
-            <div style={{ fontSize: "23px", color: "#8c8c9e", marginTop: "44px", letterSpacing: "6px" }}>V GACHA</div>
+            <div style={{ fontSize: "23px", color: "#8c8c9e", marginTop: "44px", letterSpacing: "6px" }}>UNMEI V GACHA</div>
           </div>
         </div>
       ),

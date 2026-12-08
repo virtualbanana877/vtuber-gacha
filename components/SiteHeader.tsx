@@ -20,8 +20,8 @@ export default function SiteHeader({ children, hideNav }: { children?: ReactNode
   return (
     <header className="w-full">
       <div className="flex w-full items-center justify-between gap-2">
-        <Link href="/" className="logo-grad shrink-0 text-xs font-bold tracking-[.3em]" style={{ fontFamily: "var(--font-grotesk)" }}>
-          V GACHA
+        <Link href="/" className="logo-grad shrink-0 text-xs font-bold tracking-[.18em]" style={{ fontFamily: "var(--font-grotesk)" }}>
+          UNMEI V GACHA
         </Link>
         <div className="flex items-center gap-2">
           {children}
@@ -29,7 +29,7 @@ export default function SiteHeader({ children, hideNav }: { children?: ReactNode
         </div>
       </div>
 {!hideNav && (
-      <nav className="mt-3 flex gap-1" aria-label="V GACHA">
+      <nav className="mt-3 flex gap-1" aria-label="運命のVガチャ">
         {links.map((l) => {
           const active = pathname === l.href;
           return (

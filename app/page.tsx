@@ -19,7 +19,7 @@ export function generateMetadata({ searchParams }: Props): Metadata {
     const desc = [
       v.group && v.group !== "Independent" ? v.group : "個人勢",
       v.subscriberCount != null ? `登録者 ${v.subscriberCount.toLocaleString("ja-JP")}人` : undefined,
-      "Vガチャで出会いました",
+      "運命のVガチャで出会いました",
     ].filter(Boolean).join(" / ");
     // シェア画像は大きめのサムネイルにする(YouTubeの画像URLは =s数字 でサイズ指定できる)
     const ogImg = v.thumbnail ? v.thumbnail.replace(/=s\d+-/, "=s800-") : "/og";
