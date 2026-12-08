@@ -1386,5 +1386,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T13:33:42.694Z"
+ },
+ {
+  "id": "tw:kuru_yuduki",
+  "platform": "twitch",
+  "name": "柚月くる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3b92f933-858d-4af5-8397-091b5b8e465d-profile_image-300x300.png",
+  "subscriberCount": 885,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T13:35:32.710Z"
  }
 ]
