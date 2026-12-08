@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:11:03.400Z",
+ "updatedAt": "2026-12-08T12:13:20.859Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33537,6 +33537,60 @@
    "followers": 1493,
    "lang": "ja",
    "checkedAt": "2026-12-08T12:11:03.396Z"
+  },
+  "hatsukivt": {
+   "login": "hatsukivt",
+   "twitchId": "647185072",
+   "name": "HatsukiVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/44033fa1-331a-4b11-8944-e4dc1152c2b6-profile_image-300x300.png",
+   "followers": 2831,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:13:20.301Z"
+  },
+  "amikotoash": {
+   "login": "amikotoash",
+   "twitchId": "1379743995",
+   "name": "鴉尊アッシュ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/95949a6b-d25a-4646-957e-dfbfc66d2a46-profile_image-300x300.png",
+   "followers": 2537,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:13:20.573Z"
+  },
+  "riezura": {
+   "login": "riezura",
+   "twitchId": "887598825",
+   "name": "Riezura",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/64bbf3ba-0aef-4f07-9d8e-53ce6fae8cd5-profile_image-300x300.png",
+   "followers": 7046,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:13:20.646Z"
+  },
+  "arcanthabyte": {
+   "login": "arcanthabyte",
+   "twitchId": "594394576",
+   "name": "ArcanthaByte",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7364acd6-88ad-4095-92a7-f86eb249ef22-profile_image-300x300.png",
+   "followers": 2481,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:13:20.714Z"
+  },
+  "glooomiz": {
+   "login": "glooomiz",
+   "twitchId": "908775412",
+   "name": "Glooomiz",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/23827424-e000-4324-9b53-3186b6503474-profile_image-300x300.png",
+   "followers": 10352,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:13:20.784Z"
+  },
+  "belmoru_nesh1": {
+   "login": "belmoru_nesh1",
+   "twitchId": "1408200625",
+   "name": "莫爾モル",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3672eb43-8b7e-4035-af06-ae12717e4899-profile_image-300x300.png",
+   "followers": 807,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:13:20.855Z"
   }
  },
  "rejected": [
