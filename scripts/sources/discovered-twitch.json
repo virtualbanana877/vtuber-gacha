@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:26:40.530Z",
+ "updatedAt": "2026-12-08T11:28:47.420Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32919,6 +32919,24 @@
    "followers": 1523,
    "lang": "es",
    "checkedAt": "2026-12-08T11:26:40.526Z"
+  },
+  "izui_izze": {
+   "login": "izui_izze",
+   "twitchId": "1037810358",
+   "name": "いずぃ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/04c5b7b5-c145-43e8-9363-20f7e71ef171-profile_image-300x300.png",
+   "followers": 133,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:28:47.361Z"
+  },
+  "kimi_sama__": {
+   "login": "kimi_sama__",
+   "twitchId": "778682218",
+   "name": "kimi_sama__",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7bc9a9f6-c36a-495f-9241-ca2fe62bd4ef-profile_image-300x300.png",
+   "followers": 210,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:28:47.415Z"
   }
  },
  "rejected": [
