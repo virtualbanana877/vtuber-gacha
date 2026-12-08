@@ -1979,5 +1979,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T20:26:16.098Z"
+ },
+ {
+  "id": "tw:cuezaku",
+  "platform": "twitch",
+  "name": "旧ザクレベル四十二",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/52bf6960-0349-41bd-a5e7-f72a0a9e9a93-profile_image-300x300.png",
+  "subscriberCount": 225,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T20:31:04.221Z"
  }
 ]
