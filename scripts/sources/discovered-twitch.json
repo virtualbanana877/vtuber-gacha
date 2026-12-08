@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:12:27.922Z",
+ "updatedAt": "2026-12-08T11:15:28.911Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32775,6 +32775,42 @@
    "followers": 5883,
    "lang": "en",
    "checkedAt": "2026-12-08T11:12:27.918Z"
+  },
+  "stolasredowl": {
+   "login": "stolasredowl",
+   "twitchId": "1332798072",
+   "name": "StolasRedOwl",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5676e9a3-e872-46f5-9c47-8945eb98f52f-profile_image-300x300.png",
+   "followers": 1885,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:15:28.738Z"
+  },
+  "linedelm": {
+   "login": "linedelm",
+   "twitchId": "419345311",
+   "name": "Linedelm",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/076ba035-762c-48cc-9606-a06e6732ad0f-profile_image-300x300.png",
+   "followers": 676,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:15:28.813Z"
+  },
+  "sofae": {
+   "login": "sofae",
+   "twitchId": "139141251",
+   "name": "Sofae",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/abc9ab1b-91d3-4cce-9718-70dbde54661c-profile_image-300x300.png",
+   "followers": 2096,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:15:28.859Z"
+  },
+  "rurutaan": {
+   "login": "rurutaan",
+   "twitchId": "737809098",
+   "name": "るーるるるたぁあん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ac0d2c79-1d79-48aa-8e09-818daac799c8-profile_image-300x300.png",
+   "followers": 5469,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:15:28.907Z"
   }
  },
  "rejected": [
