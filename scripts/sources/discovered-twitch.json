@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:22:29.982Z",
+ "updatedAt": "2026-12-08T12:24:19.778Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33762,6 +33762,42 @@
    "followers": 2471,
    "lang": "zh",
    "checkedAt": "2026-12-08T12:22:29.978Z"
+  },
+  "manamu_zzz": {
+   "login": "manamu_zzz",
+   "twitchId": "933862365",
+   "name": "猫好まなむ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/559ecbf8-4e4c-4462-8000-3ed95e37ca12-profile_image-300x300.png",
+   "followers": 1865,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:24:19.500Z"
+  },
+  "miakitten": {
+   "login": "miakitten",
+   "twitchId": "136688181",
+   "name": "miakitten",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2d914c27-cf59-45c0-a39f-8948060e6fe8-profile_image-300x300.png",
+   "followers": 6866,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:24:19.625Z"
+  },
+  "mixi": {
+   "login": "mixi",
+   "twitchId": "89937168",
+   "name": "Mixi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cb109987-ecfd-4e73-a2c7-670864b413ac-profile_image-300x300.png",
+   "followers": 17849,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:24:19.699Z"
+  },
+  "miss_babz": {
+   "login": "miss_babz",
+   "twitchId": "466114920",
+   "name": "Miss_Babz",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cb432471-1790-4bfe-8b78-460736010497-profile_image-300x300.png",
+   "followers": 9981,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:24:19.774Z"
   }
  },
  "rejected": [
