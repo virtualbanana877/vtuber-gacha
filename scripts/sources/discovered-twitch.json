@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:15:28.911Z",
+ "updatedAt": "2026-12-08T11:18:26.746Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32811,6 +32811,24 @@
    "followers": 5469,
    "lang": "ja",
    "checkedAt": "2026-12-08T11:15:28.907Z"
+  },
+  "gurgiofdoom": {
+   "login": "gurgiofdoom",
+   "twitchId": "620809508",
+   "name": "GurgiOfDoom",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/60c87020-99cd-49b7-8fc2-481ac5492522-profile_image-300x300.png",
+   "followers": 1903,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:18:26.677Z"
+  },
+  "tomayu7mb": {
+   "login": "tomayu7mb",
+   "twitchId": "136139062",
+   "name": "当麻ゆう",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/df490b87-e5ee-45f8-b8b5-8100a18b8811-profile_image-300x300.png",
+   "followers": 4625,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:18:26.743Z"
   }
  },
  "rejected": [
