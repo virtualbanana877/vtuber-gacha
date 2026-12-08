@@ -1847,5 +1847,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T15:53:54.443Z"
+ },
+ {
+  "id": "tw:tumutumugi_",
+  "platform": "twitch",
+  "name": "_蒼井つむぎ_",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/381dde7d-4c37-4fb4-a575-34453173a85f-profile_image-300x300.png",
+  "subscriberCount": 987,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T16:43:23.063Z"
  }
 ]
