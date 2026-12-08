@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:30:09.419Z",
+ "updatedAt": "2026-12-08T10:32:27.287Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32146,6 +32146,60 @@
    "followers": 14945,
    "lang": "en",
    "checkedAt": "2026-12-08T10:30:09.414Z"
+  },
+  "mocotan2525415": {
+   "login": "mocotan2525415",
+   "twitchId": "1396806455",
+   "name": "もこたん_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/03812c71-a39e-4138-a3ce-8577e43599a3-profile_image-300x300.png",
+   "followers": 1028,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:32:26.920Z"
+  },
+  "oshiro_yuno": {
+   "login": "oshiro_yuno",
+   "twitchId": "1065330977",
+   "name": "桜白ゆの",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/331696ab-ae48-4916-b6db-394207fbf082-profile_image-300x300.png",
+   "followers": 1082,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:32:27.035Z"
+  },
+  "meluamellow": {
+   "login": "meluamellow",
+   "twitchId": "1526244010",
+   "name": "メルア_メロウ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/042ce738-7bc8-47f0-bf19-8b9e9b3b9435-profile_image-300x300.png",
+   "followers": 592,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:32:27.100Z"
+  },
+  "kotatu_cat": {
+   "login": "kotatu_cat",
+   "twitchId": "106625562",
+   "name": "灰猫こたつ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fb55b8a6-d90b-4c71-879d-0839bf40f1cf-profile_image-300x300.png",
+   "followers": 1366,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:32:27.161Z"
+  },
+  "rasen2d": {
+   "login": "rasen2d",
+   "twitchId": "139659380",
+   "name": "rasen2D",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4580a69c-3b10-4c1e-b2fe-6132390a7b18-profile_image-300x300.png",
+   "followers": 1059,
+   "lang": "pt",
+   "checkedAt": "2026-12-08T10:32:27.223Z"
+  },
+  "sonioni0404": {
+   "login": "sonioni0404",
+   "twitchId": "40791127",
+   "name": "sonioni0404",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2e82fccd-49e9-45dd-8bf5-f0ddf0464730-profile_image-300x300.png",
+   "followers": 2562,
+   "lang": "zh-hk",
+   "checkedAt": "2026-12-08T10:32:27.283Z"
   }
  },
  "rejected": [
