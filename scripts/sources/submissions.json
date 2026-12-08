@@ -1317,5 +1317,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T13:13:54.949Z"
+ },
+ {
+  "id": "tw:wakana_ch",
+  "platform": "twitch",
+  "name": "唐草わかな",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ab01ed7b-4452-4c18-bc0b-d62aec238316-profile_image-300x300.png",
+  "subscriberCount": 10,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T13:14:17.347Z"
  }
 ]
