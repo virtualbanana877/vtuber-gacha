@@ -1895,5 +1895,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T18:56:43.239Z"
+ },
+ {
+  "id": "tw:sakuramizuse",
+  "platform": "twitch",
+  "name": "佐倉みずせ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a5a6c9cb-f41d-4f41-8bbc-72b8f00fc095-profile_image-300x300.png",
+  "subscriberCount": 977,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T19:28:13.565Z"
  }
 ]
