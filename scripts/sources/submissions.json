@@ -1235,5 +1235,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T12:46:59.650Z"
+ },
+ {
+  "id": "tw:rqn031",
+  "platform": "twitch",
+  "name": "rqn031",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/21254bf4-616d-4590-8d2c-ea73bcd38d01-profile_image-300x300.png",
+  "subscriberCount": 127,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T12:49:58.929Z"
  }
 ]
