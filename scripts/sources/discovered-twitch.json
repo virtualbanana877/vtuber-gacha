@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:20:18.755Z",
+ "updatedAt": "2026-12-08T12:22:29.982Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33726,6 +33726,42 @@
    "followers": 4856,
    "lang": "en",
    "checkedAt": "2026-12-08T12:20:18.751Z"
+  },
+  "hinata_mashu1214": {
+   "login": "hinata_mashu1214",
+   "twitchId": "900274304",
+   "name": "日向ましゅ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fc8fd60d-178a-4b98-9e21-d45a0a340c94-profile_image-300x300.png",
+   "followers": 4478,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:22:29.902Z"
+  },
+  "kittenkyre": {
+   "login": "kittenkyre",
+   "twitchId": "279607972",
+   "name": "kittenkyre",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6831535f-cabb-4589-be9f-721dccbb4294-profile_image-300x300.png",
+   "followers": 1774,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:22:29.928Z"
+  },
+  "bear_paw0823": {
+   "login": "bear_paw0823",
+   "twitchId": "36633367",
+   "name": "貢丸熊",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cc8cfe62-33f9-4888-80cb-d2ab1a3242ee-profile_image-300x300.png",
+   "followers": 912,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:22:29.954Z"
+  },
+  "cream0407": {
+   "login": "cream0407",
+   "twitchId": "614489104",
+   "name": "奶油只想睡覺",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/dba3e5b4-a8bf-480a-a7c9-996b347ca30c-profile_image-300x300.png",
+   "followers": 2471,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:22:29.978Z"
   }
  },
  "rejected": [
