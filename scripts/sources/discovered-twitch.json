@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:17:57.108Z",
+ "updatedAt": "2026-12-08T12:20:18.755Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33681,6 +33681,51 @@
    "followers": 1945,
    "lang": "en",
    "checkedAt": "2026-12-08T12:17:57.103Z"
+  },
+  "nekoyarin": {
+   "login": "nekoyarin",
+   "twitchId": "750032003",
+   "name": "猫夜凜",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/feef4df4-a982-486a-a50a-ba030bcf8acb-profile_image-300x300.png",
+   "followers": 23318,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:20:18.533Z"
+  },
+  "camiavt": {
+   "login": "camiavt",
+   "twitchId": "246864231",
+   "name": "CamiaVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/01e5c4b0-b2ab-4e93-9690-0e7a85806345-profile_image-300x300.png",
+   "followers": 5276,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T12:20:18.612Z"
+  },
+  "justpeachyyjuice": {
+   "login": "justpeachyyjuice",
+   "twitchId": "476348069",
+   "name": "JustPeachyyJuice",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d2eb4dc1-9a9c-4358-b982-2a430a3a627f-profile_image-300x300.png",
+   "followers": 2062,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:20:18.660Z"
+  },
+  "cvnka": {
+   "login": "cvnka",
+   "twitchId": "184773685",
+   "name": "cvnka",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/49d756a5-901c-492f-9910-2c4b524e3511-profile_image-300x300.png",
+   "followers": 25533,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:20:18.708Z"
+  },
+  "zerukero": {
+   "login": "zerukero",
+   "twitchId": "785892266",
+   "name": "zerukero",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/72089c36-5052-4e73-b5ea-b648fda1fb69-profile_image-300x300.png",
+   "followers": 4856,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:20:18.751Z"
   }
  },
  "rejected": [
