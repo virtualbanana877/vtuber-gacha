@@ -1919,5 +1919,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T19:50:34.518Z"
+ },
+ {
+  "id": "tw:t_u411",
+  "platform": "twitch",
+  "name": "綿雲ちゆ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/67398c61-c0f4-4d84-921a-4c154a36b314-profile_image-300x300.png",
+  "subscriberCount": 588,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T20:12:03.028Z"
  }
 ]
