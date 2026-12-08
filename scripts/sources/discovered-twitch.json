@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:09:26.341Z",
+ "updatedAt": "2026-12-08T10:12:59.210Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -31678,6 +31678,114 @@
    "followers": 1703,
    "lang": "ja",
    "checkedAt": "2026-12-08T10:09:26.336Z"
+  },
+  "deliciarin": {
+   "login": "deliciarin",
+   "twitchId": "94530601",
+   "name": "DeliciaRin",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/72ee6c44-af08-4395-9400-49174d5aa4fc-profile_image-300x300.png",
+   "followers": 9842,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:58.427Z"
+  },
+  "sinystri": {
+   "login": "sinystri",
+   "twitchId": "205110847",
+   "name": "Sinystri",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bd8c4f4c-c967-4d3b-bd42-d6cc468a93cf-profile_image-300x300.png",
+   "followers": 564,
+   "lang": "de",
+   "checkedAt": "2026-12-08T10:12:58.573Z"
+  },
+  "monathemonkeh": {
+   "login": "monathemonkeh",
+   "twitchId": "1325740585",
+   "name": "MonaTheMonkeh",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3c29c407-1d85-4582-9d41-8dd4224c44b1-profile_image-300x300.png",
+   "followers": 1430,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:58.635Z"
+  },
+  "brotherbuckyeet": {
+   "login": "brotherbuckyeet",
+   "twitchId": "413989193",
+   "name": "BrotherBuckYeet",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c57aed3e-7037-4976-b5b8-af319a406dd0-profile_image-300x300.jpeg",
+   "followers": 1027,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:58.697Z"
+  },
+  "loakrin": {
+   "login": "loakrin",
+   "twitchId": "48683445",
+   "name": "Loakrin",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/82c1dd28-c39d-4c2b-8b62-b9ea7347a637-profile_image-300x300.png",
+   "followers": 2108,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:58.761Z"
+  },
+  "sakuramimiru": {
+   "login": "sakuramimiru",
+   "twitchId": "585630781",
+   "name": "さくらみみる",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9c30d249-acfc-48e4-8561-52c8c00a3b19-profile_image-300x300.png",
+   "followers": 11100,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:12:58.826Z"
+  },
+  "kano0on": {
+   "login": "kano0on",
+   "twitchId": "1156766932",
+   "name": "月ノ音かのん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a510b902-a6fd-403b-9d8a-93621a7fb3ac-profile_image-300x300.png",
+   "followers": 1508,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:12:58.888Z"
+  },
+  "crush_freya_": {
+   "login": "crush_freya_",
+   "twitchId": "966445396",
+   "name": "芙森芙蕾亞",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a3bcab0f-5e68-40fb-a79b-b5a1330aa2fa-profile_image-300x300.png",
+   "followers": 5602,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T10:12:58.950Z"
+  },
+  "princushion": {
+   "login": "princushion",
+   "twitchId": "135000535",
+   "name": "PrinCushion",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8d94af89-4f65-4831-b535-f8300f483da6-profile_image-300x300.png",
+   "followers": 3369,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:59.014Z"
+  },
+  "theeternalomenkuri": {
+   "login": "theeternalomenkuri",
+   "twitchId": "73674163",
+   "name": "TheEternalOmenKuri",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/39f8a479-2f75-4d4f-aa76-64d0f6e5aec3-profile_image-300x300.jpeg",
+   "followers": 1844,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:59.083Z"
+  },
+  "kimbu": {
+   "login": "kimbu",
+   "twitchId": "72265014",
+   "name": "Kimbu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2b91f4c4-eb36-4d2a-ae9a-9fc9d4a9730e-profile_image-300x300.png",
+   "followers": 8576,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:12:59.145Z"
+  },
+  "roraki": {
+   "login": "roraki",
+   "twitchId": "147448415",
+   "name": "Roraki",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/920945c0-b6b9-41ac-bc8d-c5e50fd8b8b7-profile_image-300x300.png",
+   "followers": 1075,
+   "lang": "fi",
+   "checkedAt": "2026-12-08T10:12:59.207Z"
   }
  },
  "rejected": [
