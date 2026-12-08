@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:22:07.491Z",
+ "updatedAt": "2026-12-08T10:25:38.073Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32038,6 +32038,69 @@
    "followers": 275,
    "lang": "ja",
    "checkedAt": "2026-12-08T10:22:07.486Z"
+  },
+  "azurewave723": {
+   "login": "azurewave723",
+   "twitchId": "121495519",
+   "name": "Azurewave723",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/46499ba3-591b-4ab3-9c3d-37715a7d68ef-profile_image-300x300.png",
+   "followers": 233,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:25:37.630Z"
+  },
+  "coryphaeuschampionships": {
+   "login": "coryphaeuschampionships",
+   "twitchId": "894783104",
+   "name": "CoryphaeusChampionships",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7a7122e7-09a4-4fc0-9430-d6ed1249d090-profile_image-300x300.png",
+   "followers": 273,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:25:37.752Z"
+  },
+  "suzu_nee3": {
+   "login": "suzu_nee3",
+   "twitchId": "1449088048",
+   "name": "琳音すずは",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c1f58540-6bf7-46f9-a658-5e25e2f910d9-profile_image-300x300.png",
+   "followers": 421,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:25:37.815Z"
+  },
+  "professor_olsen": {
+   "login": "professor_olsen",
+   "twitchId": "1022454932",
+   "name": "Professor_Olsen",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b66b88e5-2d8d-4823-b421-7c1053c7a9b2-profile_image-300x300.png",
+   "followers": 961,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:25:37.880Z"
+  },
+  "theeternalnyx": {
+   "login": "theeternalnyx",
+   "twitchId": "70982204",
+   "name": "TheEternalNyx",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/441b56fc-7176-444e-91b2-4ac31fbf1f20-profile_image-300x300.png",
+   "followers": 1166,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:25:37.942Z"
+  },
+  "the_art_demon": {
+   "login": "the_art_demon",
+   "twitchId": "404557260",
+   "name": "The_Art_Demon",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/494f6cd7-48b6-496a-866c-170ff757a52e-profile_image-300x300.png",
+   "followers": 137,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:25:38.006Z"
+  },
+  "cherry3212": {
+   "login": "cherry3212",
+   "twitchId": "185457246",
+   "name": "CheRRy3212",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d1a4700e-2931-4268-af15-aa734e58abe2-profile_image-300x300.jpeg",
+   "followers": 3554,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T10:25:38.069Z"
   }
  },
  "rejected": [
