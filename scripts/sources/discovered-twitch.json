@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T13:15:19.685Z",
+ "updatedAt": "2026-12-08T13:17:29.209Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34444,6 +34444,23 @@
    "followers": 5046,
    "lang": "de",
    "checkedAt": "2026-12-08T13:15:19.681Z"
+  },
+  "midni9ht_vt": {
+   "login": "midni9ht_vt",
+   "twitchId": "897823562",
+   "name": "犬神子夜",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/71cbb475-52d2-44a8-a9a4-57d8a614de35-profile_image-300x300.png",
+   "followers": 1913,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T13:17:29.158Z"
+  },
+  "o103_10ki": {
+   "login": "o103_10ki",
+   "twitchId": "1140850052",
+   "name": "おとみとき",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7e2c095b-4e3c-441d-999b-49d39647aeb5-profile_image-300x300.png",
+   "followers": 137,
+   "checkedAt": "2026-12-08T13:17:29.206Z"
   }
  },
  "rejected": [
