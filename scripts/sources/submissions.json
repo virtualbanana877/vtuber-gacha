@@ -1421,5 +1421,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T13:55:14.969Z"
+ },
+ {
+  "id": "tw:murakado_kisuke",
+  "platform": "twitch",
+  "name": "紫門きすけ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/81b5d732-1665-43a3-9b2f-1fa752516e11-profile_image-300x300.png",
+  "subscriberCount": 1398,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T14:05:02.868Z"
  }
 ]
