@@ -1871,5 +1871,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T17:00:27.611Z"
+ },
+ {
+  "id": "tw:pukapukako",
+  "platform": "twitch",
+  "name": "青コンのぷかこ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cb0814f7-af77-444a-859d-489b52083116-profile_image-300x300.png",
+  "subscriberCount": 974,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T18:27:24.690Z"
  }
 ]
