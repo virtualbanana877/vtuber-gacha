@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:50:48.062Z",
+ "updatedAt": "2026-12-08T10:57:57.772Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32424,6 +32424,87 @@
    "followers": 987,
    "lang": "ja",
    "checkedAt": "2026-12-08T10:50:48.059Z"
+  },
+  "mintchocorabbo": {
+   "login": "mintchocorabbo",
+   "twitchId": "807402060",
+   "name": "MintChocoRabbo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a91de55b-cda0-45c8-b162-2d12eb96188e-profile_image-300x300.png",
+   "followers": 1709,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:57:57.191Z"
+  },
+  "cumachan_official": {
+   "login": "cumachan_official",
+   "twitchId": "1005354632",
+   "name": "きゅまちゃん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9581c502-ce99-4739-98f9-076d34c6c986-profile_image-300x300.png",
+   "followers": 438,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:57:57.332Z"
+  },
+  "twee": {
+   "login": "twee",
+   "twitchId": "527517944",
+   "name": "twee",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fa94c02a-849e-4dc2-8063-a3b867e70cf5-profile_image-300x300.png",
+   "followers": 20532,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:57:57.395Z"
+  },
+  "lynntherebel": {
+   "login": "lynntherebel",
+   "twitchId": "1089899809",
+   "name": "lynntherebel",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b86abb5b-0154-479d-8697-90b2de1a0f54-profile_image-300x300.png",
+   "followers": 1947,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T10:57:57.458Z"
+  },
+  "mochi_ban_ban": {
+   "login": "mochi_ban_ban",
+   "twitchId": "1291790085",
+   "name": "Mochi_Ban_Ban",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0020e25c-3eca-4a04-af54-7a7384297aa4-profile_image-300x300.jpeg",
+   "followers": 1435,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:57:57.521Z"
+  },
+  "hrrn0x0": {
+   "login": "hrrn0x0",
+   "twitchId": "166646207",
+   "name": "はるるちゃん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f71568d4-4e3b-43c1-995b-4b8a62c8fd45-profile_image-300x300.png",
+   "followers": 5299,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:57:57.581Z"
+  },
+  "donerukebami": {
+   "login": "donerukebami",
+   "twitchId": "870430659",
+   "name": "どねるけば美",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bcf6b65a-ce44-4417-9fec-de40e91f6b3e-profile_image-300x300.png",
+   "followers": 2579,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:57:57.644Z"
+  },
+  "nyannia_": {
+   "login": "nyannia_",
+   "twitchId": "472627677",
+   "name": "Nyannia_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ae47b052-cf7d-495f-ac3b-fa42196185c0-profile_image-300x300.png",
+   "followers": 1247,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:57:57.707Z"
+  },
+  "julius_kosmolatria": {
+   "login": "julius_kosmolatria",
+   "twitchId": "765149101",
+   "name": "Julius_Kosmolatria",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5698f3d2-148e-4817-898f-439b9ed0eebe-profile_image-300x300.png",
+   "followers": 954,
+   "lang": "th",
+   "checkedAt": "2026-12-08T10:57:57.768Z"
   }
  },
  "rejected": [
