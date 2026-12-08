@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:50:21.097Z",
+ "updatedAt": "2026-12-08T12:55:09.074Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -34139,6 +34139,50 @@
    "followers": 2827,
    "lang": "en",
    "checkedAt": "2026-12-08T12:50:21.092Z"
+  },
+  "yunndwodo": {
+   "login": "yunndwodo",
+   "twitchId": "464242240",
+   "name": "芸朵朵",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/22d3ee10-81f3-43ed-ad32-d956fd09e606-profile_image-300x300.png",
+   "followers": 3003,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:55:08.821Z"
+  },
+  "manuki": {
+   "login": "manuki",
+   "twitchId": "455339519",
+   "name": "Manuki",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/94bac865-7e9c-40c9-8af7-f6d8cc806d3b-profile_image-300x300.png",
+   "followers": 5250,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:55:08.875Z"
+  },
+  "ninoeri": {
+   "login": "ninoeri",
+   "twitchId": "63685712",
+   "name": "Ninoeri",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/69487912-2644-447c-9bef-c5f7819bc522-profile_image-300x300.png",
+   "followers": 1186,
+   "lang": "de",
+   "checkedAt": "2026-12-08T12:55:08.920Z"
+  },
+  "saijou_ryuu": {
+   "login": "saijou_ryuu",
+   "twitchId": "955998214",
+   "name": "Saijou_Ryuu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/368a0c67-b06e-408a-8679-554b99657d4a-profile_image-300x300.png",
+   "followers": 945,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:55:08.967Z"
+  },
+  "rqn031": {
+   "login": "rqn031",
+   "twitchId": "1390903343",
+   "name": "rqn031",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/21254bf4-616d-4590-8d2c-ea73bcd38d01-profile_image-300x300.png",
+   "followers": 127,
+   "checkedAt": "2026-12-08T12:55:09.071Z"
   }
  },
  "rejected": [
