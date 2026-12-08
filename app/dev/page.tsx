@@ -47,6 +47,7 @@ export default function DevPage() {
   const [q, setQ] = useState("");
   const [pf, setPf] = useState<string[]>([]);
   const [langF, setLangF] = useState("");
+  const [groupF, setGroupF] = useState("");
   const [active, setActive] = useState("");
   const [problemsOnly, setProblemsOnly] = useState(false);
   const [reviewOnly, setReviewOnly] = useState(false);
@@ -143,6 +144,12 @@ export default function DevPage() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [effective]);
 
+  const groupOpts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const v of effective ?? []) { const g = v.group ?? "Independent"; m.set(g, (m.get(g) ?? 0) + 1); }
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }, [effective]);
+
   const stats = useMemo(() => {
     const s = { thumb: 0, subs: 0, lang: 0, any: 0, review: 0 };
     for (const v of effective ?? []) {
@@ -161,10 +168,11 @@ export default function DevPage() {
     const needle = q.trim().toLowerCase();
     if (needle)
       rs = rs.filter((v) =>
-        [v.name, v.nameEn ?? "", v.nameJp ?? "", v.id].some((x) => x.toLowerCase().includes(needle)),
+        [v.name, v.nameEn ?? "", v.nameJp ?? "", v.group ?? "", v.id].some((x) => x.toLowerCase().includes(needle)),
       );
     if (pf.length) rs = rs.filter((v) => pf.includes(v.platform ?? "youtube"));
     if (langF) rs = rs.filter((v) => v.language?.includes(langF));
+    if (groupF) rs = rs.filter((v) => (v.group ?? "Independent") === groupF);
     if (active === "active") rs = rs.filter((v) => v.isActive);
     if (active === "inactive") rs = rs.filter((v) => !v.isActive);
     if (problemsOnly) rs = rs.filter((v) => problemsOf(v).length > 0);
@@ -176,7 +184,7 @@ export default function DevPage() {
       return (a.group ?? "").localeCompare(b.group ?? "", "ja") * dir;
     });
     return rs;
-  }, [effective, q, pf, langF, active, problemsOnly, sortKey, sortDir]);
+  }, [effective, q, pf, langF, groupF, active, problemsOnly, sortKey, sortDir]);
 
   const togglePf = (x: string) => {
     setPf((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x]));
@@ -462,7 +470,7 @@ export default function DevPage() {
             <input
               value={q}
               onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }}
-              placeholder="名前 / 英語名 / ID で検索"
+              placeholder="名前 / 英語名 / 事務所 / ID で検索"
               className="w-full rounded-lg border border-[#3a3a4c] bg-[#12121a] px-3 py-2 text-sm"
             />
             <div className="mt-3 flex gap-2">
@@ -476,6 +484,12 @@ export default function DevPage() {
                 <option value="">活動状態すべて</option>
                 <option value="active">活動中のみ</option>
                 <option value="inactive">休止・卒業のみ</option>
+              </select>
+              <select value={groupF} onChange={(e) => { setGroupF(e.target.value); setLimit(PAGE); }} className={`${sel} flex-1`}>
+                <option value="">すべての事務所</option>
+                {groupOpts.map(([g, n]) => (
+                  <option key={g} value={g}>{g === "Independent" ? "個人勢" : g} ({n})</option>
+                ))}
               </select>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">

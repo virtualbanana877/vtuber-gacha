@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { loadCollection, type Collected } from "@/lib/collection";
+import { loadDecks, storeDecks, DECK_MAX, type Deck } from "@/lib/decks";
 import { checkAchievements } from "@/lib/points";
 import { allGroupStats } from "@/lib/filter";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
@@ -25,10 +26,15 @@ export default function CollectionPage() {
   const [fLang, setFLang] = useState(""); // "" = すべての国、"__unknown" = 国不明
   const [fGroup, setFGroup] = useState("");
   const [fPlatform, setFPlatform] = useState<string[]>([]);
+  const [decks, setDecks] = useState<Deck[]>([]);
+  const [editing, setEditing] = useState(false);
+  const [sel, setSel] = useState<string[]>([]);
+  const [deckName, setDeckName] = useState("");
 
   useEffect(() => {
     const c = loadCollection();
     setCol(c);
+    setDecks(loadDecks());
     fetch("/data/vtubers.json")
       .then((r) => r.json())
       .then((d: VTuber[]) => {
@@ -73,6 +79,37 @@ export default function CollectionPage() {
     return rs.sort(by[sort]);
   }, [list, col, q, sort, fLang, fGroup, fPlatform]);
 
+  const byId = useMemo(() => new Map(list.map((v) => [v.id, v])), [list]);
+  const toggleSel = (id: string) =>
+    setSel((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= DECK_MAX ? cur : [...cur, id]));
+  const autoDeck = (mode: "group" | "lang") => {
+    const counts = new Map<string, VTuber[]>();
+    for (const v of baseList) {
+      const key = mode === "group" ? (v.group && v.group !== "Independent" ? v.group : "") : (v.language?.[0] ?? "");
+      if (!key) continue;
+      counts.set(key, [...(counts.get(key) ?? []), v]);
+    }
+    const best = [...counts.entries()].sort((a, b) => b[1].length - a[1].length)[0];
+    if (!best) return;
+    const members = [...best[1]].sort((a, b) => (b.subscriberCount ?? -1) - (a.subscriberCount ?? -1)).slice(0, DECK_MAX);
+    setSel(members.map((v) => v.id));
+    if (!deckName.trim()) setDeckName(mode === "group" ? groupLabel(best[0], lang) : langName(best[0], lang));
+  };
+  const saveDeck = () => {
+    if (sel.length < 2) return;
+    const d: Deck = { id: `d${Date.now()}`, name: deckName.trim() || `${t.deckTitle} ${decks.length + 1}`, members: [...sel], createdAt: new Date().toISOString() };
+    const next = [d, ...decks];
+    setDecks(next); storeDecks(next);
+    setEditing(false); setSel([]); setDeckName("");
+  };
+  const removeDeck = (id: string) => { const next = decks.filter((d) => d.id !== id); setDecks(next); storeDecks(next); };
+  const HASHTAG: Record<string, string> = { ja: "#運命のVガチャ", en: "#DestinyVGacha", ko: "#운명의V가챠", zh: "#命運V扭蛋" };
+  const shareDeck = (d: Deck) => {
+    const names = d.members.map((id) => byId.get(id)?.name).filter(Boolean) as string[];
+    const text = `【${d.name}】\n${names.join(" / ")}\n${HASHTAG[lang] ?? HASHTAG.ja}\n${window.location.origin}/`;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  };
+
   const got = Object.keys(col).length;
   const pct = list.length ? Math.floor((got / list.length) * 1000) / 10 : 0;
 
@@ -94,6 +131,61 @@ export default function CollectionPage() {
       <Link href="/goals" className="mt-4 flex min-h-[44px] items-center rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
         <span>{t.goalsLink}</span>
       </Link>
+
+      {loaded && !error && got > 0 && (
+        <section className="mt-4 rounded-2xl border border-[#2c2c3e] bg-white/5 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-base font-black">{t.deckTitle}</h2>
+            {!editing && (
+              <button onClick={() => { setEditing(true); setSel([]); setDeckName(""); }} className="min-h-[40px] shrink-0 rounded-xl border border-cyan-glow/50 bg-cyan-glow/10 px-3 text-sm font-bold">
+                {t.deckCreate}
+              </button>
+            )}
+          </div>
+          {editing ? (
+            <div className="mt-3">
+              <input value={deckName} onChange={(e) => setDeckName(e.target.value)} placeholder={t.deckNamePh} className="min-h-[44px] w-full rounded-xl border border-[#3a3a4c] bg-transparent px-3 text-sm outline-none" />
+              <p className="mt-2 text-sm text-[#b4b4c6]">{fmt(t.deckCount, { x: sel.length })} ・ {t.deckHint}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button onClick={() => autoDeck("group")} className="min-h-[40px] rounded-xl border border-[#3a3a4c] px-3 text-sm">{t.deckAutoGroup}</button>
+                <button onClick={() => autoDeck("lang")} className="min-h-[40px] rounded-xl border border-[#3a3a4c] px-3 text-sm">{t.deckAutoLang}</button>
+              </div>
+              <div className="mt-3 flex gap-2">
+                <button onClick={saveDeck} disabled={sel.length < 2} className="min-h-[44px] flex-1 rounded-xl bg-gradient-to-r from-cyan-glow to-pink-glow text-sm font-black text-ink disabled:opacity-40">{t.deckSave}</button>
+                <button onClick={() => { setEditing(false); setSel([]); }} className="min-h-[44px] rounded-xl border border-[#3a3a4c] px-4 text-sm">{t.deckCancel}</button>
+              </div>
+            </div>
+          ) : decks.length === 0 ? (
+            <p className="mt-2 text-sm text-[#9a9aae]">{t.deckEmpty}</p>
+          ) : (
+            <div className="mt-3 flex flex-col gap-3">
+              {decks.map((d) => (
+                <div key={d.id} className="rounded-xl border border-[#2a2a38] bg-[#10101a] p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="min-w-0 truncate text-sm font-bold">{d.name}</p>
+                    <span className="shrink-0 text-xs text-[#9a9aae]">{fmt(t.deckSize, { x: d.members.length })}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {d.members.map((id) => {
+                      const v = byId.get(id);
+                      return v?.thumbnail ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img key={id} src={v.thumbnail} alt={v.name} title={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-9 w-9 rounded-full object-cover" />
+                      ) : (
+                        <span key={id} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#26263a] px-1 text-center text-[8px] text-[#9a9aae]">{v?.name ?? "?"}</span>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-2 flex gap-2">
+                    <button onClick={() => shareDeck(d)} className="min-h-[38px] flex-1 rounded-lg border border-cyan-glow/50 bg-cyan-glow/10 text-sm font-bold">{t.deckShare}</button>
+                    <button onClick={() => removeDeck(d.id)} className="min-h-[38px] rounded-lg border border-[#3a3a4c] px-3 text-sm text-[#9a9aae]">{t.deckDelete}</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       <input
         value={q}
@@ -150,30 +242,45 @@ export default function CollectionPage() {
       )}
 
       <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
-        {rows.slice(0, limit).map(({ v, c }) => (
-          <Link
-            key={v.id}
-            href={`/?id=${v.id}`}
-            className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]"
-          >
-            <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
-              {v.thumbnail ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />
-              ) : (
-                <span className="px-2 text-center text-[10px] text-[#5a5a6e]">{v.name}</span>
+        {rows.slice(0, limit).map(({ v, c }) => {
+          const selIdx = editing ? sel.indexOf(v.id) : -1;
+          const inner = (
+            <>
+              <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
+                {v.thumbnail ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={v.thumbnail} alt={v.name} referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="px-2 text-center text-[10px] text-[#5a5a6e]">{v.name}</span>
+                )}
+              </div>
+              <div className="p-2">
+                <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
+                <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
+                <p className="truncate text-[10px] text-[#9a9aae]">
+                  {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
+                  {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
+                </p>
+              </div>
+            </>
+          );
+          return editing ? (
+            <button
+              key={v.id}
+              onClick={() => toggleSel(v.id)}
+              className={`relative overflow-hidden rounded-2xl border bg-[#10101a] text-left ${selIdx >= 0 ? "border-cyan-glow ring-2 ring-cyan-glow" : "border-[#2a2a38]"}`}
+            >
+              {inner}
+              {selIdx >= 0 && (
+                <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-cyan-glow text-xs font-black text-ink">{selIdx + 1}</span>
               )}
-            </div>
-            <div className="p-2">
-              <p className="line-clamp-2 break-words text-xs font-bold leading-tight">{v.name}</p>
-              <p className="mt-1 truncate text-[10px] text-[#9a9aae]">{groupLabel(v.group, lang)}{v.platform ? ` ・ ${platformLabel(v.platform)}` : ""}</p>
-              <p className="truncate text-[10px] text-[#9a9aae]">
-                {v.language?.length ? v.language.map((l) => langName(l, lang)).join(" / ") : t.langUnknown}
-                {v.subscriberCount != null ? ` / ${v.subscriberCount.toLocaleString(lang)}` : ""}
-              </p>
-            </div>
-          </Link>
-        ))}
+            </button>
+          ) : (
+            <Link key={v.id} href={`/?id=${v.id}`} className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
+              {inner}
+            </Link>
+          );
+        })}
       </div>
 
       {rows.length > limit && (
