@@ -2015,5 +2015,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T20:54:59.773Z"
+ },
+ {
+  "id": "tw:namekokokumin",
+  "platform": "twitch",
+  "name": "雨守なめこ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/75c17a45-1e7a-4078-a194-181a68b5611d-profile_image-300x300.png",
+  "subscriberCount": 405,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T20:55:44.126Z"
  }
 ]
