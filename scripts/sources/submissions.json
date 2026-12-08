@@ -1155,5 +1155,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T12:33:53.135Z"
+ },
+ {
+  "id": "tw:osashimi_games",
+  "platform": "twitch",
+  "name": "小沙シミ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4a47319c-a11e-44a8-9f61-46ae2ce76a4f-profile_image-300x300.png",
+  "subscriberCount": 452,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T12:36:33.200Z"
  }
 ]
