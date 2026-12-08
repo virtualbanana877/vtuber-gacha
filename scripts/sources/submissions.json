@@ -1305,5 +1305,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T13:13:34.291Z"
+ },
+ {
+  "id": "tw:o103_10ki",
+  "platform": "twitch",
+  "name": "おとみとき",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7e2c095b-4e3c-441d-999b-49d39647aeb5-profile_image-300x300.png",
+  "subscriberCount": 137,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T13:13:54.949Z"
  }
 ]
