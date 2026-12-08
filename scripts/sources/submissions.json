@@ -2039,5 +2039,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T22:25:03.209Z"
+ },
+ {
+  "id": "tw:nekomiyamiruto",
+  "platform": "twitch",
+  "name": "猫宮寺みると",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/84af5115-b376-47c0-adab-0a0e79289ed1-profile_image-300x300.png",
+  "subscriberCount": 40,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T22:45:22.547Z"
  }
 ]
