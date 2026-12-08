@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:09:28.797Z",
+ "updatedAt": "2026-12-08T12:11:03.400Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -33483,6 +33483,60 @@
    "followers": 55577,
    "lang": "ja",
    "checkedAt": "2026-12-08T12:09:28.792Z"
+  },
+  "monenemone": {
+   "login": "monenemone",
+   "twitchId": "470859703",
+   "name": "もねらっち",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ce4984b4-fc19-457b-a002-76e777158bff-profile_image-300x300.jpeg",
+   "followers": 496,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:11:02.975Z"
+  },
+  "notlaymeevt": {
+   "login": "notlaymeevt",
+   "twitchId": "960611074",
+   "name": "NotLaymeeVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6e863184-cd24-4b4e-a06d-99bc2d067276-profile_image-300x300.png",
+   "followers": 2803,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:11:03.149Z"
+  },
+  "yufang_13moontroupe": {
+   "login": "yufang_13moontroupe",
+   "twitchId": "871836804",
+   "name": "月下香幽芳",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/70b96a05-84f6-4feb-ad69-464d8c083d8d-profile_image-300x300.png",
+   "followers": 4676,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:11:03.208Z"
+  },
+  "dangdang2126": {
+   "login": "dangdang2126",
+   "twitchId": "1455809312",
+   "name": "當當26",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c1ec12a8-398c-4a3b-8826-c8321c7b3b0d-profile_image-300x300.png",
+   "followers": 1762,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:11:03.273Z"
+  },
+  "sa__ka__na": {
+   "login": "sa__ka__na",
+   "twitchId": "423827823",
+   "name": "さばみそに_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/11a3dc5e-9add-47af-b936-f530e537a1eb-profile_image-300x300.png",
+   "followers": 12934,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:11:03.332Z"
+  },
+  "narusenoa_ch": {
+   "login": "narusenoa_ch",
+   "twitchId": "563164003",
+   "name": "_成瀬ノア_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a26e57c3-06bb-4877-90bf-962e96b5e360-profile_image-300x300.png",
+   "followers": 1493,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:11:03.396Z"
   }
  },
  "rejected": [
