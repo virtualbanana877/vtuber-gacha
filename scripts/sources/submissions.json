@@ -1955,5 +1955,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T20:13:04.919Z"
+ },
+ {
+  "id": "tw:shokupanda_25",
+  "platform": "twitch",
+  "name": "食パンダ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fb7f0f24-4b0b-4f1f-b485-6516946e163f-profile_image-300x300.png",
+  "subscriberCount": 540,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T20:16:34.226Z"
  }
 ]
