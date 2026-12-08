@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:25:38.073Z",
+ "updatedAt": "2026-12-08T10:30:09.419Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32101,6 +32101,51 @@
    "followers": 3554,
    "lang": "ru",
    "checkedAt": "2026-12-08T10:25:38.069Z"
+  },
+  "lupinus_xxx": {
+   "login": "lupinus_xxx",
+   "twitchId": "418090400",
+   "name": "紫月るぴ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8d679b1c-6f08-4537-bf24-8fb0c7da9bf4-profile_image-300x300.png",
+   "followers": 1335,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:30:09.094Z"
+  },
+  "eclairishy": {
+   "login": "eclairishy",
+   "twitchId": "234862172",
+   "name": "Eclairishy",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/91ff19c8-44d4-437f-ad05-f5374e7518d5-profile_image-300x300.png",
+   "followers": 1042,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:30:09.198Z"
+  },
+  "realrodsky": {
+   "login": "realrodsky",
+   "twitchId": "133457533",
+   "name": "RealRODSKY",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d0bee2c0-6189-478a-97ed-c9106e62360c-profile_image-300x300.png",
+   "followers": 1794,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T10:30:09.269Z"
+  },
+  "talutahsplayground": {
+   "login": "talutahsplayground",
+   "twitchId": "59374507",
+   "name": "TalutahsPlayground",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/041da4a3-32b3-474b-b780-130b9d529193-profile_image-300x300.jpeg",
+   "followers": 1214,
+   "lang": "de",
+   "checkedAt": "2026-12-08T10:30:09.343Z"
+  },
+  "maygii": {
+   "login": "maygii",
+   "twitchId": "142376643",
+   "name": "Maygii",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/decfb023-78fa-40bc-baad-8b820543c909-profile_image-300x300.png",
+   "followers": 14945,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:30:09.414Z"
   }
  },
  "rejected": [
