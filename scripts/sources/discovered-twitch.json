@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T10:12:59.210Z",
+ "updatedAt": "2026-12-08T10:15:32.140Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -31786,6 +31786,78 @@
    "followers": 1075,
    "lang": "fi",
    "checkedAt": "2026-12-08T10:12:59.207Z"
+  },
+  "maakurika": {
+   "login": "maakurika",
+   "twitchId": "182149444",
+   "name": "maakurika",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/638191ac-ab68-44cc-afcd-c5df6b7f4813-profile_image-300x300.png",
+   "followers": 11631,
+   "lang": "de",
+   "checkedAt": "2026-12-08T10:15:31.630Z"
+  },
+  "stinkyypossum": {
+   "login": "stinkyypossum",
+   "twitchId": "807174678",
+   "name": "Stinkyypossum",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2127201e-e089-42f5-9aed-2c6eb36a5159-profile_image-300x300.png",
+   "followers": 554,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:15:31.705Z"
+  },
+  "ramiii": {
+   "login": "ramiii",
+   "twitchId": "121351315",
+   "name": "瑞咪",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/73a3a05e-70d4-4306-80bb-6ba78fddcb17-profile_image-300x300.png",
+   "followers": 42930,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T10:15:31.777Z"
+  },
+  "aankoxo": {
+   "login": "aankoxo",
+   "twitchId": "719692334",
+   "name": "いろなしあんこ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ac719f3f-8f4c-4337-bf3b-8f39aedfb9cf-profile_image-300x300.png",
+   "followers": 605,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:15:31.848Z"
+  },
+  "hanahpanda": {
+   "login": "hanahpanda",
+   "twitchId": "147320014",
+   "name": "HanahPanda",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/337d3f95-36be-46dd-8f52-c9537b52e430-profile_image-300x300.png",
+   "followers": 4031,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:15:31.919Z"
+  },
+  "ari81726": {
+   "login": "ari81726",
+   "twitchId": "1267950446",
+   "name": "がんばる蟻",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f5ee2847-62d6-43dd-85ea-21e7b66ee6c0-profile_image-300x300.jpeg",
+   "followers": 594,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T10:15:31.990Z"
+  },
+  "celeisnoctil": {
+   "login": "celeisnoctil",
+   "twitchId": "187644548",
+   "name": "CeleisNoctil",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d46c0862-8751-4f03-a164-d1ec2dda3eeb-profile_image-300x300.jpeg",
+   "followers": 2937,
+   "lang": "en",
+   "checkedAt": "2026-12-08T10:15:32.062Z"
+  },
+  "toujipaisen": {
+   "login": "toujipaisen",
+   "twitchId": "173518581",
+   "name": "冬至先輩",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4d1a071d-05ab-44b8-ba98-e1137319c42d-profile_image-300x300.png",
+   "followers": 4537,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T10:15:32.136Z"
   }
  },
  "rejected": [
