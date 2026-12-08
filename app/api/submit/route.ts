@@ -49,6 +49,42 @@ const ghHeaders = (token: string) => ({
 
 type Submission = { id: string; [k: string]: unknown };
 
+const QUEUE_PATH = "scripts/sources/submission-queue.json";
+type Queued = { url: string; id?: string; handle?: string; at: string };
+
+// YouTube APIが枠切れなどで使えないときの受け皿。URLだけ予約として貯めておき、
+// 定期実行の中の process-queue.mjs が枠のある時に確認して submissions.json へ移す。
+async function queueSubmission(repo: string, token: string, branch: string, url: string, q: { id?: string; handle?: string }): Promise<boolean> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/${QUEUE_PATH}?ref=${branch}`, { headers: ghHeaders(token) });
+    let list: Queued[] = [];
+    let sha: string | undefined;
+    if (r.ok) {
+      const j = await r.json();
+      sha = j.sha as string | undefined;
+      const text = Buffer.from(String(j.content ?? ""), "base64").toString("utf-8");
+      const parsed: unknown = text.trim() ? JSON.parse(text) : [];
+      if (Array.isArray(parsed)) list = parsed as Queued[];
+    } else if (r.status !== 404) return false;
+    const key = (q.id ?? q.handle ?? url).toLowerCase();
+    if (list.some((x) => (x.id ?? x.handle ?? x.url).toLowerCase() === key)) return true; // 予約済みなら成功扱い
+    list.push({ url, ...(q.id ? { id: q.id } : { handle: q.handle }), at: new Date().toISOString() });
+    const put = await fetch(`https://api.github.com/repos/${repo}/contents/${QUEUE_PATH}`, {
+      method: "PUT",
+      headers: ghHeaders(token),
+      body: JSON.stringify({
+        message: `queue submission: ${q.id ?? q.handle ?? url}`,
+        content: Buffer.from(JSON.stringify(list, null, 1), "utf-8").toString("base64"),
+        branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    return put.ok;
+  } catch {
+    return false;
+  }
+}
+
 async function readSubmissions(repo: string, token: string, branch: string): Promise<{ list: Submission[]; sha: string | undefined }> {
   const r = await fetch(`https://api.github.com/repos/${repo}/contents/${SUBMISSIONS_PATH}?ref=${branch}`, { headers: ghHeaders(token) });
   if (r.status === 404) return { list: [], sha: undefined };
@@ -75,8 +111,15 @@ export async function POST(req: Request) {
   const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY;
   if (!YOUTUBE_API_KEY) return json({ code: "not_configured" }, 503);
 
+  let ch: Awaited<ReturnType<typeof fetchChannel>>;
   try {
-    const ch = await fetchChannel(q, YOUTUBE_API_KEY);
+    ch = await fetchChannel(q, YOUTUBE_API_KEY);
+  } catch {
+    // YouTube APIが使えない(枠切れなど)ときは、エラーにせず予約として受け付ける
+    const queued = await queueSubmission(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch, url, q);
+    return queued ? json({ code: "queued" }) : json({ code: "error" }, 500);
+  }
+  try {
     if (!ch) return json({ code: "invalid" }, 400);
     const title: string = ch.snippet?.title ?? "";
     const desc: string = ch.snippet?.description ?? "";

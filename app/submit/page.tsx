@@ -29,6 +29,10 @@ export default function SubmitPage() {
           setResult({ phase: "done", message: fmt(t.submitOk, { name }) });
           setUrl("");
           break;
+        case "queued":
+          setResult({ phase: "done", message: t.submitQueued });
+          setUrl("");
+          break;
         case "already":
           setResult({ phase: "done", message: fmt(t.submitAlready, { name }) });
           break;
