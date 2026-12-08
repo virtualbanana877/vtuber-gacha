@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:08:54.739Z",
+ "updatedAt": "2026-12-08T11:12:27.922Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32667,6 +32667,114 @@
    "followers": 404,
    "lang": "en",
    "checkedAt": "2026-12-08T11:08:54.733Z"
+  },
+  "lewnabun": {
+   "login": "lewnabun",
+   "twitchId": "505413205",
+   "name": "Lewnabun",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d8ff1d7e-aa32-40c6-8b62-ba2a9fbf20b6-profile_image-300x300.png",
+   "followers": 63387,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.006Z"
+  },
+  "spideyrock": {
+   "login": "spideyrock",
+   "twitchId": "274478001",
+   "name": "SpideyRock",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6a174874-2319-414b-aeb7-cd93ab53b148-profile_image-300x300.png",
+   "followers": 1420,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T11:12:27.152Z"
+  },
+  "layunara": {
+   "login": "layunara",
+   "twitchId": "421432806",
+   "name": "Layunara",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1430b4a9-d542-4ff1-929c-5ce0e329963e-profile_image-300x300.png",
+   "followers": 986,
+   "lang": "fr",
+   "checkedAt": "2026-12-08T11:12:27.228Z"
+  },
+  "xrasu_": {
+   "login": "xrasu_",
+   "twitchId": "106888918",
+   "name": "xrasu_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2c9780d7-2b01-49c5-8727-40945771f8ff-profile_image-300x300.png",
+   "followers": 1849,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.301Z"
+  },
+  "lunanomsvt": {
+   "login": "lunanomsvt",
+   "twitchId": "180545673",
+   "name": "LunaNomsVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/896abc0a-661d-4289-9111-eaf3aee8374d-profile_image-300x300.png",
+   "followers": 6587,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.375Z"
+  },
+  "xeokn": {
+   "login": "xeokn",
+   "twitchId": "21202346",
+   "name": "Xeokn",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1477cb22-1638-41cb-822d-f5b60f3eb2da-profile_image-300x300.png",
+   "followers": 2086,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.450Z"
+  },
+  "soarelilie": {
+   "login": "soarelilie",
+   "twitchId": "1415132773",
+   "name": "soarelilie",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2e270bbd-96f3-4d86-83b4-ce9885f20255-profile_image-300x300.png",
+   "followers": 2804,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.525Z"
+  },
+  "xaelamie": {
+   "login": "xaelamie",
+   "twitchId": "150663128",
+   "name": "Xaelamie",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cafcd292-c18e-4c51-9633-0740e4b4866a-profile_image-300x300.png",
+   "followers": 1607,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.598Z"
+  },
+  "asahina0515": {
+   "login": "asahina0515",
+   "twitchId": "668533939",
+   "name": "朝比奈0515",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5e7e96bc-881e-4558-92d4-dbc23f22c02c-profile_image-300x300.png",
+   "followers": 1534,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:12:27.672Z"
+  },
+  "mimoryvt": {
+   "login": "mimoryvt",
+   "twitchId": "1009709370",
+   "name": "MimoryVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c21d1a56-48d2-4ba5-bcb3-4ec9489bba95-profile_image-300x300.png",
+   "followers": 1933,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.748Z"
+  },
+  "cesilia_grace": {
+   "login": "cesilia_grace",
+   "twitchId": "462891276",
+   "name": "せしりあ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2fc53077-e0fd-495f-9e8a-f2b96eff92ca-profile_image-300x300.png",
+   "followers": 15801,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:12:27.822Z"
+  },
+  "lilysnowstorm": {
+   "login": "lilysnowstorm",
+   "twitchId": "1070381979",
+   "name": "lilysnowstorm",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/debd73b6-d756-4c48-a349-3e1562f9089b-profile_image-300x300.png",
+   "followers": 5883,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:12:27.918Z"
   }
  },
  "rejected": [
