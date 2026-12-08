@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T11:30:42.991Z",
+ "updatedAt": "2026-12-08T11:34:44.866Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -32964,6 +32964,51 @@
    "followers": 5186,
    "lang": "de",
    "checkedAt": "2026-12-08T11:30:42.986Z"
+  },
+  "raeyei": {
+   "login": "raeyei",
+   "twitchId": "134661043",
+   "name": "Raeyei",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6f6f1ca5-9b7a-42c2-868b-049b7a753ef0-profile_image-300x300.png",
+   "followers": 189207,
+   "lang": "en",
+   "checkedAt": "2026-12-08T11:34:44.513Z"
+  },
+  "canisvt0914": {
+   "login": "canisvt0914",
+   "twitchId": "717878100",
+   "name": "阿狗_卡尼斯",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4c380656-e78d-468b-aeb4-783c62c1ba17-profile_image-300x300.png",
+   "followers": 2770,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T11:34:44.636Z"
+  },
+  "bagelamazing": {
+   "login": "bagelamazing",
+   "twitchId": "1502882955",
+   "name": "一口貝果",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5a2da076-a8f0-4753-af48-2d0831be9a96-profile_image-300x300.png",
+   "followers": 219,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T11:34:44.712Z"
+  },
+  "hamachi1111": {
+   "login": "hamachi1111",
+   "twitchId": "684527578",
+   "name": "はまち_ちゃん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/cdeffe10-e01f-400e-9841-e73250d3d261-profile_image-300x300.png",
+   "followers": 1003,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T11:34:44.788Z"
+  },
+  "nino_rec": {
+   "login": "nino_rec",
+   "twitchId": "869575544",
+   "name": "NiNO_Rec",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/49b64ee0-8b98-4764-9feb-fa4239679d5f-profile_image-300x300.png",
+   "followers": 762,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T11:34:44.862Z"
   }
  },
  "rejected": [
