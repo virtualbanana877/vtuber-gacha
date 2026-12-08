@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T12:04:10.352Z",
+ "updatedAt": "2026-12-08T12:07:15.036Z",
  "version": 2,
  "accepted": {
   "vtuber_inugamirin": {
@@ -33384,6 +33384,78 @@
    "followers": 2443,
    "lang": "en",
    "checkedAt": "2026-12-08T12:04:10.348Z"
+  },
+  "kotoha_hkll": {
+   "login": "kotoha_hkll",
+   "twitchId": "801470729",
+   "name": "kotoha_hkll",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8c7a3935-28e6-4a8f-8f0a-e886d7413547-profile_image-300x300.png",
+   "followers": 19208,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:07:14.813Z"
+  },
+  "masapi_yayoutube": {
+   "login": "masapi_yayoutube",
+   "twitchId": "836566238",
+   "name": "まさぴーや",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6294607f-878d-4c65-bdf2-c88ea78f4c50-profile_image-300x300.png",
+   "followers": 186,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:07:14.846Z"
+  },
+  "ttspoon": {
+   "login": "ttspoon",
+   "twitchId": "70157232",
+   "name": "踢踢ㅇㅅㅇ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ba123c3c-0603-473d-a3ab-00c88eee1de1-profile_image-300x300.png",
+   "followers": 3836,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:07:14.874Z"
+  },
+  "severinasoda": {
+   "login": "severinasoda",
+   "twitchId": "784283243",
+   "name": "SeverinaSoda",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7404ace2-2836-4165-9fca-cccbd1d5269f-profile_image-300x300.png",
+   "followers": 33819,
+   "lang": "ru",
+   "checkedAt": "2026-12-08T12:07:14.906Z"
+  },
+  "odinravenseye": {
+   "login": "odinravenseye",
+   "twitchId": "1376843751",
+   "name": "OdinRavenseye",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6b21f75e-3ec1-430b-9bd7-ed07d76be110-profile_image-300x300.png",
+   "followers": 4066,
+   "lang": "en",
+   "checkedAt": "2026-12-08T12:07:14.935Z"
+  },
+  "natural_noco": {
+   "login": "natural_noco",
+   "twitchId": "1013274961",
+   "name": "むてきのなち",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b83f984c-e9e6-4394-b88c-c420fd49fedb-profile_image-300x300.png",
+   "followers": 2031,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:07:14.966Z"
+  },
+  "xi_ba_yang": {
+   "login": "xi_ba_yang",
+   "twitchId": "1465470012",
+   "name": "沫妃雪",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b8d3c903-7fcb-49dc-8d4d-4ccf9770c94d-profile_image-300x300.png",
+   "followers": 461,
+   "lang": "zh",
+   "checkedAt": "2026-12-08T12:07:14.997Z"
+  },
+  "honemaro_vt": {
+   "login": "honemaro_vt",
+   "twitchId": "731071057",
+   "name": "しゃれこうべホネまろ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/763b83a8-ff75-46ed-8be5-96303bd0098e-profile_image-300x300.png",
+   "followers": 1053,
+   "lang": "ja",
+   "checkedAt": "2026-12-08T12:07:15.031Z"
   }
  },
  "rejected": [
