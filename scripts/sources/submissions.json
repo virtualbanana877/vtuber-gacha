@@ -2051,5 +2051,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-08T22:45:22.547Z"
+ },
+ {
+  "id": "tw:karuru1114",
+  "platform": "twitch",
+  "name": "氷月かる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/29475321-e4d1-4e7d-a354-2685780b3f3e-profile_image-300x300.png",
+  "subscriberCount": 280,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T22:53:24.823Z"
  }
 ]
