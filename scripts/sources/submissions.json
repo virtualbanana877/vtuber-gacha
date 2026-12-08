@@ -1577,5 +1577,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-08T14:29:08.232Z"
+ },
+ {
+  "id": "tw:utsumi1101",
+  "platform": "twitch",
+  "name": "うつみ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8010aa34-8f8b-4cc2-b4b5-cc47f20137f9-profile_image-300x300.png",
+  "subscriberCount": 823,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-08T14:37:17.308Z"
  }
 ]
