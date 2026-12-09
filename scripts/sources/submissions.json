@@ -2207,5 +2207,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T05:30:50.764Z"
+ },
+ {
+  "id": "tw:yume__mudu02",
+  "platform": "twitch",
+  "name": "ゆめなかむづき",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2a631217-a485-450c-80b8-5b8e2e3b379f-profile_image-300x300.png",
+  "subscriberCount": 30,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T05:32:28.547Z"
  }
 ]
