@@ -4241,5 +4241,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T10:55:51.131Z"
+ },
+ {
+  "id": "tw:nemu_ovo",
+  "platform": "twitch",
+  "name": "桔梗ねむ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d5e122c9-2f81-4598-b5ea-9e05b5b77c4d-profile_image-300x300.png",
+  "subscriberCount": 631,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T10:56:42.018Z"
  }
 ]
