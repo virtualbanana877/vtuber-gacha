@@ -9,6 +9,12 @@ module.exports = {
         source: "/data/:file",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       },
+      {
+        // 共有用画像とfaviconは中身がほぼ変わらないので、長くキャッシュして再取得のリクエスト自体を減らす。
+        // (2026-12-10: Edge Requests超過でサイトが停止した対策)
+        source: "/:file(og-default.png|og-base.png|favicon.ico)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
+      },
     ];
   },
 };
