@@ -5910,5 +5910,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T11:59:05.754Z"
+ },
+ {
+  "id": "tw:mimori_rita",
+  "platform": "twitch",
+  "name": "澪守りた",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bfb6de8f-dc16-4391-b59a-9a10547d4fc2-profile_image-300x300.png",
+  "subscriberCount": 170,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T11:59:25.386Z"
  }
 ]
