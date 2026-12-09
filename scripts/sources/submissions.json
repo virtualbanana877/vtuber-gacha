@@ -6193,5 +6193,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T13:22:17.358Z"
+ },
+ {
+  "id": "tw:cafealisa",
+  "platform": "twitch",
+  "name": "CafeAlisa",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b1b7e14c-75b1-41dc-a583-a9162a8b338a-profile_image-300x300.png",
+  "subscriberCount": 5316,
+  "language": [
+   "en"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T13:33:23.440Z"
  }
 ]
