@@ -2159,5 +2159,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T03:25:46.050Z"
+ },
+ {
+  "id": "tw:sahaginvtuber",
+  "platform": "twitch",
+  "name": "サハギン",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1f2dbde1-0382-4616-97cd-f855b3fd7d38-profile_image-300x300.png",
+  "subscriberCount": 176,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T03:56:01.298Z"
  }
 ]
