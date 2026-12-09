@@ -2135,5 +2135,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T02:58:11.457Z"
+ },
+ {
+  "id": "tw:bellxkuro",
+  "platform": "twitch",
+  "name": "鈴村べる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/52d50635-7afa-42ed-afdf-56bffd65430f-profile_image-300x300.png",
+  "subscriberCount": 199,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T03:21:11.750Z"
  }
 ]
