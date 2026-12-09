@@ -2515,5 +2515,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T08:18:39.170Z"
+ },
+ {
+  "id": "UC7TYrefHaDQff47RJC_hxDA",
+  "name": "ウマっとTV",
+  "thumbnail": "https://yt3.ggpht.com/YPprcyTgcfSmo6JU_O5CCzTlRV8toYmbGjSdiVzZVj-1QLluQeoxM0T3tdgi-HeMJzfMlwcisg=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 214,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-09T08:19:05.020Z"
  }
 ]
