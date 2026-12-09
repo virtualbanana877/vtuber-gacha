@@ -2231,5 +2231,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T05:55:17.735Z"
+ },
+ {
+  "id": "tw:enjoy_isi",
+  "platform": "twitch",
+  "name": "いし14",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/fa0af0b5-ee27-4434-89d9-242b135dec2c-profile_image-300x300.png",
+  "subscriberCount": 3130,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T05:58:26.234Z"
  }
 ]
