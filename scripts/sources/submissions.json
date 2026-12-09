@@ -2362,5 +2362,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T07:43:07.185Z"
+ },
+ {
+  "id": "tw:hazuki_yuuvt",
+  "platform": "twitch",
+  "name": "葉月邑",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/628d7f63-e113-4a65-97cf-cac6b8e5ac18-profile_image-300x300.png",
+  "subscriberCount": 715,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T07:47:33.605Z"
  }
 ]
