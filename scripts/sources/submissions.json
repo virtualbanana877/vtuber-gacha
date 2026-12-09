@@ -2243,5 +2243,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T05:58:26.234Z"
+ },
+ {
+  "id": "tw:nnamaru",
+  "platform": "twitch",
+  "name": "鈴芽んなまる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/14ebfa5b-a873-4ee3-ba30-e141bb69e088-profile_image-300x300.png",
+  "subscriberCount": 251,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T06:12:23.282Z"
  }
 ]
