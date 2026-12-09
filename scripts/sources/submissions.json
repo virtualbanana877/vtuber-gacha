@@ -2171,5 +2171,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T03:56:01.298Z"
+ },
+ {
+  "id": "tw:naaachi_0621",
+  "platform": "twitch",
+  "name": "葵なち",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1837208b-083d-40c6-af0b-d42fbd26b3c1-profile_image-300x300.png",
+  "subscriberCount": 308,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T04:58:09.792Z"
  }
 ]
