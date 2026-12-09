@@ -2350,5 +2350,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T07:18:53.955Z"
+ },
+ {
+  "id": "tw:maizurubiki",
+  "platform": "twitch",
+  "name": "舞鶴びき",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/44ecf4e4-4ffc-4c42-b6e0-5939d87dc13a-profile_image-300x300.png",
+  "subscriberCount": 527,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T07:43:07.185Z"
  }
 ]
