@@ -2183,5 +2183,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T04:58:09.792Z"
+ },
+ {
+  "id": "tw:tadanoame",
+  "platform": "twitch",
+  "name": "ただのあめ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b0a6288c-ddbe-4360-aae1-fcbac9ad47ae-profile_image-300x300.png",
+  "subscriberCount": 273,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T05:25:10.148Z"
  }
 ]
