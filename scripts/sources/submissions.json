@@ -6040,5 +6040,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T12:33:38.568Z"
+ },
+ {
+  "id": "tw:yucha__019",
+  "platform": "twitch",
+  "name": "ゆめのるあ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2065ec0f-62a9-4e41-a0ef-d632885105bd-profile_image-300x300.png",
+  "subscriberCount": 43,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T12:33:58.721Z"
  }
 ]
