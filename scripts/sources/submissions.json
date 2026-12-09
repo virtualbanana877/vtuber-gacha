@@ -4461,5 +4461,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T11:32:28.107Z"
+ },
+ {
+  "id": "tw:d_baya",
+  "platform": "twitch",
+  "name": "バヤ_",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/76a6ca9f-89e2-4563-896e-20b422e4cd09-profile_image-300x300.png",
+  "subscriberCount": 239,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T11:32:50.945Z"
  }
 ]
