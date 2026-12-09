@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { inboxRepoOf, inboxListDir, inboxReadJson } from "@/lib/inbox";
 
 // /dev 画面から、削除依頼(scripts/sources/removal-requests.json)の状態を変える。
 // status: "rejected"=却下(保留の取り消し) / "done"=対応済みとして閉じる。
@@ -8,6 +9,39 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const REQ_PATH = "scripts/sources/removal-requests.json";
+const STATE_PATH = "scripts/sources/removal-state.json";
+type RemovalState = Record<string, { status?: string; file?: string }>;
+
+async function readState(repo: string, token: string, branch: string): Promise<{ state: RemovalState; sha: string | undefined }> {
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${STATE_PATH}?ref=${branch}`, { headers: ghHeaders(token), cache: "no-store" });
+  if (r.status === 404) return { state: {}, sha: undefined };
+  if (!r.ok) return { state: {}, sha: undefined };
+  const j = await r.json();
+  const text = Buffer.from(String(j.content ?? ""), "base64").toString("utf-8");
+  const parsed: unknown = text.trim() ? JSON.parse(text) : {};
+  return { state: parsed && typeof parsed === "object" ? (parsed as RemovalState) : {}, sha: j.sha as string | undefined };
+}
+
+// 本体ファイルの依頼 + 受信箱(r/)の依頼を、状態ファイルの上書き込みで1つの一覧にする
+async function mergedList(repo: string, token: string, branch: string): Promise<RemovalReq[]> {
+  let legacy: RemovalReq[] = [];
+  const gr = await fetch(`https://api.github.com/repos/${repo}/contents/${REQ_PATH}?ref=${branch}`, { headers: ghHeaders(token), cache: "no-store" });
+  if (gr.ok) {
+    const gj = await gr.json();
+    const text = Buffer.from(String(gj.content ?? ""), "base64").toString("utf-8");
+    const parsed: unknown = text.trim() ? JSON.parse(text) : [];
+    if (Array.isArray(parsed)) legacy = parsed as RemovalReq[];
+  }
+  const { state } = await readState(repo, token, branch);
+  const inbox = inboxRepoOf(repo);
+  const names = (await inboxListDir(token, inbox, "r")).slice(0, 200);
+  const inboxItems: RemovalReq[] = [];
+  for (const n of names) {
+    const r = await inboxReadJson<RemovalReq>(token, inbox, `r/${n}`);
+    if (r && r.id) inboxItems.push({ ...r, status: state[`${r.id}|${r.at}`]?.status ?? r.status });
+  }
+  return [...legacy, ...inboxItems];
+}
 const json = (body: Record<string, unknown>, status = 200) => NextResponse.json(body, { status });
 
 const ghHeaders = (token: string) => ({
@@ -24,13 +58,7 @@ export async function GET() {
   const branch = process.env.SUBMIT_BRANCH || "main";
   if (!GITHUB_REPO || !GITHUB_TOKEN_SUBMIT) return json({ code: "not_configured" }, 503);
   try {
-    const gr = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${REQ_PATH}?ref=${branch}`, { headers: ghHeaders(GITHUB_TOKEN_SUBMIT), cache: "no-store" });
-    if (gr.status === 404) return json({ code: "ok", list: [] });
-    if (!gr.ok) throw new Error(`GitHub API ${gr.status}`);
-    const gj = await gr.json();
-    const text = Buffer.from(String(gj.content ?? ""), "base64").toString("utf-8");
-    const parsed: unknown = text.trim() ? JSON.parse(text) : [];
-    return json({ code: "ok", list: Array.isArray(parsed) ? parsed : [] });
+    return json({ code: "ok", list: await mergedList(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch) });
   } catch (e) {
     console.error("dev-removals GET failed:", e);
     return json({ code: "error" }, 500);
@@ -65,7 +93,31 @@ export async function POST(req: Request) {
     const list: RemovalReq[] = Array.isArray(parsed) ? (parsed as RemovalReq[]) : [];
 
     const target = list.find((r) => r.id === id && r.at === at);
-    if (!target) return json({ code: "not_found" }, 404);
+    if (!target) {
+      // 本体ファイルに無い=受信箱の依頼。その状態は本体の状態ファイルに記録して閉じる
+      const inbox = inboxRepoOf(GITHUB_REPO);
+      const names = (await inboxListDir(GITHUB_TOKEN_SUBMIT, inbox, "r")).slice(0, 200);
+      let file: string | undefined;
+      for (const n of names) {
+        const r = await inboxReadJson<RemovalReq>(GITHUB_TOKEN_SUBMIT, inbox, `r/${n}`);
+        if (r && r.id === id && r.at === at) { file = n; break; }
+      }
+      if (!file) return json({ code: "not_found" }, 404);
+      const { state, sha: stateSha } = await readState(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch);
+      state[`${id}|${at}`] = { status, file };
+      const sput = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${STATE_PATH}`, {
+        method: "PUT",
+        headers: ghHeaders(GITHUB_TOKEN_SUBMIT),
+        body: JSON.stringify({
+          message: `dev: removal request ${status}: ${id} (inbox)`,
+          content: Buffer.from(JSON.stringify(state, null, 1), "utf-8").toString("base64"),
+          branch,
+          ...(stateSha ? { sha: stateSha } : {}),
+        }),
+      });
+      if (!sput.ok) throw new Error(`GitHub API ${sput.status}`);
+      return json({ code: "ok" });
+    }
     target.status = status;
 
     const put = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${REQ_PATH}`, {

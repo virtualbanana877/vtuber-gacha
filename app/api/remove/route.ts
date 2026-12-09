@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { inboxRepoOf, inboxCreateFile, inboxListDir, inboxReadJson, safeName } from "@/lib/inbox";
 
 // 掲載の削除依頼を受け付ける。チャンネルが実在し、サイトに掲載されていることを確認してから、
 // GitHubリポジトリの scripts/sources/removal-requests.json に「保留中」として追記する。
@@ -98,7 +99,7 @@ export async function POST(req: Request) {
     const { list, sha } = await readRequests(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch);
     if (list.some((v) => v.id === id && v.status === "pending")) return json({ code: "already_requested", name });
 
-    list.push({
+    const entry = {
       id,
       name,
       url: url.slice(0, 500),
@@ -106,8 +107,25 @@ export async function POST(req: Request) {
       contact: contact.trim() || undefined,
       at: new Date().toISOString(),
       status: "pending",
-    });
+    };
 
+    // 置き場は受信箱の r/(本体にコミットを作らないため)。同じ人への保留中の依頼が受信箱にあれば重複扱い。
+    // /dev で閉じられた分は本体の removal-state.json に記録されるので、そちらも見て状態を確定する。
+    const inbox = inboxRepoOf(GITHUB_REPO);
+    const state = await inboxReadJson<Record<string, { status?: string }>>(GITHUB_TOKEN_SUBMIT, GITHUB_REPO, "scripts/sources/removal-state.json") ?? {};
+    const prefix = `${safeName(id)}-`;
+    const names = (await inboxListDir(GITHUB_TOKEN_SUBMIT, inbox, "r")).filter((n) => n.startsWith(prefix));
+    for (const n of names) {
+      const r = await inboxReadJson<RemovalRequest>(GITHUB_TOKEN_SUBMIT, inbox, `r/${n}`);
+      if (!r || r.id !== id) continue;
+      const st = state[`${r.id}|${r.at}`]?.status ?? r.status;
+      if (st === "pending") return json({ code: "already_requested", name });
+    }
+    const inc = await inboxCreateFile(GITHUB_TOKEN_SUBMIT, inbox, `r/${prefix}${Date.now()}.json`, entry, `removal request: ${name}`);
+    if (inc === "created" || inc === "exists") return json({ code: "ok", name });
+
+    // 受信箱が使えない時だけ、従来どおり本体ファイルへ
+    list.push(entry);
     const put = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${REQUESTS_PATH}`, {
       method: "PUT",
       headers: ghHeaders(GITHUB_TOKEN_SUBMIT),

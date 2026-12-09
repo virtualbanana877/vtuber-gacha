@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { inboxRepoOf, inboxCreateFile, inboxFileExists, safeName } from "@/lib/inbox";
 
 // 投稿されたYouTubeチャンネルを検証して、GitHubリポジトリの scripts/sources/submissions.json に追加する。
 // 追加された分は、次回のデータ統合(GitHub Actions の update-data、または手元の npm run data)で vtubers.json に入り、サイトに反映される。
@@ -115,7 +116,14 @@ export async function POST(req: Request) {
   try {
     ch = await fetchChannel(q, YOUTUBE_API_KEY);
   } catch {
-    // YouTube APIが使えない(枠切れなど)ときは、エラーにせず予約として受け付ける
+    // YouTube APIが使えない(枠切れなど)ときは、エラーにせず予約として受け付ける。
+    // 置き場は受信箱の q/。使えない時だけ従来の本体ファイルへ。
+    const inbox = inboxRepoOf(GITHUB_REPO);
+    const key = safeName(q.id ?? q.handle ?? url);
+    const inc = await inboxCreateFile(GITHUB_TOKEN_SUBMIT, inbox, `q/${key}.json`,
+      { url, ...(q.id ? { id: q.id } : { handle: q.handle }), at: new Date().toISOString() },
+      `queue submission: ${q.id ?? q.handle ?? url}`);
+    if (inc === "created" || inc === "exists") return json({ code: "queued" });
     const queued = await queueSubmission(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch, url, q);
     return queued ? json({ code: "queued" }) : json({ code: "error" }, 500);
   }
@@ -148,7 +156,7 @@ export async function POST(req: Request) {
       if (/[\u4e00-\u9fff]/.test(t)) return "cn";
       return "en";
     };
-    list.push({
+    const entry = {
       id,
       name: title,
       thumbnail: (thumbs?.high ?? thumbs?.medium ?? thumbs?.default)?.url,
@@ -157,8 +165,18 @@ export async function POST(req: Request) {
       country: ch.snippet?.country || undefined,
       isActive: true,
       submittedAt: new Date().toISOString(),
-    });
+    };
 
+    // 置き場は受信箱リポジトリ(本体にコミットを作らないため)。受信箱が使えない時だけ従来どおり本体へ書く
+    const inbox = inboxRepoOf(GITHUB_REPO);
+    if (await inboxFileExists(GITHUB_TOKEN_SUBMIT, inbox, `s/${safeName(id)}.json`)) {
+      return json({ code: "already", name: title });
+    }
+    const inc = await inboxCreateFile(GITHUB_TOKEN_SUBMIT, inbox, `s/${safeName(id)}.json`, entry, `add submission: ${title}`);
+    if (inc === "created") return json({ code: "ok", name: title, triggered: false });
+    if (inc === "exists") return json({ code: "already", name: title });
+
+    list.push(entry);
     const put = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${SUBMISSIONS_PATH}`, {
       method: "PUT",
       headers: ghHeaders(GITHUB_TOKEN_SUBMIT),
@@ -227,7 +245,7 @@ async function handleTwitch(login: string, branch: string) {
 
     const LANGMAP: Record<string, string> = { ja: "jp", ko: "kr", zh: "cn" };
     const bl = info?.broadcaster_language as string | undefined;
-    list.push({
+    const entry = {
       id,
       platform: "twitch",
       name,
@@ -236,8 +254,18 @@ async function handleTwitch(login: string, branch: string) {
       language: bl ? [LANGMAP[bl] ?? bl] : undefined,
       isActive: true,
       submittedAt: new Date().toISOString(),
-    });
+    };
 
+    // YouTube側と同じく、置き場は受信箱。使えない時だけ従来どおり本体へ
+    const inbox = inboxRepoOf(GITHUB_REPO);
+    if (await inboxFileExists(GITHUB_TOKEN_SUBMIT, inbox, `s/${safeName(id)}.json`)) {
+      return json({ code: "already", name });
+    }
+    const inc = await inboxCreateFile(GITHUB_TOKEN_SUBMIT, inbox, `s/${safeName(id)}.json`, entry, `add submission: ${name} (Twitch)`);
+    if (inc === "created") return json({ code: "ok", name, triggered: false });
+    if (inc === "exists") return json({ code: "already", name });
+
+    list.push(entry);
     const put = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${SUBMISSIONS_PATH}`, {
       method: "PUT",
       headers: ghHeaders(GITHUB_TOKEN_SUBMIT),
