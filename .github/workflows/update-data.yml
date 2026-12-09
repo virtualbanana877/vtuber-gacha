@@ -3,8 +3,10 @@ name: update-data
 on:
   schedule:
     - cron: "0 21 * * *" # 毎日、日本時間の朝6時00分(UTCでは前日21時)
-    - cron: "0 12 * * *" # 毎日、日本時間の夜21時00分(UTCでは12時)
+    - cron: "0 1 * * *" # 毎日、日本時間の朝10時00分(UTCでは1時)
     - cron: "0 5 * * *" # 毎日、日本時間の昼14時00分(UTCでは5時)。アメリカの夜の配信帯に当たるため、Twitchのタグ巡回で別の顔ぶれを拾う回
+    - cron: "0 9 * * *" # 毎日、日本時間の夕方18時00分(UTCでは9時)。YouTube APIの枠が17時(日本時間)にリセットされた直後の回で、予約の消化を優先する
+    - cron: "0 12 * * *" # 毎日、日本時間の夜21時00分(UTCでは12時)
   workflow_dispatch: {} # GitHubの Actions 画面から手動でも実行できる
 
 permissions:
@@ -13,7 +15,8 @@ permissions:
 concurrency:
   group: update-data
   cancel-in-progress: false
-  queue: max
+  # queue: max は付けない。同時に待てるのは1件までで、余分な起動は捨てられる。
+  # 待っている実行は開始時点の最新データを読み直すので、申請が漏れることはない
 
 jobs:
   update:
@@ -24,6 +27,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      # 予約の確認は枠の消費が小さいので、探索より先に回す(探索が枠を食い切ると予約が永遠に流れないため)
+      - name: 予約中の申請を確認する
+        continue-on-error: true # 失敗しても、データ統合は続ける
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/process-queue.mjs
 
       - name: 候補を探す (YouTube API)
         continue-on-error: true # 失敗しても、次のデータ統合は続ける
@@ -49,11 +59,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data scripts/sources
           git diff --cached --quiet || git commit -m "chore: データ更新 $(date -u +%F)"
-          # 実行中に /submit からの自動コミットなどが先に入ると push が弾かれるので、取り直してから push する(最大3回)
-          for i in 1 2 3; do
-            if ! git pull --rebase origin main; then git rebase --abort || true; echo "リモートの取り込みで競合しました。次の定期実行で再試行されます"; exit 1; fi
+          # 実行中に /submit からの自動コミットなどが先に入っても落ちないよう、最新の main の上に載せ直してから push する。
+          # 生成物は毎回丸ごと作り直すので、競合したら自分側(-X theirs)を優先して自動で解く(最大5回)
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; echo "rebase に失敗しました。取り直して再試行します ($i/5)"; sleep 5; continue; fi
             if git push; then exit 0; fi
-            echo "push が競合しました。取り直して再試行します ($i/3)"
+            echo "push が競合しました。取り直して再試行します ($i/5)"
             sleep 5
           done
           echo "push に失敗しました"
