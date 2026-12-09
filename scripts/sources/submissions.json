@@ -3351,5 +3351,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T09:46:36.424Z"
+ },
+ {
+  "id": "tw:amgs_shionch",
+  "platform": "twitch",
+  "name": "天ヶ瀬紫苑",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ce4bc488-3acf-48ff-a140-78d3cca3ae47-profile_image-300x300.png",
+  "subscriberCount": 458,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T09:47:31.937Z"
  }
 ]
