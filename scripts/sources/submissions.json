@@ -2123,5 +2123,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T01:44:59.086Z"
+ },
+ {
+  "id": "tw:nekomachimell",
+  "platform": "twitch",
+  "name": "猫町めるる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/030540d4-02bf-42fc-951e-30b72c2b74c3-profile_image-300x300.png",
+  "subscriberCount": 1775,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T02:58:11.457Z"
  }
 ]
