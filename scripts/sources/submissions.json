@@ -4390,5 +4390,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T11:28:13.040Z"
+ },
+ {
+  "id": "tw:wato_desu",
+  "platform": "twitch",
+  "name": "ワトです",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c097aff4-57f8-4f87-8e9e-32e989ce6e96-profile_image-300x300.jpeg",
+  "subscriberCount": 1327,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T11:28:16.229Z"
  }
 ]
