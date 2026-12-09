@@ -4183,5 +4183,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T10:40:52.987Z"
+ },
+ {
+  "id": "tw:cyurei_23",
+  "platform": "twitch",
+  "name": "憂井悠",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b675e434-1c83-4547-94cc-b8da0570d944-profile_image-300x300.png",
+  "subscriberCount": 260,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T10:42:52.441Z"
  }
 ]
