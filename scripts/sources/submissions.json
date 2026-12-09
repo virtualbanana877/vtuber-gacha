@@ -3048,5 +3048,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T08:55:20.023Z"
+ },
+ {
+  "id": "tw:popotaan",
+  "platform": "twitch",
+  "name": "ぽぽたん_",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b56afabd-7f75-4476-bdbd-a359c2ade54a-profile_image-300x300.png",
+  "subscriberCount": 338,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T08:56:33.646Z"
  }
 ]
