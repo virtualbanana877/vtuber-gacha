@@ -2326,5 +2326,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T07:07:30.180Z"
+ },
+ {
+  "id": "tw:tori_kotoriasobi0401",
+  "platform": "twitch",
+  "name": "人間になりたい小鳥遊",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/85316bb9-d070-41b1-83d2-62b26c5d9626-profile_image-300x300.png",
+  "subscriberCount": 106,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T07:16:31.986Z"
  }
 ]
