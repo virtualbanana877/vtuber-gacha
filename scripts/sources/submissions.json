@@ -2302,5 +2302,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T06:32:53.277Z"
+ },
+ {
+  "id": "tw:kurehaa0908",
+  "platform": "twitch",
+  "name": "kurehaa0908",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4f469e4f-97bc-4a99-9a61-aab71ac69cf7-profile_image-300x300.png",
+  "subscriberCount": 39,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T07:06:37.865Z"
  }
 ]
