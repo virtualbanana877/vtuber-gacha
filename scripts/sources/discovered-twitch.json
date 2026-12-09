@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T23:45:33.802Z",
+ "updatedAt": "2026-12-09T23:48:54.684Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -47025,6 +47025,67 @@
    "followers": 468,
    "lang": "fr",
    "checkedAt": "2026-12-09T23:45:33.796Z"
+  },
+  "momo": {
+   "login": "momo",
+   "twitchId": "38852102",
+   "name": "Momo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b7b90aef-f93a-4bb1-bbb3-e7c7cb67fc4f-profile_image-300x300.png",
+   "followers": 271255,
+   "lang": "en",
+   "checkedAt": "2026-12-09T23:48:54.319Z"
+  },
+  "starlightx8": {
+   "login": "starlightx8",
+   "twitchId": "1046738812",
+   "name": "StarlightX8",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a5d46159-ab60-4c8b-9e69-c5f205144986-profile_image-300x300.png",
+   "followers": 1336,
+   "lang": "en",
+   "checkedAt": "2026-12-09T23:48:54.394Z"
+  },
+  "lalynhafleur": {
+   "login": "lalynhafleur",
+   "twitchId": "1524509420",
+   "name": "lalynhafleur",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/10f607d9-a037-4c3d-9662-f233f520890a-profile_image-300x300.png",
+   "followers": 630,
+   "lang": "pt",
+   "checkedAt": "2026-12-09T23:48:54.439Z"
+  },
+  "wanderinglillia": {
+   "login": "wanderinglillia",
+   "twitchId": "237826736",
+   "name": "WanderingLillia",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f24aeb4e-752d-4798-9020-b10c8aa358c3-profile_image-300x300.png",
+   "followers": 1721,
+   "lang": "en",
+   "checkedAt": "2026-12-09T23:48:54.487Z"
+  },
+  "aohelll": {
+   "login": "aohelll",
+   "twitchId": "178050718",
+   "name": "AOHeLLL",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d6c37ea3-5576-4484-ae94-370e065ee89e-profile_image-300x300.png",
+   "followers": 4114,
+   "lang": "en",
+   "checkedAt": "2026-12-09T23:48:54.533Z"
+  },
+  "ainashio_gch": {
+   "login": "ainashio_gch",
+   "twitchId": "1157061605",
+   "name": "藍稲シオ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/086905a9-10f6-4e61-b552-e8e2486cf89d-profile_image-300x300.png",
+   "followers": 356,
+   "checkedAt": "2026-12-09T23:48:54.634Z"
+  },
+  "yuyu_ykm": {
+   "login": "yuyu_ykm",
+   "twitchId": "1061442305",
+   "name": "夜雲ゆゆ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0a10b7f7-fbcd-460f-9ead-f66650e07d9d-profile_image-300x300.png",
+   "followers": 400,
+   "checkedAt": "2026-12-09T23:48:54.681Z"
   }
  },
  "rejected": [
