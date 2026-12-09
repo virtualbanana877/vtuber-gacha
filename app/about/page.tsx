@@ -36,7 +36,7 @@ export default function About() {
         <li>利用者からの投稿(「いないVを教える」から寄せられたチャンネル情報)</li>
         <li>ピクシブ百科事典(実績のカップリング/グループの組み合わせ定義)</li>
       </ul>
-      <p className="mt-3">名前、事務所、言語、登録者数、サムネイルなどは、これらの公開情報を自動で集めて統合したもので、項目によって取得元が異なります。リンク先は各Vの公式チャンネル(YouTube / Twitch)です。サムネイル画像の権利は、各チャンネルの運営者に帰属します。</p>
+      <p className="mt-3">名前、事務所、言語、登録者数、サムネイルなどは、これらの公開情報を自動で集めて統合したもので、項目によって取得元が異なります。リンク先は各Vの公式チャンネル(YouTube / Twitch)です。サムネイル画像の権利は、配信者ご本人、絵師の方など、それぞれの権利者に帰属します。</p>
       <p className="mt-3">{date ? `データの取得日は ${date} です(${m!.count.toLocaleString("ja-JP")}人)。登録者数などは、この日時点のものです。` : "登録者数などは、データを取得した時点のものです。"}</p>
 
       <h2 className="mt-8 text-lg font-bold">免責</h2>
@@ -57,8 +57,12 @@ export default function About() {
         <a href="https://policies.google.com/privacy" {...ext}>Googleのプライバシーポリシー</a>もご確認ください。
       </p>
 
+      <h2 className="mt-8 text-lg font-bold">掲載方針</h2>
+      <p className="mt-2">このサイトは、知らないVに出会うためのサイトです。データは、YouTube・Twitchの公式で用意されたAPIを用いた、正規の方法で取得し、公開情報を表示しています。これらは、公開されている情報を他のサービスからも利用できるように提供されているものです。画像やモデルの権利は、配信者ご本人、絵師(イラストレーター)の方、所属事務所など、それぞれの権利者に帰属します。</p>
+      <p className="mt-2">掲載を希望されない場合や、内容の修正をご希望の場合は、配信者ご本人に限らず、絵師の方、所属事務所など関係者の方からのご依頼も受け付けています。下記の削除依頼フォームからご連絡ください。運営が確認のうえ、掲載を取り下げます。</p>
+
       <h2 className="mt-8 text-lg font-bold">掲載の修正・削除について</h2>
-      <p className="mt-2">掲載内容の削除をご希望の方は、<Link href="/remove" className="underline">削除依頼フォーム</Link>からご依頼ください。運営が内容を確認してから削除します。</p>
+      <p className="mt-2">掲載内容の削除をご希望の方は、<Link href="/remove" className="underline">削除依頼フォーム</Link>からご依頼ください。ご本人、絵師の方、所属事務所など関係者の方からのご依頼を受け付けています。運営が内容を確認してから削除します。</p>
 
       <p className="mt-8"><Link href="/" className="underline">ガチャに戻る</Link></p>
     </main>

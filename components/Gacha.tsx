@@ -13,10 +13,12 @@ import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare 
 import FilterPanel from "./Filters";
 import HoloCard from "./HoloCard";
 import LanguagePicker from "./LanguagePicker";
+import WelcomeNotice from "./WelcomeNotice";
 import SiteHeader from "./SiteHeader";
 import { useLang } from "./LangProvider";
 
 const LANG_KEY = "vg-langs";
+const NOTICE_KEY = "vg-notice-shown";
 const TEN_KEY = "vg-last-ten";
 type Phase = "idle" | "shake" | "open" | "result" | "ten";
 
@@ -26,6 +28,7 @@ const shake = { rotate: [-7, 7, -7, 7, -3, 0], transition: { duration: 1.2 } };
 export default function Gacha({ initialId }: { initialId?: string }) {
   const { t, lang } = useLang();
   const [needPick, setNeedPick] = useState(false);
+  const [noticePending, setNoticePending] = useState(false);
   const [list, setList] = useState<VTuber[]>([]);
   const [error, setError] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -77,6 +80,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     } catch { /* 無視 */ }
     if (stored) { const st = stored; setFilters((f) => ({ ...f, langs: st })); }
     else if (!initialId) setNeedPick(true); // シェアされたURLから来た人には、最初に聞かない
+    // 掲載方針のクッションは全員に1回だけ。言語選択のあとに出す(既存ユーザーは選択なしでそのまま出す)
+    try { if (!localStorage.getItem(NOTICE_KEY)) setNoticePending(true); } catch { /* 無視 */ }
   }, [initialId]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -419,10 +424,14 @@ export default function Gacha({ initialId }: { initialId?: string }) {
             {t.submitLink}
           </Link>
           <Link href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
+          <Link href="/remove" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.removeLink}</Link>
         </div>
       </div>
       {needPick && list.length > 0 && (
         <LanguagePicker stats={lstats} onDone={(c) => { changeFilters({ ...filters, langs: c }); setNeedPick(false); }} />
+      )}
+      {noticePending && !needPick && list.length > 0 && (
+        <WelcomeNotice onDone={() => { try { localStorage.setItem(NOTICE_KEY, "1"); } catch { /* 無視 */ } setNoticePending(false); }} />
       )}
     </main>
   );
