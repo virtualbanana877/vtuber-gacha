@@ -6123,5 +6123,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T12:54:06.478Z"
+ },
+ {
+  "id": "tw:watchboys_vtuber",
+  "platform": "twitch",
+  "name": "watchboys_vtuber",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bfeb97aa-469d-4f6e-bad2-46b9930e0646-profile_image-300x300.png",
+  "subscriberCount": 435,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T12:54:25.290Z"
  }
 ]
