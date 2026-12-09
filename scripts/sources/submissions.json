@@ -2255,5 +2255,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T06:12:23.282Z"
+ },
+ {
+  "id": "tw:agaberaa",
+  "platform": "twitch",
+  "name": "あがべらぁ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ff18c216-14e2-4ce6-861b-e3899152ef52-profile_image-300x300.png",
+  "subscriberCount": 38,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T06:12:40.346Z"
  }
 ]
