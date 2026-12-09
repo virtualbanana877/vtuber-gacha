@@ -2195,5 +2195,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T05:25:10.148Z"
+ },
+ {
+  "id": "tw:siratama_yukimi",
+  "platform": "twitch",
+  "name": "白玉ゆきみ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4a0c231f-0832-414f-8b89-014df9574788-profile_image-300x300.png",
+  "subscriberCount": 353,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T05:30:50.764Z"
  }
 ]
