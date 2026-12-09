@@ -2099,5 +2099,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-09T00:01:47.789Z"
+ },
+ {
+  "id": "tw:yagoromo_epi",
+  "platform": "twitch",
+  "name": "夜衣えぴ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/38e07e3b-592c-444a-a9e0-e7bbdb5d4843-profile_image-300x300.png",
+  "subscriberCount": 2001,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T00:35:43.701Z"
  }
 ]
