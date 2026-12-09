@@ -2338,5 +2338,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T07:16:31.986Z"
+ },
+ {
+  "id": "tw:poxyuranian",
+  "platform": "twitch",
+  "name": "ぽゆらにあん",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/63324e4d-23b6-4a32-989b-ef733a689c81-profile_image-300x300.png",
+  "subscriberCount": 15,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T07:18:53.955Z"
  }
 ]
