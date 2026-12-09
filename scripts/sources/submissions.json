@@ -2290,5 +2290,17 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-09T06:16:37.481Z"
+ },
+ {
+  "id": "tw:yan1kn",
+  "platform": "twitch",
+  "name": "やにくん",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a2678fea-23b7-44ad-9cd8-7d4a93c73bb9-profile_image-300x300.png",
+  "subscriberCount": 1308,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-09T06:32:53.277Z"
  }
 ]
