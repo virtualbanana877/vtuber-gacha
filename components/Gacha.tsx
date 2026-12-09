@@ -17,6 +17,7 @@ import SiteHeader from "./SiteHeader";
 import { useLang } from "./LangProvider";
 
 const LANG_KEY = "vg-langs";
+const TEN_KEY = "vg-last-ten";
 type Phase = "idle" | "shake" | "open" | "result" | "ten";
 
 const float = { y: [0, -6, 0], transition: { repeat: Infinity, duration: 3, ease: "easeInOut" } };
@@ -33,6 +34,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [daily, setDaily] = useState(false);
   const [notice, setNotice] = useState("");
   const [ten, setTen] = useState<VTuber[]>([]);
+  // 10連の結果から1人を見ている最中かどうか(「10連の結果に戻る」を出すために覚える)
+  const [viewFromTen, setViewFromTen] = useState(false);
   // 10連のカプセル開封状態(開封中/開封済み)。抽選と登録は従来通りで、これは表示だけの状態
   const [tenOpened, setTenOpened] = useState<boolean[]>([]);
   const [tenOpening, setTenOpening] = useState<boolean[]>([]);
@@ -100,6 +103,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const show = (v: VTuber, isDaily = false) => {
     timers.current.forEach(clearTimeout);
+    setViewFromTen(false);
+    try { sessionStorage.removeItem(TEN_KEY); } catch { /* 無視 */ }
     playReveal();
     setDaily(isDaily);
     setCurrent(v);
@@ -116,15 +121,40 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         checkAchievements(d, loadCollection());
         const hit = initialId ? d.find((v) => v.id === initialId) : undefined;
         if (hit) { setCurrent(hit); setPhase("result"); }
+        if (!hit) {
+          // 10連の結果を表示したまま離脱・再読み込みしても、同じタブの中では結果に戻れるように復元する
+          try {
+            const s = sessionStorage.getItem(TEN_KEY);
+            const parsed = s ? JSON.parse(s) : null;
+            if (Array.isArray(parsed?.ids) && parsed.ids.length) {
+              const restored = parsed.ids.map((id: string) => d.find((v) => v.id === id)).filter(Boolean) as VTuber[];
+              if (restored.length) {
+                setTen(restored);
+                setTenOpened(restored.map(() => true));
+                setTenOpening(restored.map(() => false));
+                setPhase("ten");
+              }
+            }
+          } catch { /* 復元できなければ通常表示 */ }
+        }
       })
       .catch(() => setError(true));
     return () => { timers.current.forEach(clearTimeout); tenTimers.current.forEach(clearTimeout); };
   }, [initialId]);
 
+  // 10連の結果をタブの中に覚えておく(チャンネルを見に行って戻ってきても、結果が消えないように)
+  useEffect(() => {
+    if (phase === "ten" && ten.length) {
+      try { sessionStorage.setItem(TEN_KEY, JSON.stringify({ ids: ten.map((v) => v.id) })); } catch { /* 無視 */ }
+    }
+  }, [phase, ten]);
+
   const busy = phase === "shake" || phase === "open";
 
   const startRoll = (next: VTuber) => {
     clearTenTimers();
+    setViewFromTen(false);
+    try { sessionStorage.removeItem(TEN_KEY); } catch { /* 無視 */ }
     setDaily(false);
     setCurrent(null);
     setPhase("shake");
@@ -185,6 +215,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const finishTen = (res: VTuber[]) => {
     playTen();
+    setViewFromTen(false);
     setDaily(false);
     setTen(res);
     setPhase("ten");
@@ -216,10 +247,23 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const view = (v: VTuber) => {
     timers.current.forEach(clearTimeout);
     clearTenTimers();
+    setTenOpening(ten.map(() => false)); // 開封途中のカプセルは閉じた状態に戻しておく(戻った時に開け直す)
+    setViewFromTen(true);
     setDaily(false);
     setCurrent(v);
     setPhase("result");
     window.history.replaceState(null, "", `?id=${v.id}`);
+  };
+
+  // 10連の結果に戻る。まだ開いていないカプセルは自動開封を再開する
+  const backToTen = () => {
+    setViewFromTen(false);
+    setCurrent(null);
+    setPhase("ten");
+    window.history.replaceState(null, "", window.location.pathname);
+    ten.forEach((_, i) => {
+      if (!tenOpened[i]) tenTimers.current.push(setTimeout(() => openCapsule(i), 500 + i * 430));
+    });
   };
 
   const share = () => {
@@ -346,6 +390,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       </p>
 
       <div className="mt-3 flex w-full flex-col gap-2">
+        {phase === "result" && current && viewFromTen && ten.length > 0 && (
+          <button onClick={backToTen} className="min-h-[50px] rounded-2xl border border-cyan-glow/50 bg-cyan-glow/10 text-base font-bold">
+            {t.backToTen}
+          </button>
+        )}
         {phase === "result" && current && (
           <button onClick={share} className="min-h-[50px] rounded-2xl border border-[#3a3a4c] text-base">
             {t.share}
