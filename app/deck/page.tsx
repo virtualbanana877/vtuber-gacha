@@ -75,10 +75,10 @@ return (
 <p className="mt-6 text-center text-sm text-[#b4b4c6]">このデッキのメンバーは見つかりませんでした。</p>
 )}
 
-<Link href="/" className="mt-8 flex min-h-[54px] items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink">
+<Link prefetch={false} href="/" className="mt-8 flex min-h-[54px] items-center justify-center rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink">
 自分もガチャを回す
 </Link>
-<Link href="/collection" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+<Link prefetch={false} href="/collection" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
 図鑑でデッキを作る
 </Link>
 </main>

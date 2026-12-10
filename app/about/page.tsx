@@ -22,7 +22,7 @@ export default function About() {
     <main className="mx-auto w-full max-w-[560px] px-6 py-12 text-sm leading-7">
       <SiteHeader hideNav />
       <h1 className="mt-8 text-2xl font-black">出典・免責・プライバシー</h1>
-      <p className="mt-3"><Link href="/" className="underline">← ガチャに戻る</Link></p>
+      <p className="mt-3"><Link prefetch={false} href="/" className="underline">← ガチャに戻る</Link></p>
       <p className="mt-4">このアプリは、インターネットで公開されている情報を、YouTubeやTwitchの公式APIなどの正規の方法で集めて作った、個人運営のサイトです。現在、広告や課金はありません。</p>
 
       <h2 className="mt-8 text-lg font-bold">データの出典</h2>
@@ -62,9 +62,9 @@ export default function About() {
       <p className="mt-2">掲載を希望されない場合や、内容の修正をご希望の場合は、配信者ご本人に限らず、絵師の方、所属事務所など関係者の方からのご依頼も受け付けています。下記の削除依頼フォームからご連絡ください。運営が確認のうえ、掲載を取り下げます。</p>
 
       <h2 className="mt-8 text-lg font-bold">掲載の修正・削除について</h2>
-      <p className="mt-2">掲載内容の削除をご希望の方は、<Link href="/remove" className="underline">削除依頼フォーム</Link>からご依頼ください。ご本人、絵師の方、所属事務所など関係者の方からのご依頼を受け付けています。運営が内容を確認してから削除します。</p>
+      <p className="mt-2">掲載内容の削除をご希望の方は、<Link prefetch={false} href="/remove" className="underline">削除依頼フォーム</Link>からご依頼ください。ご本人、絵師の方、所属事務所など関係者の方からのご依頼を受け付けています。運営が内容を確認してから削除します。</p>
 
-      <p className="mt-8"><Link href="/" className="underline">ガチャに戻る</Link></p>
+      <p className="mt-8"><Link prefetch={false} href="/" className="underline">ガチャに戻る</Link></p>
     </main>
   );
 }

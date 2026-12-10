@@ -15,6 +15,12 @@ module.exports = {
         source: "/:file(og-default.png|og-base.png|favicon.ico)",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" }],
       },
+      {
+        // デッキ共有ページは中身がURLのパラメータだけで決まるので、同じURLはCDNに1時間キャッシュして
+        // ページ生成の関数実行を繰り返さない。(2026-12-10: リクエスト削減)
+        source: "/deck",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }],
+      },
     ];
   },
 };

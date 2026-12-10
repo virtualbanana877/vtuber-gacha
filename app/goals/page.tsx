@@ -29,7 +29,7 @@ export default function GoalsPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl xl:max-w-5xl">
       <SiteHeader />
-      <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
+      <Link prefetch={false} href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.goalsTitle}</h1>
       {error && <p className="mt-6 text-sm text-[#b4b4c6]">{t.loadError}</p>}
@@ -47,10 +47,10 @@ export default function GoalsPage() {
         ))}
       </ul>
 
-      <Link href="/collection" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
+      <Link prefetch={false} href="/collection" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl border border-[#3a3a4c] text-base">
         {t.zukan}
       </Link>
-      <Link href="/" className="mt-3 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
+      <Link prefetch={false} href="/" className="mt-3 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
       </Link>
     </main>

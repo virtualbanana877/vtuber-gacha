@@ -77,7 +77,7 @@ export async function GET(req: Request) {
         width: 1200,
         height: 630,
         fonts: [{ name: "NotoSansJP", data: font, weight: 700, style: "normal" }],
-        headers: { "Cache-Control": "public, max-age=0, s-maxage=3600" },
+        headers: { "Cache-Control": "public, max-age=0, s-maxage=86400" },
       }
     );
   } catch {

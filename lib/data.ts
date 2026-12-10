@@ -5,7 +5,7 @@
 // GitHub側が取れなかったときだけ、同梱コピーにフォールバックする。
 export const DATA_BASE = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/public/data";
 
-export async function fetchData<T = unknown>(name: "vtubers.json" | "meta.json"): Promise<T> {
+async function fetchJson<T = unknown>(name: "vtubers.json" | "meta.json"): Promise<T> {
   try {
     const r = await fetch(`${DATA_BASE}/${name}`);
     if (!r.ok) throw new Error(`data fetch ${r.status}`);
@@ -13,5 +13,67 @@ export async function fetchData<T = unknown>(name: "vtubers.json" | "meta.json")
   } catch {
     const r = await fetch(`/data/${name}`);
     return (await r.json()) as T;
+  }
+}
+
+// --- 端末内キャッシュ(IndexedDB) ---
+// vtubers.json は数MBあるので、版(meta.json の generatedAt)が同じ間は端末に保存したコピーを使い、
+// 訪問のたびのダウンロード自体を無くす。来た人の通信量と待ち時間を減らすための仕組みで、
+// 保存に失敗する環境では従来どおり毎回取りに行く。
+type SavedData = { generatedAt: string; data: unknown };
+const DB_NAME = "vg-data-cache";
+
+function openDb(): Promise<IDBDatabase | null> {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => { req.result.createObjectStore("files"); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+
+async function idbGet(): Promise<SavedData | null> {
+  const db = await openDb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const req = db.transaction("files").objectStore("files").get("vtubers");
+      req.onsuccess = () => resolve((req.result as SavedData) ?? null);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+
+async function idbSet(v: SavedData): Promise<void> {
+  const db = await openDb();
+  if (!db) return;
+  return new Promise((resolve) => {
+    try {
+      const req = db.transaction("files", "readwrite").objectStore("files").put(v, "vtubers");
+      req.onsuccess = () => resolve();
+      req.onerror = () => resolve();
+    } catch { resolve(); }
+  });
+}
+
+export async function fetchData<T = unknown>(name: "vtubers.json" | "meta.json"): Promise<T> {
+  if (name !== "vtubers.json") return fetchJson<T>(name);
+  // まず小さな meta.json で現在の版を確認し、端末の保存と同じ版なら保存コピーを使う
+  let generatedAt: string | null = null;
+  try {
+    const meta = await fetchJson<{ generatedAt?: string }>("meta.json");
+    generatedAt = meta?.generatedAt ?? null;
+  } catch { /* 版が分からなければ通常の取得に進む */ }
+  const saved = await idbGet();
+  if (saved && generatedAt && saved.generatedAt === generatedAt) return saved.data as T;
+  try {
+    const data = await fetchJson<T>(name);
+    if (generatedAt) void idbSet({ generatedAt, data });
+    return data;
+  } catch (e) {
+    if (saved) return saved.data as T; // 取得に失敗したら、少し古くても保存コピーで表示する
+    throw e;
   }
 }

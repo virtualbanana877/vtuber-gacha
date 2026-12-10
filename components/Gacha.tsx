@@ -442,11 +442,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
         {notice && <p className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 whitespace-pre-line rounded-2xl border border-amber-300/50 bg-[#17130a]/95 px-4 py-3 text-center text-sm font-bold leading-relaxed text-amber-200 shadow-xl" aria-live="polite">{notice}</p>}
         <FilterPanel list={list} value={filters} onChange={changeFilters} count={pool.length} />
         <div className="flex items-center justify-center gap-8">
-          <Link href="/submit" className="flex min-h-[40px] items-center text-sm text-[#9a9aae] underline">
+          <Link prefetch={false} href="/submit" className="flex min-h-[40px] items-center text-sm text-[#9a9aae] underline">
             {t.submitLink}
           </Link>
-          <Link href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
-          <Link href="/remove" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.removeLink}</Link>
+          <Link prefetch={false} href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
+          <Link prefetch={false} href="/remove" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.removeLink}</Link>
         </div>
       </div>
       {needPick && list.length > 0 && (

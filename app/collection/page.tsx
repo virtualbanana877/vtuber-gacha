@@ -118,7 +118,7 @@ export default function CollectionPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl lg:max-w-5xl">
       <SiteHeader />
-      <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
+      <Link prefetch={false} href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       {loaded && !error && (
         <>
@@ -130,7 +130,7 @@ export default function CollectionPage() {
         </>
       )}
 
-      <Link href="/goals" className="mt-4 flex min-h-[44px] items-center rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
+      <Link prefetch={false} href="/goals" className="mt-4 flex min-h-[44px] items-center rounded-xl border border-[#2c2c3e] bg-white/5 px-4 text-sm">
         <span>{t.goalsLink}</span>
       </Link>
 
@@ -278,7 +278,7 @@ export default function CollectionPage() {
               )}
             </button>
           ) : (
-            <Link key={v.id} href={`/?id=${v.id}`} className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
+            <Link prefetch={false} key={v.id} href={`/?id=${v.id}`} className="overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
               {inner}
             </Link>
           );
@@ -291,13 +291,13 @@ export default function CollectionPage() {
         </button>
       )}
 
-      <Link href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
+      <Link prefetch={false} href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
       </Link>
-      <Link href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+      <Link prefetch={false} href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
         {t.submitLink}
       </Link>
-      <Link href="/vtubers" className="mt-1 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+      <Link prefetch={false} href="/vtubers" className="mt-1 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
         {t.dbLink}
       </Link>
     </main>

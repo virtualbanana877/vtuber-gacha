@@ -30,7 +30,7 @@ export default function SiteHeader({ children, hideNav }: { children?: ReactNode
   return (
     <header className="w-full">
       <div className="flex w-full items-center justify-between gap-2">
-        <Link href="/" onClick={resetHome} className="logo-grad shrink-0 text-xs font-bold tracking-[.18em]" style={{ fontFamily: "var(--font-grotesk)" }}>
+        <Link prefetch={false} href="/" onClick={resetHome} className="logo-grad shrink-0 text-xs font-bold tracking-[.18em]" style={{ fontFamily: "var(--font-grotesk)" }}>
           UNMEI V GACHA
         </Link>
         <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export default function SiteHeader({ children, hideNav }: { children?: ReactNode
         {links.map((l) => {
           const active = pathname === l.href;
           return (
-            <Link
+            <Link prefetch={false}
               key={l.href}
               href={l.href}
               onClick={l.href === "/" ? resetHome : undefined}

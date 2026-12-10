@@ -15,7 +15,7 @@ export default function WelcomeNotice({ onDone }: { onDone: () => void }) {
             className="min-h-[54px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink">
             {t.noticeStart}
           </button>
-          <Link href="/remove" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+          <Link prefetch={false} href="/remove" className="flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
             {t.removeLink}
           </Link>
         </div>

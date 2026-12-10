@@ -349,7 +349,7 @@ export default function DevPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-3 py-6">
-      <Link href="/" className="text-sm text-[#9a9aae]">← UNMEI V GACHA</Link>
+      <Link prefetch={false} href="/" className="text-sm text-[#9a9aae]">← UNMEI V GACHA</Link>
       <h1 className="mt-2 text-xl font-bold">データ確認・修正（開発用）</h1>
       <p className="mt-1 text-xs leading-relaxed text-[#9a9aae]">
         登録データを表で確認し、その場で直せるページです。修正はこのブラウザに保存され、

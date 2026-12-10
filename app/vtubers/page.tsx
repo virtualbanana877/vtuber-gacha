@@ -91,7 +91,7 @@ export default function VtubersPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl lg:max-w-5xl">
       <SiteHeader />
-      <Link href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
+      <Link prefetch={false} href="/" className="mt-4 inline-block min-h-[44px] py-2 text-sm text-[#9a9aae] underline">← {t.zukanBack}</Link>
 
       <h1 className="mt-6 text-xl font-black">{t.dbTitle}</h1>
       <p className="mt-3 text-sm leading-6 text-[#b4b4c6]">{t.dbDesc}</p>
@@ -153,7 +153,7 @@ export default function VtubersPage() {
       {!error && searching && rows.length === 0 && (
         <div className="mt-4 rounded-2xl border border-[#2a2a38] px-4 py-3">
           <p className="text-sm leading-6 text-[#b4b4c6]">{t.dbNotFound}</p>
-          <Link href="/submit" className="mt-1 inline-block min-h-[44px] py-2 text-sm text-cyan-glow underline">
+          <Link prefetch={false} href="/submit" className="mt-1 inline-block min-h-[44px] py-2 text-sm text-cyan-glow underline">
             {t.submitLink}
           </Link>
         </div>
@@ -162,7 +162,7 @@ export default function VtubersPage() {
       <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
         {rows.slice(0, limit).map((v) => (
           <div key={v.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2a38] bg-[#10101a]">
-            <Link href={`/?id=${v.id}`} className="block">
+            <Link prefetch={false} href={`/?id=${v.id}`} className="block">
               <div className="flex aspect-square items-center justify-center overflow-hidden bg-[#1b1b28]">
                 {v.thumbnail ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -206,10 +206,10 @@ export default function VtubersPage() {
         </div>
       )}
 
-      <Link href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
+      <Link prefetch={false} href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
       </Link>
-      <Link href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
+      <Link prefetch={false} href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
         {t.submitLink}
       </Link>
     </main>
