@@ -19,6 +19,7 @@ import { useLang } from "./LangProvider";
 
 const LANG_KEY = "vg-langs";
 const NOTICE_KEY = "vg-notice-shown";
+const DAILY_KEY = "vg-daily";
 const TEN_KEY = "vg-last-ten";
 type Phase = "idle" | "shake" | "open" | "result" | "ten";
 
@@ -153,6 +154,27 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       try { sessionStorage.setItem(TEN_KEY, JSON.stringify({ ids: ten.map((v) => v.id) })); } catch { /* 無視 */ }
     }
   }, [phase, ten]);
+
+  // 今日の運命のV: その日のうちは同じ人になるよう、最初に選んだ人を端末に覚えておく。
+  // 母集団(未所持リスト)は引くたび・データ更新のたびに変わるので、日付シードだけでは人がずれてしまうため。
+  const rollDaily = () => {
+    if (busy) return;
+    const d = new Date();
+    const dayKey = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem(DAILY_KEY) || "null") as { day: string; id: string } | null;
+      if (saved && saved.day === dayKey) {
+        const hit = list.find((x) => x.id === saved.id);
+        if (hit) { show(hit, true); return; }
+      }
+    } catch { /* 保存が読めなければ選び直す */ }
+    const col = loadCollection();
+    const v = dailyPick(list.filter((x) => x.isActive !== false && !col[x.id]));
+    if (v) {
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify({ day: dayKey, id: v.id })); } catch { /* 無視 */ }
+      show(v, true);
+    } else if (list.length) flash(t.noNewLeft);
+  };
 
   const busy = phase === "shake" || phase === "open";
 
@@ -409,7 +431,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           className="min-h-[50px] rounded-2xl bg-gradient-to-r from-cyan-glow to-pink-glow text-base font-black text-ink disabled:opacity-50">
           {phase === "result" ? t.rollAgain : t.roll}
         </button>
-        <button onClick={() => { if (busy) return; const col = loadCollection(); const v = dailyPick(list.filter((x) => x.isActive !== false && !col[x.id])); if (v) show(v, true); else if (list.length) flash(t.noNewLeft); }} disabled={busy || !list.length}
+        <button onClick={rollDaily} disabled={busy || !list.length}
           className="min-h-[50px] rounded-2xl border border-[#3a3a4c] text-base disabled:opacity-50">
           {t.daily}
         </button>
