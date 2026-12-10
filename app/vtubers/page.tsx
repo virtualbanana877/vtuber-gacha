@@ -7,7 +7,7 @@ import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import { allGroupStats } from "@/lib/filter";
 import { motion } from "framer-motion";
 import HoloCard from "@/components/HoloCard";
-import { addToCollection, loadCollection, type Collected } from "@/lib/collection";
+import { addToCollection, initCollection, loadCollection, type Collected } from "@/lib/collection";
 import { checkAchievements } from "@/lib/points";
 import { playReveal } from "@/lib/sound";
 import SiteHeader from "@/components/SiteHeader";
@@ -33,6 +33,7 @@ export default function VtubersPage() {
 
   useEffect(() => {
     setCol(loadCollection());
+    initCollection().then((cc) => setCol({ ...cc }));
     fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => setList(d))
       .catch(() => setError(true));

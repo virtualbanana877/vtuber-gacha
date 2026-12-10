@@ -6,7 +6,7 @@ import { channelUrlOf, thumbSm, type VTuber } from "@/lib/types";
 import { dailyPick } from "@/lib/gacha";
 import { DEFAULT_FILTERS, filterList, langStats, type Filters } from "@/lib/filter";
 import { fmt, groupLabel, platformLabel } from "@/lib/i18n";
-import { addManyToCollection, addToCollection, loadCollection } from "@/lib/collection";
+import { addManyToCollection, addToCollection, initCollection, loadCollection } from "@/lib/collection";
 import { fetchData } from "@/lib/data";
 import { checkAchievements, goalText } from "@/lib/points";
 import { isMuted, setMuted, playSpin, playPop, playReveal, playTen, playFanfare } from "@/lib/sound";
@@ -121,6 +121,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   useEffect(() => {
+    void initCollection();
     fetchData<VTuber[]>("vtubers.json")
       .then((d) => {
         setList(d);

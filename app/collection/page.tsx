@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
-import { loadCollection, type Collected } from "@/lib/collection";
+import { initCollection, loadCollection, type Collected } from "@/lib/collection";
 import { loadDecks, storeDecks, DECK_MAX, type Deck } from "@/lib/decks";
 import { fetchData } from "@/lib/data";
 import { checkAchievements } from "@/lib/points";
@@ -35,6 +35,7 @@ export default function CollectionPage() {
   useEffect(() => {
     const c = loadCollection();
     setCol(c);
+    initCollection().then((cc) => setCol({ ...cc }));
     setDecks(loadDecks());
     fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => {

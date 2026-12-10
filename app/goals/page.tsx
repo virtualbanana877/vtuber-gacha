@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
-import { loadCollection } from "@/lib/collection";
+import { initCollection, type Collected } from "@/lib/collection";
 import { fetchData } from "@/lib/data";
 import { checkAchievements, goalText, type Goal } from "@/lib/points";
 import { fmt, groupLabel } from "@/lib/i18n";
@@ -16,9 +16,8 @@ export default function GoalsPage() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const c = loadCollection();
-    fetchData<VTuber[]>("vtubers.json")
-      .then((d: VTuber[]) => {
+    Promise.all([initCollection(), fetchData<VTuber[]>("vtubers.json")])
+      .then(([c, d]: [Record<string, Collected>, VTuber[]]) => {
         const { goals: gs } = checkAchievements(d, c);
         setGoals([...gs].sort((a, b) => Number(a.done) - Number(b.done) || (b.now / b.target) - (a.now / a.target)));
       })
