@@ -7,6 +7,7 @@ import { PAIRS } from "./pairs";
 // ポイント制度は廃止した(ガチャは常に「まだ持っていない人だけ」が出るため、ポイントで買う必要がなくなった)。
 // 達成記録は、以前のポイント保存と同じ場所(localStorage の vg-points)に claimed だけを残す形で引き継ぐ。
 const KEY = "vg-points";
+const BACKUP_KEY = "vg-points-backup"; // 本体が読めない時の控え
 
 export type Goal = {
   id: string;
@@ -18,16 +19,19 @@ export type Goal = {
 };
 
 export function loadClaimed(): string[] {
-  try {
-    const j = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    return Array.isArray(j.claimed) ? j.claimed : [];
-  } catch {
-    return [];
+  for (const k of [KEY, BACKUP_KEY]) {
+    try {
+      const j = JSON.parse(localStorage.getItem(k) ?? "{}");
+      if (Array.isArray(j.claimed)) return j.claimed;
+    } catch { /* 次の保存先を試す */ }
   }
+  return [];
 }
 
 function saveClaimed(claimed: string[]) {
-  try { localStorage.setItem(KEY, JSON.stringify({ claimed })); } catch { /* 保存できない環境は無視 */ }
+  const s = JSON.stringify({ claimed });
+  try { localStorage.setItem(KEY, s); } catch { /* 保存できない環境は無視 */ }
+  try { localStorage.setItem(BACKUP_KEY, s); } catch { /* 保存できない環境は無視 */ }
 }
 
 export function computeGoals(list: VTuber[], col: Record<string, Collected>): Goal[] {

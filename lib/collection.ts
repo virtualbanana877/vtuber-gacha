@@ -29,6 +29,7 @@ let cache: CollectionMap | null = null;
 let useIdb = false; // IndexedDB に移行済みかどうか
 let initialized = false; // initCollection が終わったか(終わるまでは保存しない)
 let idbSize = 0; // IndexedDB に保存されている人数(縮小上書きの検知用)
+let backupSize = 0; // 控えに入っている人数(控えの更新判定用)
 let initPromise: Promise<CollectionMap> | null = null;
 
 // ---- IndexedDB の薄いラッパー ----
@@ -36,6 +37,7 @@ const DB_NAME = "vg-user-data";
 const STORE = "kv";
 const IDB_KEY = "collection";
 const IDB_BACKUP_KEY = "collection-backup";
+const IDB_BACKUP_META_KEY = "collection-backup-meta";
 
 function openDb(): Promise<IDBDatabase | null> {
   return new Promise((resolve) => {
@@ -75,6 +77,19 @@ async function idbWriteKey(key: string, data: CollectionMap): Promise<boolean> {
   });
 }
 
+// 二つの図鑑を合流させる。同じ人は「最後に引いた日時が新しい方」を残し、回数は多い方を取る。
+// どちらか一方で上書きするのではなく、常に両方の和集合になるようにするための要。
+function mergeMaps(a: CollectionMap, b: CollectionMap): CollectionMap {
+  const out: CollectionMap = { ...a };
+  for (const [id, e] of Object.entries(b)) {
+    const prev = out[id];
+    if (!prev) { out[id] = e; continue; }
+    const newer = e.lastAt >= prev.lastAt ? e : prev;
+    out[id] = { ...newer, count: Math.max(prev.count, e.count), firstAt: prev.firstAt <= e.firstAt ? prev.firstAt : e.firstAt };
+  }
+  return out;
+}
+
 // ---- localStorage(旧保存先) ----
 function readLocal(): CollectionMap {
   try {
@@ -91,21 +106,22 @@ function persist() {
     try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(cache)); } catch { /* 無視 */ }
     return;
   }
-  const size = Object.keys(cache).length;
-  if (idbSize > 100 && size < idbSize * 0.5) {
-    // 本体より大幅に小さい図鑑で上書きしようとしている = 何かがおかしい。
-    // 上書きを止め、IndexedDB の本体を読み直して合流させる。
-    void idbReadKey(IDB_KEY).then((fromIdb) => {
-      if (fromIdb) {
-        cache = { ...fromIdb, ...(cache ?? {}) };
-        idbSize = Object.keys(cache).length;
-        void idbWriteKey(IDB_KEY, cache);
-      }
-    });
-    return;
-  }
-  idbSize = Math.max(idbSize, size);
-  void idbWriteKey(IDB_KEY, cache);
+  // 保存の直前に本体を読み直して合流させる。別のタブで増えた分を巻き戻さないため。
+  const mine = cache;
+  void idbReadKey(IDB_KEY).then((fromIdb) => {
+    const merged = fromIdb ? mergeMaps(fromIdb, mine) : mine;
+    cache = mergeMaps(merged, cache ?? {});
+    const size = Object.keys(cache).length;
+    if (idbSize > 100 && size < idbSize * 0.5) return; // それでも大幅に減るなら書かない(異常検知)
+    idbSize = Math.max(idbSize, size);
+    void idbWriteKey(IDB_KEY, cache);
+    // 控えは500人増えるごとに更新する(万一本体が壊れても、少し前までは戻せる)
+    if (size >= backupSize + 500) {
+      backupSize = size;
+      void idbWriteKey(IDB_BACKUP_KEY, cache);
+      void idbWriteKey(IDB_BACKUP_META_KEY, { size } as unknown as CollectionMap);
+    }
+  });
 }
 
 export function loadCollection(): CollectionMap {
@@ -117,20 +133,37 @@ export function loadCollection(): CollectionMap {
 export function initCollection(): Promise<CollectionMap> {
   if (!initPromise) {
     initPromise = (async () => {
+      const meta = await idbReadKey(IDB_BACKUP_META_KEY) as unknown as { size?: number } | null;
+      backupSize = typeof meta?.size === "number" ? meta.size : 0;
       const fromIdb = await idbReadKey(IDB_KEY);
       if (fromIdb) {
         // 移行済み。初期化前に引いた分がメモリにあっても、本体へ「合流」させるだけ。
         // 置き換えは絶対にしない(空から作った小さい図鑑で本体を消した事故の再発防止)。
-        cache = { ...fromIdb, ...(cache ?? {}) };
+        cache = mergeMaps(fromIdb, cache ?? {});
         idbSize = Object.keys(fromIdb).length;
         useIdb = true;
         initialized = true;
         persist();
         return loadCollection();
       }
-      // 未移行: localStorage の内容を IndexedDB へ移す。控えも残し、成功したら旧保存先は空ける
+      // 本体が無い場合: 控えがあれば、まず控えから復旧する
       const local = loadCollection();
+      if (Object.keys(local).length === 0) {
+        const backup = await idbReadKey(IDB_BACKUP_KEY);
+        if (backup && Object.keys(backup).length > 0) {
+          cache = mergeMaps(backup, cache ?? {});
+          idbSize = Object.keys(backup).length;
+          backupSize = Math.max(backupSize, idbSize);
+          useIdb = true;
+          initialized = true;
+          persist();
+          return loadCollection();
+        }
+      }
+      // 未移行: localStorage の内容を IndexedDB へ移す。控えも残し、成功したら旧保存先は空ける
       await idbWriteKey(IDB_BACKUP_KEY, local);
+      await idbWriteKey(IDB_BACKUP_META_KEY, { size: Object.keys(local).length } as unknown as CollectionMap);
+      backupSize = Object.keys(local).length;
       if (await idbWriteKey(IDB_KEY, local)) {
         useIdb = true;
         idbSize = Object.keys(local).length;
