@@ -6882,5 +6882,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-10T01:57:31.474Z"
+ },
+ {
+  "id": "tw:g_kaina",
+  "platform": "twitch",
+  "name": "カイナ丸",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/66ed5fa8-4396-4f77-acd4-99282f8f65c9-profile_image-300x300.png",
+  "subscriberCount": 313,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-10T02:18:26.992Z"
  }
 ]
