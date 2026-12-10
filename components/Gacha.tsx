@@ -121,9 +121,8 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   };
 
   useEffect(() => {
-    void initCollection();
-    fetchData<VTuber[]>("vtubers.json")
-      .then((d) => {
+    Promise.all([initCollection(), fetchData<VTuber[]>("vtubers.json")])
+      .then(([, d]) => {
         setList(d);
         checkAchievements(d, loadCollection());
         const hit = initialId ? d.find((v) => v.id === initialId) : undefined;
