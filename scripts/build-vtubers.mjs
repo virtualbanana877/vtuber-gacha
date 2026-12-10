@@ -283,10 +283,22 @@ for (const [id, parts] of merged) {
 }
 list.sort((a, b) => (a.id < b.id ? -1 : 1));
 // 一部のソースが落ちて、データが急に減ったまま公開されるのを防ぐ(意図的に減らすときは FORCE=1)
+// 全体で1割以上の減少、または YouTube / Twitch のどちらかが半分以下になったら中止する。
+// (Twitch 全滅は全体の約1割強の減少になるため、全体の判定だけではすり抜けることがある)
 if (existsSync(OUT) && !process.env.FORCE) {
   let prev = 0;
   try { prev = JSON.parse(readFileSync(OUT, "utf-8")).length; } catch { /* 読めなければ比較しない */ }
-  if (list.length < prev * 0.8) throw new Error(`件数が前回(${prev})より2割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+  if (list.length < prev * 0.9) throw new Error(`件数が前回(${prev})より1割以上減ったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+  try {
+    const prevMeta = JSON.parse(readFileSync(new URL("../public/data/meta.json", import.meta.url), "utf-8"));
+    const yt = list.filter((v) => (v.platform ?? "youtube") === "youtube").length;
+    const tw = list.filter((v) => v.platform === "twitch").length;
+    if (prevMeta.yt > 1000 && yt <= prevMeta.yt * 0.5) throw new Error(`YouTube件数が前回(${prevMeta.yt})の半分以下(${yt})になったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+    if (prevMeta.tw > 1000 && tw <= prevMeta.tw * 0.5) throw new Error(`Twitch件数が前回(${prevMeta.tw})の半分以下(${tw})になったため、書き出しを中止しました(FORCE=1 で強制できます)`);
+  } catch (e) {
+    if (e instanceof Error && e.message.includes("書き出しを中止")) throw e;
+    /* meta が読めなければプラットフォーム別判定はしない */
+  }
 }
 // 書き出し用に軽くする(読み込み速度のため): channelUrl は id から復元できるので落とす / sources は画面表示に使わない / 空白を付けずに書く
 const out = list.map(({ sources, channelUrl, ...rest }) => rest);
