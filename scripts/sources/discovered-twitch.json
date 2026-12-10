@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T04:26:17.281Z",
+ "updatedAt": "2026-12-10T04:40:24.347Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -49497,6 +49497,123 @@
    "followers": 455,
    "lang": "en",
    "checkedAt": "2026-12-10T04:26:17.273Z"
+  },
+  "beeviant_": {
+   "login": "beeviant_",
+   "twitchId": "616332632",
+   "name": "Beeviant_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/05ed1264-8b9d-4069-9393-7d0e9f04a605-profile_image-300x300.png",
+   "followers": 4457,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.582Z"
+  },
+  "mappulaveurvt": {
+   "login": "mappulaveurvt",
+   "twitchId": "1408178448",
+   "name": "MappuLaveurVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/999c4081-3c91-4549-a26e-25967191f373-profile_image-300x300.png",
+   "followers": 299,
+   "lang": "es",
+   "checkedAt": "2026-12-10T04:40:23.674Z"
+  },
+  "doryuuz": {
+   "login": "doryuuz",
+   "twitchId": "28135563",
+   "name": "DoryuuZ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/30afd477-386b-4de7-9146-e04fe35cb117-profile_image-300x300.png",
+   "followers": 39842,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.734Z"
+  },
+  "yoyoitsio": {
+   "login": "yoyoitsio",
+   "twitchId": "686865256",
+   "name": "yoyoitsIO",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d2191ab9-8bf8-4bbc-b83c-750e60e33c54-profile_image-300x300.png",
+   "followers": 1655,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.792Z"
+  },
+  "rata_pirata": {
+   "login": "rata_pirata",
+   "twitchId": "64935977",
+   "name": "Rata_Pirata",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c5bbe79f-8920-4762-9fba-4a189772f2b3-profile_image-300x300.png",
+   "followers": 879,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.853Z"
+  },
+  "omikiwee": {
+   "login": "omikiwee",
+   "twitchId": "722677940",
+   "name": "Omikiwee",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/39c42335-b884-49e6-a192-e6d1d5e39438-profile_image-300x300.png",
+   "followers": 2367,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.915Z"
+  },
+  "sei_sou": {
+   "login": "sei_sou",
+   "twitchId": "512671569",
+   "name": "Sei_Sou",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b10d792f-3169-4462-a390-fa9c0b5c3856-profile_image-300x300.png",
+   "followers": 4357,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:23.975Z"
+  },
+  "yukiboobuki": {
+   "login": "yukiboobuki",
+   "twitchId": "113677277",
+   "name": "YukiBooBuki",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e4b7ef7b-e180-461f-9284-e68f1f97898a-profile_image-300x300.png",
+   "followers": 6638,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:24.034Z"
+  },
+  "hyunicat": {
+   "login": "hyunicat",
+   "twitchId": "518969185",
+   "name": "hyunicat",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/70a8bcad-b4fc-42a9-b3c4-9ff8716b0668-profile_image-300x300.png",
+   "followers": 6557,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:24.097Z"
+  },
+  "metorial": {
+   "login": "metorial",
+   "twitchId": "962072095",
+   "name": "Metorial",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a3bda896-a4d1-4bd6-bff3-cf051f26c9c9-profile_image-300x300.png",
+   "followers": 2908,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:24.162Z"
+  },
+  "saberraimu": {
+   "login": "saberraimu",
+   "twitchId": "107483433",
+   "name": "SaberRaimu",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/da99ea9b-bef3-470c-991d-6401fbb95462-profile_image-300x300.png",
+   "followers": 2245,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:24.221Z"
+  },
+  "zefynym_vt": {
+   "login": "zefynym_vt",
+   "twitchId": "1236026229",
+   "name": "zefynym_vt",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/224e92ef-d4bc-4acc-80c9-87891f49b8d9-profile_image-300x300.png",
+   "followers": 1329,
+   "lang": "es",
+   "checkedAt": "2026-12-10T04:40:24.282Z"
+  },
+  "demonkinggammon": {
+   "login": "demonkinggammon",
+   "twitchId": "136881714",
+   "name": "DemonKingGammon",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f526a561-530d-4732-afc6-e0801a338f43-profile_image-300x300.png",
+   "followers": 1241,
+   "lang": "en",
+   "checkedAt": "2026-12-10T04:40:24.341Z"
   }
  },
  "rejected": [
