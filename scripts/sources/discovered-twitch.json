@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T02:45:24.377Z",
+ "updatedAt": "2026-12-10T02:47:41.725Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -48580,6 +48580,68 @@
    "followers": 10827,
    "lang": "en",
    "checkedAt": "2026-12-10T02:45:24.371Z"
+  },
+  "zeressfang": {
+   "login": "zeressfang",
+   "twitchId": "1368741177",
+   "name": "ZeressFang",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b1981ff8-e6b9-404b-8719-4f92446ecba5-profile_image-300x300.png",
+   "followers": 1366,
+   "lang": "es",
+   "checkedAt": "2026-12-10T02:47:41.127Z"
+  },
+  "ao_zora_": {
+   "login": "ao_zora_",
+   "twitchId": "148380161",
+   "name": "Ao_Zora_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0077311c-4ec4-49ae-9809-ee605319629a-profile_image-300x300.jpg",
+   "followers": 6465,
+   "lang": "en",
+   "checkedAt": "2026-12-10T02:47:41.239Z"
+  },
+  "kanadekoodo": {
+   "login": "kanadekoodo",
+   "twitchId": "143819188",
+   "name": "KanadeKoodo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3d2cff91-2dd5-4887-a563-bedfcc5881dc-profile_image-300x300.png",
+   "followers": 7850,
+   "lang": "es",
+   "checkedAt": "2026-12-10T02:47:41.314Z"
+  },
+  "asamayomi": {
+   "login": "asamayomi",
+   "twitchId": "31233515",
+   "name": "AsamaYomi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3deee705-1db5-435e-ad85-7ef458ff72b1-profile_image-300x300.png",
+   "followers": 3176,
+   "lang": "en",
+   "checkedAt": "2026-12-10T02:47:41.392Z"
+  },
+  "shohq": {
+   "login": "shohq",
+   "twitchId": "11300591",
+   "name": "Shohq",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f253431f-21e1-4b87-a289-3809f61b54d7-profile_image-300x300.png",
+   "followers": 3675,
+   "lang": "en",
+   "checkedAt": "2026-12-10T02:47:41.473Z"
+  },
+  "apollodelian": {
+   "login": "apollodelian",
+   "twitchId": "444860814",
+   "name": "ApolloDelian",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6dc5225b-27a8-417b-aa45-4061a8c14185-profile_image-300x300.png",
+   "followers": 1743,
+   "lang": "en",
+   "checkedAt": "2026-12-10T02:47:41.567Z"
+  },
+  "g_kaina": {
+   "login": "g_kaina",
+   "twitchId": "643121174",
+   "name": "カイナ丸",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/66ed5fa8-4396-4f77-acd4-99282f8f65c9-profile_image-300x300.png",
+   "followers": 313,
+   "checkedAt": "2026-12-10T02:47:41.721Z"
   }
  },
  "rejected": [
