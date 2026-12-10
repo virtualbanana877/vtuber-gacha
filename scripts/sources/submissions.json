@@ -7285,5 +7285,39 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-10T11:50:34.145Z"
+ },
+ {
+  "id": "UC2o5aDyclEHLESCjZzR3QZA",
+  "name": "るこちゃんねる。🍬🐾",
+  "thumbnail": "https://yt3.ggpht.com/zGUy7ExXsso-ZRcJ6pwyEUT4z05dVzZplQlVf4RHaUd5WIUvhzpJ0q7wsCKbEASyQifTtrzGKQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 1790,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-10T19:35:22.161Z"
+ },
+ {
+  "id": "UC4H7RKjWKgUr82uWII1OILw",
+  "name": "狐桃ろま / Komomo Roma",
+  "thumbnail": "https://yt3.ggpht.com/gpMx1Wvb36Zat4_UExgJGlvmCbaig3cahgeQoEPD9PZpFAqtN-DxBhhtGsaHObdwjbV3FPgrkw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 953,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-10T18:24:27.733Z"
+ },
+ {
+  "id": "UCMKihqJF-HpW03vwoTFw-wQ",
+  "name": "るなつき",
+  "thumbnail": "https://yt3.ggpht.com/FLXMcAbpIKdNqYe5hIHynBwkJnXWwtFDmy_wG-IH08osryixGbLvp_ncTBjRUKM5knzlQKE31A=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 85,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-10T18:18:07.147Z"
  }
 ]
