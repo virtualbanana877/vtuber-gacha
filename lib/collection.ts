@@ -23,7 +23,7 @@ export type Collected = {
   lastAt: string; // 最後に引いた日時(ISO)
 };
 
-type CollectionMap = Record<string, Collected>;
+export type CollectionMap = Record<string, Collected>;
 
 let cache: CollectionMap | null = null;
 let useIdb = false; // IndexedDB に移行済みかどうか
@@ -212,4 +212,14 @@ export function addManyToCollection(vs: VTuber[]): CollectionMap {
   }
   persist();
   return all;
+}
+
+// バックアップファイルの読み込み用。今の図鑑へ「合流」させるだけで、置き換えはしない。
+export async function importCollection(incoming: CollectionMap): Promise<{ added: number; total: number }> {
+  const before = await initCollection();
+  const beforeCount = Object.keys(before).length;
+  cache = mergeMaps(before, incoming);
+  persist();
+  const total = Object.keys(cache).length;
+  return { added: total - beforeCount, total };
 }

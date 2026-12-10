@@ -153,3 +153,9 @@ export function goalText(g: Goal, t: Dict, lang: Lang): string {
     : g.kind === "pair" ? `${g.label.title ?? ""}（${g.label.members ?? ""}）`
     : fmt(t.goalLang, { lang: langName(g.label.lang ?? "", lang), n: g.target });
 }
+
+// バックアップファイルの読み込み用。達成記録を合流させる。
+export function importClaimed(ids: string[]): void {
+  const merged = [...new Set([...loadClaimed(), ...ids.filter((x) => typeof x === "string")])];
+  saveClaimed(merged);
+}

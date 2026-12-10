@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { initCollection, loadCollection, type Collected } from "@/lib/collection";
 import { loadDecks, storeDecks, DECK_MAX, type Deck } from "@/lib/decks";
 import { fetchData } from "@/lib/data";
 import { checkAchievements } from "@/lib/points";
+import { exportBackup, importBackup } from "@/lib/backup";
 import { allGroupStats } from "@/lib/filter";
 import { fmt, groupLabel, langName, platformLabel } from "@/lib/i18n";
 import SiteHeader from "@/components/SiteHeader";
@@ -31,6 +32,8 @@ export default function CollectionPage() {
   const [editing, setEditing] = useState(false);
   const [sel, setSel] = useState<string[]>([]);
   const [deckName, setDeckName] = useState("");
+  const [backupMsg, setBackupMsg] = useState("");
+  const backupInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const c = loadCollection();
@@ -291,6 +294,38 @@ export default function CollectionPage() {
           {t.showMore} ({rows.length - limit})
         </button>
       )}
+
+      <section className="mt-8 rounded-2xl border border-[#2a2a38] bg-[#10101a] p-4">
+        <h2 className="text-base font-black">{t.backupTitle}</h2>
+        <p className="mt-1 text-sm text-[#b4b4c6]">{t.backupDesc}</p>
+        <div className="mt-3 flex gap-2">
+          <button onClick={() => void exportBackup()} className="min-h-[48px] flex-1 rounded-2xl border border-[#3a3a4c] text-base font-bold">
+            {t.backupSave}
+          </button>
+          <button onClick={() => backupInput.current?.click()} className="min-h-[48px] flex-1 rounded-2xl border border-[#3a3a4c] text-base font-bold">
+            {t.backupLoad}
+          </button>
+          <input
+            ref={backupInput}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (!f) return;
+              importBackup(f)
+                .then((r) => {
+                  setBackupMsg(fmt(t.backupDone, { x: r.added, y: r.total }));
+                  initCollection().then((cc) => setCol({ ...cc }));
+                  setDecks(loadDecks());
+                })
+                .catch(() => setBackupMsg(t.backupError));
+            }}
+          />
+        </div>
+        {backupMsg && <p className="mt-2 text-sm text-[#b4b4c6]">{backupMsg}</p>}
+      </section>
 
       <Link prefetch={false} href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
