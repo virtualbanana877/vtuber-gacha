@@ -7437,5 +7437,40 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-11T10:46:23.200Z"
+ },
+ {
+  "id": "UCYCe2oGptubkEBo2TYBeokQ",
+  "name": "垂石 じゅうぇる / Taruishi Jewel",
+  "thumbnail": "https://yt3.ggpht.com/W3_slLige9qwRLutz70wWxM9bpezcr8iApQVVdVYtLuBifD5srbM4JEEGPyPWNDHIoBTC_Ai8xM=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 373,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-11T12:55:49.869Z"
+ },
+ {
+  "id": "UCdy_lN_MNB_9-qtuzIpvxgg",
+  "name": "泡波メイルch",
+  "thumbnail": "https://yt3.ggpht.com/hRWIQLTLJIR6HRIEyE6l6RbhrhxlHaOXhY7JdVjz0dsPYwBEiMbFJa788YN7my8e42egEHsAIw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 963,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-11T12:22:19.585Z"
+ },
+ {
+  "id": "tw:chigiriyui",
+  "platform": "twitch",
+  "name": "契里ゆい",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/629374d2-0e6c-4d2d-bf98-769ba5e8ea02-profile_image-300x300.png",
+  "subscriberCount": 39,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-11T14:16:18.266Z"
  }
 ]
