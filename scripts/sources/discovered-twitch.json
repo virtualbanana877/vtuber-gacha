@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T11:14:45.077Z",
+ "updatedAt": "2026-12-12T11:29:16.231Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -58315,6 +58315,69 @@
    "followers": 6348,
    "lang": "en",
    "checkedAt": "2026-12-12T11:14:45.067Z"
+  },
+  "rastababy222": {
+   "login": "rastababy222",
+   "twitchId": "667027211",
+   "name": "ラスタちゃん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/94bf56d9-e660-4533-80f6-20d01d7eadad-profile_image-300x300.jpeg",
+   "followers": 447,
+   "lang": "ja",
+   "checkedAt": "2026-12-12T11:29:15.829Z"
+  },
+  "mewyrui": {
+   "login": "mewyrui",
+   "twitchId": "503190311",
+   "name": "mewyrui",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3bd56649-fcb4-4395-9653-df24b3a115dd-profile_image-300x300.jpeg",
+   "followers": 781,
+   "lang": "en",
+   "checkedAt": "2026-12-12T11:29:15.935Z"
+  },
+  "kanarimayo": {
+   "login": "kanarimayo",
+   "twitchId": "435285647",
+   "name": "花鳴まよ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/63607949-76e7-4645-86cc-d3d0f064de50-profile_image-300x300.png",
+   "followers": 1082,
+   "lang": "ja",
+   "checkedAt": "2026-12-12T11:29:15.990Z"
+  },
+  "ririka_tendou": {
+   "login": "ririka_tendou",
+   "twitchId": "550769185",
+   "name": "天堂りりか",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/31df7743-c7e1-4aeb-8333-04e1aa3faa21-profile_image-300x300.png",
+   "followers": 429,
+   "lang": "ja",
+   "checkedAt": "2026-12-12T11:29:16.049Z"
+  },
+  "kitekki": {
+   "login": "kitekki",
+   "twitchId": "711279755",
+   "name": "Kitekki",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/bb90bce0-9fcd-4e8d-bc86-dc50659a5eaa-profile_image-300x300.png",
+   "followers": 1449,
+   "lang": "en",
+   "checkedAt": "2026-12-12T11:29:16.104Z"
+  },
+  "mewsicalmiqo": {
+   "login": "mewsicalmiqo",
+   "twitchId": "131654595",
+   "name": "MewsicalMiqo",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/10dc2632-d861-40ea-8629-c669bc14c6f5-profile_image-300x300.png",
+   "followers": 7599,
+   "lang": "en",
+   "checkedAt": "2026-12-12T11:29:16.165Z"
+  },
+  "pon_131": {
+   "login": "pon_131",
+   "twitchId": "873297383",
+   "name": "0ぽん0",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8140940e-6d25-4fc9-ae24-04287b755fb4-profile_image-300x300.png",
+   "followers": 1407,
+   "lang": "ja",
+   "checkedAt": "2026-12-12T11:29:16.220Z"
   }
  },
  "rejected": [
