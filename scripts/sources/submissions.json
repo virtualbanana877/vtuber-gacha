@@ -7611,5 +7611,52 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-12T09:53:10.714Z"
+ },
+ {
+  "id": "UC4_lsk9Cq4L64FeZWYyLGLg",
+  "name": "ゾンビ天使 すみ",
+  "thumbnail": "https://yt3.ggpht.com/oPI9OJHnikU-jZ-J2gOPlGCDP8SGmcG1RxULEbDlUczYyX-L7zRTaT29Kiz0S0t9HeGKFjIZCg=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 1760,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-12T13:16:18.150Z"
+ },
+ {
+  "id": "UCwP9PCk_TEtUxZlKlumRJRA",
+  "name": "ぷにまるちゃんねる",
+  "thumbnail": "https://yt3.ggpht.com/MZp5Zpgao-nHRvOjYuayJXGXBHHI-6QDczmkXmvDD5F0yH1fstUDOYnNg5HZ_tgAq9JL1pDsHjQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 108,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-12T13:30:38.461Z"
+ },
+ {
+  "id": "UCxRj8sxyMNLzG4pr29XiUEQ",
+  "name": "あむみ睦",
+  "thumbnail": "https://yt3.ggpht.com/zEUi3GQtma1zK1rwpeFCXHFlasLDzQn5sEbsd6TdSk3QzI94we0l5KG4CqIHGYNGGaEjnbjCvQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 497,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-12T13:02:05.951Z"
+ },
+ {
+  "id": "tw:tnb64",
+  "platform": "twitch",
+  "name": "丹波ひぐれ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/79989c84-976c-4bf0-bf9b-6d55dfe439ab-profile_image-300x300.png",
+  "subscriberCount": 376,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-12T13:40:38.990Z"
  }
 ]
