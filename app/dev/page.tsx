@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { VTuber } from "@/lib/types";
 import { channelUrlOf, thumbSm } from "@/lib/types";
 import { fetchData } from "@/lib/data";
+import { ICON_REVIEW_IDS } from "@/lib/iconReview";
 
 // 開発用: 登録データを表(Excel風)で確認・修正するページ。サイト内からはリンクしない。
 // 修正はこのブラウザ(localStorage)に貯まり、「上書きファイルを作る」で現在の overrides.json と
@@ -40,6 +41,7 @@ function reviewOf(v: VTuber): string[] {
   if (group && group !== "Independent" && name === group) rs.push("グループ名と同じ");
   if (ORG_EXACT.includes(name)) rs.push("事務所名そのもの");
   if (/公式/.test(name) || /official/i.test(name)) rs.push("公式っぽい");
+  if (ICON_REVIEW_IDS.has(v.id)) rs.push("アイコンが実写かも");
   return rs;
 }
 
