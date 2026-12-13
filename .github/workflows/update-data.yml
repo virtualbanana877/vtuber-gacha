@@ -33,9 +33,15 @@ jobs:
         continue-on-error: true # 受信箱がまだ無い/失敗しても、通常の更新は続ける
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
         run: |
           rm -rf inbox-data
-          git clone --depth 1 https://github.com/virtualbanana877/vtuber-gacha-inbox.git inbox-data || echo "受信箱リポジトリがまだ無いため、取り込みをスキップします"
+          # 受信箱は非公開化するため、トークン付きで読む(未設定なら公開として読む)
+          if [ -n "$INBOX_TOKEN" ]; then
+            git clone --depth 1 "https://x-access-token:${INBOX_TOKEN}@github.com/virtualbanana877/vtuber-gacha-inbox.git" inbox-data || echo "受信箱の読み込みに失敗したため、取り込みをスキップします"
+          else
+            git clone --depth 1 https://github.com/virtualbanana877/vtuber-gacha-inbox.git inbox-data || echo "受信箱リポジトリがまだ無いため、取り込みをスキップします"
+          fi
           if [ -d inbox-data/s ] || [ -d inbox-data/q ]; then INBOX_DIR=inbox-data node scripts/sync-inbox.mjs; fi
 
       # 予約の確認は枠の消費が小さいので、探索より先に回す(探索が枠を食い切ると予約が永遠に流れないため)
