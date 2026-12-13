@@ -8033,5 +8033,41 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-13T03:09:16.485Z"
+ },
+ {
+  "id": "UCU3OAmWIPwCCQU1QgNR14kA",
+  "name": "merrow Ch.",
+  "thumbnail": "https://yt3.ggpht.com/MhOABq-AFwCJuBIBmJRHZM8Yzp9wmnK86StFUqoCFVffMcfd9pDsyP1CT0DrdA7NtC_SvHlee-g=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 463,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-13T06:26:15.482Z"
+ },
+ {
+  "id": "UCvyVaTz3ByHWjAcBLthS6lg",
+  "name": "ミュー☆人工知能系Vtuber",
+  "thumbnail": "https://yt3.ggpht.com/lwLSm2PeX3b6UORX02aUfIETIYUaW44zttTpFejtfvhiTKUMJluOTkv-GLvYZ4wVLyzye9rsHQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 1380,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-13T05:38:10.261Z"
+ },
+ {
+  "id": "tw:ameiro_229",
+  "platform": "twitch",
+  "name": "あめいろ_229",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/09d9d34f-8fec-4fca-bc7b-c52ba4e085b0-profile_image-300x300.png",
+  "subscriberCount": 194,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-13T04:48:22.657Z"
  }
 ]
