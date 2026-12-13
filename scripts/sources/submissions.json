@@ -8162,5 +8162,52 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-13T12:24:14.651Z"
+ },
+ {
+  "id": "UC6EDvw03eg0IKUMi4jMviMw",
+  "name": "常磐イツキ",
+  "thumbnail": "https://yt3.ggpht.com/Q2clW92akbnMrmaYHdT-I3iG9F8ywoXLMhejenP3RxOEdj2B4-zX1ZebJ2GZgGL2JXtRAimBsw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 6470,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-13T15:06:56.114Z"
+ },
+ {
+  "id": "UCZ0SaQMbSnPdLbH_3EAt64w",
+  "name": "暗黒モノリス",
+  "thumbnail": "https://yt3.ggpht.com/4Suav7asIzgQ5XWrYbSci3t7R6Ym1NEyDHl4tYhsUq-BII3hbp-ZU2SHJBRafS6bX4akB8Gayw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 61,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-13T14:55:44.284Z"
+ },
+ {
+  "id": "tw:absolutelolita",
+  "platform": "twitch",
+  "name": "夕影あかね",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/40e00544-8bec-42eb-afa4-170a5a94760a-profile_image-300x300.png",
+  "subscriberCount": 67,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-13T14:54:17.597Z"
+ },
+ {
+  "id": "tw:emyublackmonolith",
+  "platform": "twitch",
+  "name": "夕影とばり",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f03ab774-df6c-459e-8aee-b7ba44e169dd-profile_image-300x300.png",
+  "subscriberCount": 23,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-13T14:55:13.872Z"
  }
 ]
