@@ -9,12 +9,21 @@ import { DATA_BASE } from "@/lib/data";
 type Props = { searchParams: { id?: string } };
 
 // ?id=xxx のときだけ、そのVtuberの名前をOGPに載せる
-export function generateMetadata({ searchParams }: Props): Metadata {
+// データは画面と同じくGitHubの最新ファイルを読む(デプロイ同梱のコピーは古いままになるため)。
+// 取れなかった時だけ同梱コピーに落とす。
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   if (!searchParams.id) return {};
   try {
-    const file = path.join(process.cwd(), "public/data/vtubers.json");
-    const list: VTuber[] = JSON.parse(fs.readFileSync(file, "utf-8"));
-    const v = list.find((x) => x.id === searchParams.id);
+    let list: VTuber[] | null = null;
+    try {
+      const res = await fetch(`${DATA_BASE}/vtubers.json`, { next: { revalidate: 3600 } });
+      if (res.ok) list = await res.json();
+    } catch { /* 同梱コピーへ */ }
+    if (!list) {
+      const file = path.join(process.cwd(), "public/data/vtubers.json");
+      list = JSON.parse(fs.readFileSync(file, "utf-8"));
+    }
+    const v = list!.find((x) => x.id === searchParams.id);
     if (!v) return {};
     const title = `運命のVは「${v.name}」`;
     const desc = [
