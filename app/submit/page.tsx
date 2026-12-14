@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { fmt } from "@/lib/i18n";
 import SiteHeader from "@/components/SiteHeader";
@@ -11,6 +11,8 @@ type Result = { phase: Phase; message: string };
 export default function SubmitPage() {
   const { t } = useLang();
   const [url, setUrl] = useState("");
+  const [website, setWebsite] = useState("");
+  const openedAt = useRef(Date.now());
   const [result, setResult] = useState<Result>({ phase: "idle", message: "" });
 
   const send = async () => {
@@ -20,7 +22,7 @@ export default function SubmitPage() {
       const r = await fetch("/api/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, website, openedAt: openedAt.current }),
       });
       const j = await r.json().catch(() => ({}));
       const name = String(j.name ?? "");
@@ -70,6 +72,7 @@ export default function SubmitPage() {
         inputMode="url"
         className="mt-5 min-h-[52px] w-full rounded-2xl border border-[#3a3a4c] bg-transparent px-4 text-base outline-none"
       />
+      <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <button
         onClick={send}
         disabled={!url.trim() || result.phase === "sending"}

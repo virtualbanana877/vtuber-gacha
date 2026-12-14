@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, passwordLocked, recordPasswordFail, recordPasswordSuccess, sleep } from "@/lib/guard";
 
 // /dev 画面からの上書き(overrides.json)を、パスワード確認のうえで GitHub に直接コミットする。
 // 必要な環境変数(Vercel): DEV_PASSWORD / GITHUB_REPO / GITHUB_TOKEN_SUBMIT (投稿フォームと同じトークンでよい)
@@ -63,9 +64,13 @@ export async function POST(req: Request) {
     password = String(body?.password ?? "");
     editsRaw = body?.edits;
   } catch { /* JSONでなければ無効扱い */ }
+  const ip = clientIp(req);
+  if (passwordLocked(ip)) return json({ code: "locked" }, 429);
   if (!password || password !== DEV_PASSWORD) {
+    await sleep(recordPasswordFail(ip));
     return json({ code: "wrong_password" }, 401);
   }
+  recordPasswordSuccess(ip);
   const edits = sanitize(editsRaw);
   if (!edits) return json({ code: "invalid" }, 400);
 

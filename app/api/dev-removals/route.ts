@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientIp, passwordLocked, recordPasswordFail, recordPasswordSuccess, sleep } from "@/lib/guard";
 import { inboxRepoOf, inboxListDir, inboxReadJson } from "@/lib/inbox";
 
 // /dev 画面から、削除依頼(scripts/sources/removal-requests.json)の状態を変える。
@@ -80,7 +81,13 @@ export async function POST(req: Request) {
     at = String(body?.at ?? "");
     status = String(body?.status ?? "");
   } catch { /* JSONでなければ無効扱い */ }
-  if (!password || password !== DEV_PASSWORD) return json({ code: "wrong_password" }, 401);
+  const ip = clientIp(req);
+  if (passwordLocked(ip)) return json({ code: "locked" }, 429);
+  if (!password || password !== DEV_PASSWORD) {
+    await sleep(recordPasswordFail(ip));
+    return json({ code: "wrong_password" }, 401);
+  }
+  recordPasswordSuccess(ip);
   if (!id || !at || (status !== "rejected" && status !== "done")) return json({ code: "invalid" }, 400);
 
   try {

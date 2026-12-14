@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { useLang } from "@/components/LangProvider";
@@ -12,6 +12,8 @@ export default function RemovePage() {
   const [url, setUrl] = useState("");
   const [reason, setReason] = useState("");
   const [contact, setContact] = useState("");
+  const [website, setWebsite] = useState("");
+  const openedAt = useRef(Date.now());
   const [result, setResult] = useState<Result>({ phase: "idle", message: "" });
 
   const send = async () => {
@@ -22,7 +24,7 @@ export default function RemovePage() {
       const r = await fetch("/api/remove", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, reason, contact }),
+        body: JSON.stringify({ url, reason, contact, website, openedAt: openedAt.current }),
       });
       const j = await r.json().catch(() => ({}));
       switch (j.code) {
@@ -82,6 +84,7 @@ export default function RemovePage() {
         onChange={(e) => setContact(e.target.value)}
         className={inputCls}
       />
+      <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       <button
         onClick={send}
         disabled={!url.trim() || result.phase === "sending"}
