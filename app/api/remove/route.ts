@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { inboxRepoOf, inboxCreateFile, inboxListDir, inboxReadJson, safeName } from "@/lib/inbox";
+import { isBotTrap } from "@/lib/guard";
+import { loadLatestList } from "@/lib/serverData";
 
 // 掲載の削除依頼を受け付ける。チャンネルが実在し、サイトに掲載されていることを確認してから、
 // GitHubリポジトリの scripts/sources/removal-requests.json に「保留中」として追記する。
@@ -47,14 +49,9 @@ async function readRequests(repo: string, token: string, branch: string): Promis
   return { list: Array.isArray(parsed) ? (parsed as RemovalRequest[]) : [], sha: j.sha as string | undefined };
 }
 
-function listedName(id: string): string | null {
-  try {
-    const file = path.join(process.cwd(), "public/data/vtubers.json");
-    const list: { id: string; name: string }[] = JSON.parse(fs.readFileSync(file, "utf-8"));
-    return list.find((v) => v.id === id)?.name ?? null;
-  } catch {
-    return null;
-  }
+async function listedName(id: string): Promise<string | null> {
+  const list = await loadLatestList();
+  return list.find((v) => v.id === id)?.name ?? null;
 }
 
 export async function POST(req: Request) {
@@ -65,6 +62,7 @@ export async function POST(req: Request) {
   let url = "", reason = "", contact = "";
   try {
     const b = await req.json();
+    if (isBotTrap(b ?? {})) return json({ code: "ok" }); // 自動送信は受け付けた顔で捨てる
     url = String(b?.url ?? "");
     reason = String(b?.reason ?? "").slice(0, 1000);
     contact = String(b?.contact ?? "").slice(0, 200);
@@ -93,7 +91,7 @@ export async function POST(req: Request) {
     if (!id) return json({ code: "invalid" }, 400);
 
     // サイトに掲載されている人だけを受ける
-    const name = listedName(id);
+    const name = await listedName(id);
     if (!name) return json({ code: "not_found" }, 404);
 
     const { list, sha } = await readRequests(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch);

@@ -1,3 +1,4 @@
+import { loadLatestMeta } from "@/lib/serverData";
 import { ImageResponse } from "next/og";
 import fs from "node:fs";
 import path from "node:path";
@@ -42,11 +43,8 @@ function loadBase(): string | null {
 
 export async function GET(req: Request) {
   try {
-    let count = 0;
-    try {
-      const meta = JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/meta.json"), "utf-8"));
-      count = meta.count ?? 0;
-    } catch { /* 人数が読めないときはピルを出さない */ }
+    const meta = await loadLatestMeta();
+    const count = meta?.count ?? 0;
     const font = await loadFont();
     const base = loadBase();
     if (!font || !base) throw new Error("assets unavailable");

@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { inboxRepoOf, inboxCreateFile, inboxFileExists, safeName } from "@/lib/inbox";
+import { isBotTrap } from "@/lib/guard";
+import { loadLatestList } from "@/lib/serverData";
 
 // 投稿されたYouTubeチャンネルを検証して、GitHubリポジトリの scripts/sources/submissions.json に追加する。
 // 追加された分は、次回のデータ統合(GitHub Actions の update-data、または手元の npm run data)で vtubers.json に入り、サイトに反映される。
@@ -104,7 +106,11 @@ export async function POST(req: Request) {
   }
 
   let url = "";
-  try { url = String((await req.json())?.url ?? ""); } catch { /* JSONでなければ無効扱い */ }
+  try {
+    const b = await req.json();
+    if (isBotTrap(b ?? {})) return json({ code: "queued" }); // 自動送信は受け付けた顔で捨てる
+    url = String(b?.url ?? "");
+  } catch { /* JSONでなければ無効扱い */ }
   const q = parseInput(url);
   if (!q) return json({ code: "invalid" }, 400);
   if (q.twitch) return handleTwitch(q.twitch, branch);
@@ -138,12 +144,8 @@ export async function POST(req: Request) {
     }
     const id: string = ch.id;
 
-    // すでに本データにいるか(同梱の vtubers.json で確認)
-    try {
-      const file = path.join(process.cwd(), "public/data/vtubers.json");
-      const list: { id: string }[] = JSON.parse(fs.readFileSync(file, "utf-8"));
-      if (list.some((v) => v.id === id)) return json({ code: "already", name: title });
-    } catch { /* 読めなければ重複チェックなしで続行 */ }
+    // すでに本データにいるか(最新の登録データで確認)
+    if ((await loadLatestList()).some((v) => v.id === id)) return json({ code: "already", name: title });
 
     const { list, sha } = await readSubmissions(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch);
     if (list.some((v) => v.id === id)) return json({ code: "already", name: title });
@@ -234,11 +236,7 @@ async function handleTwitch(login: string, branch: string) {
     const id = `tw:${login}`;
     const name: string = user.display_name;
 
-    try {
-      const file = path.join(process.cwd(), "public/data/vtubers.json");
-      const list2: { id: string }[] = JSON.parse(fs.readFileSync(file, "utf-8"));
-      if (list2.some((v) => v.id === id)) return json({ code: "already", name });
-    } catch { /* 読めなければ重複チェックなしで続行 */ }
+    if ((await loadLatestList()).some((v) => v.id === id)) return json({ code: "already", name });
 
     const { list, sha } = await readSubmissions(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, branch);
     if (list.some((v) => v.id === id)) return json({ code: "already", name });

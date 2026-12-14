@@ -2,21 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import { loadLatestMeta } from "@/lib/serverData";
 
 export const metadata = { title: "出典・免責・プライバシー | 運命のVガチャ" };
 
-function readMeta(): { generatedAt: string; count: number } | null {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/meta.json"), "utf-8"));
-  } catch {
-    return null;
-  }
-}
+
 
 const ext = { target: "_blank", rel: "noopener noreferrer", className: "underline" };
 
-export default function About() {
-  const m = readMeta();
+export default async function About() {
+  const m = await loadLatestMeta();
   const date = m ? new Date(m.generatedAt).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" }) : null;
   return (
     <main className="mx-auto w-full max-w-[560px] px-6 py-12 text-sm leading-7">

@@ -1,3 +1,4 @@
+import { loadLatestList } from "@/lib/serverData";
 import { ImageResponse } from "next/og";
 import fs from "node:fs";
 import path from "node:path";
@@ -29,13 +30,7 @@ function loadFonts() {
   return fontCache;
 }
 
-function loadList(): VTuber[] {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/vtubers.json"), "utf-8")) as VTuber[];
-  } catch {
-    return [];
-  }
-}
+
 
 // アイコンは先に取得して埋め込む(1つ取れなくても画像全体を落とさないため)
 async function toDataUri(url: string): Promise<string | null> {
@@ -54,7 +49,7 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const ids = (searchParams.get("m") ?? "").split(",").filter(Boolean).slice(0, 12);
   const name = (searchParams.get("n") ?? "デッキ").slice(0, 40);
-  const list = loadList();
+  const list = await loadLatestList();
   const byId = new Map(list.map((v) => [v.id, v]));
   const members = ids.map((id) => byId.get(id)).filter(Boolean) as VTuber[];
   if (!members.length) return Response.redirect(new URL("/og", req.url), 302);

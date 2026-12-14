@@ -5,22 +5,15 @@ import Link from "next/link";
 import type { VTuber} from "@/lib/types";
 import { channelUrlOf} from "@/lib/types";
 import SiteHeader from "@/components/SiteHeader";
+import { loadLatestList } from "@/lib/serverData";
 
 // デッキ共有の受け皿ページ。Xに貼られたURLを開くと、デッキの中身が見える。
 // og:image は /og/deck の生成画像(メンバーを並べたカード画像)を指す。
 type SP = { m?: string; n?: string};
 
-function loadList(): VTuber[] {
-try {
-return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/vtubers.json"), "utf-8")) as VTuber[];
-} catch {
-return [];
-}
-}
-
-function membersOf(sp: SP): { name: string; members: VTuber[]} {
+async function membersOf(sp: SP): Promise<{ name: string; members: VTuber[]}> {
 const ids = (sp.m?? "").split(",").filter(Boolean).slice(0, 12);
-const byId = new Map(loadList().map((v) => [v.id, v]));
+const byId = new Map((await loadLatestList()).map((v) => [v.id, v]));
 return {
 name: (sp.n?? "デッキ").slice(0, 40),
 members: ids.map((id) => byId.get(id)).filter(Boolean) as VTuber[],
@@ -29,7 +22,7 @@ members: ids.map((id) => byId.get(id)).filter(Boolean) as VTuber[],
 
 export async function generateMetadata({ searchParams}: { searchParams: Promise<SP>}): Promise<Metadata> {
 const sp = await searchParams;
-const { name, members} = membersOf(sp);
+const { name, members} = await membersOf(sp);
 const q = new URLSearchParams({ m: (sp.m?? "").slice(0, 400), n: name});
 const title = `デッキ編成 | 運命のVガチャ`;
 const description = members.length
@@ -45,7 +38,7 @@ twitter: { card: "summary_large_image", title, description, images: [`/og/deck?$
 
 export default async function DeckPage({ searchParams}: { searchParams: Promise<SP>}) {
 const sp = await searchParams;
-const { name, members} = membersOf(sp);
+const { name, members} = await membersOf(sp);
 return (
 <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-8 pt-12 md:max-w-3xl">
 <SiteHeader />
