@@ -79,11 +79,20 @@ const lastUpload = async (id) =>
 const latestVideoId = async (id) =>
   (await api("playlistItems", { part: "contentDetails", playlistId: "UU" + id.slice(2), maxResults: 1 })).items?.[0]?.contentDetails?.videoId ?? null;
 
-const judge = (it) => {
+const judgeBase = (it) => {
   const s = it.snippet ?? {};
   const title = s.title ?? "", desc = s.description ?? "";
-  return IS_V.test(`${title}\n${desc}`) && !BRACKET_ONLY.test(title) && !BAD_TITLE.test(title) && !BAD_DESC.test(desc) && Number(it.statistics?.videoCount ?? 0) >= 1;
+  return !BRACKET_ONLY.test(title) && !BAD_TITLE.test(title) && !BAD_DESC.test(desc) && Number(it.statistics?.videoCount ?? 0) >= 1;
 };
+const judge = (it) => {
+  const s = it.snippet ?? {};
+  return IS_V.test(`${s.title ?? ""}\n${s.description ?? ""}`) && judgeBase(it);
+};
+// 名前や説明にVtuberの語が無くても、「バーチャル」か単独の「V」が入っていて、
+// 登録済みのVの登録チャンネル等からこの人数以上に辿れたら採用する
+// (相互のV同士は登録し合っていることが多いため)
+const LINK_MIN = 2;
+const IS_V_WEAK = /バーチャル|virtual|(?<![a-z])v(?![a-z])/i;
 const langOf = (it) => {
   const s = it.snippet ?? {}, t = `${s.title ?? ""}${s.description ?? ""}`;
   if (s.country === "JP" || /[\u3040-\u30ff]/.test(t)) return "jp";
@@ -100,7 +109,7 @@ const toRec = (it, old = {}) => {
 
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf-8")) : { accepted: {}, rejected: [] };
 const usage = cache.usage?.day === today ? cache.usage : { day: today, search: 0, units: 0 };
-cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= [];
+cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= []; cache.links ??= {};
 cache.videoCounts ??= {}; cache.videoLangs ??= {}; cache.photos ??= {}; cache.subs ??= {};
 // Twitch/bilibili のみの人(tw:/bili:)は YouTube API では確認できない。既知リスト経由で紛れ込むと
 // 「チャンネルが消えた(-1)」扱いになり、統合時に全員消えてしまうため、確認用マップからは外しておく
@@ -148,15 +157,21 @@ try {
       console.log(`たどる: 今回 ${todo.length}件(シード全体 ${seeds.length}件)`);
       const u0 = usage.units;
       let n = 0;
+      const noteLink = (seed, c) => {
+        found.add(c);
+        if (cache.accepted[c] || known.has(c)) return;
+        const arr = cache.links[c] ??= [];
+        if (arr.length < LINK_MIN && !arr.includes(seed)) arr.push(seed);
+      };
       for (const id of todo) {
         if (usage.units - u0 >= CRAWL_UNITS) break;
         const sec = await api("channelSections", { part: "contentDetails", channelId: id }, true);
-        for (const x of sec.items ?? []) for (const c of x.contentDetails?.channels ?? []) found.add(c);
+        for (const x of sec.items ?? []) for (const c of x.contentDetails?.channels ?? []) noteLink(id, c);
         // 登録チャンネルは50件で止めず、ページをたどって全部見る(最大10ページ=500件、1ページ1ユニット)
         let subToken;
         for (let page = 0; page < 10; page++) {
           const sub = await api("subscriptions", { part: "snippet", channelId: id, maxResults: 50, ...(subToken ? { pageToken: subToken } : {}) }, true);
-          for (const x of sub.items ?? []) { const c = x.snippet?.resourceId?.channelId; if (c) found.add(c); }
+          for (const x of sub.items ?? []) { const c = x.snippet?.resourceId?.channelId; if (c) noteLink(id, c); }
           subToken = sub.nextPageToken;
           if (!subToken) break;
         }
@@ -171,6 +186,9 @@ try {
   }
 
   // 2) 新しい候補だけを詳しく調べて、Vtuberらしいものを残す(前回の持ち越し分も含む)
+  for (const [id, arr] of Object.entries(cache.links)) {
+    if (arr.length >= LINK_MIN && rejected.has(id)) { rejected.delete(id); found.add(id); }
+  }
   queue = [...new Set([...cache.pending, ...found])].filter((id) => !cache.accepted[id] && !rejected.has(id) && !known.has(id));
   queueReady = true;
   console.log(`判定する候補: ${queue.length}件`);
@@ -180,7 +198,11 @@ try {
     const info = await channels(chunk);
     for (const id of chunk) {
       const it = info.get(id);
-      if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; }
+      if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; delete cache.links[id]; }
+      else if (it && judgeBase(it) && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
+        cache.accepted[id] = { ...toRec(it), viaLinks: true }; ok.push(id); added++; delete cache.links[id];
+        console.log(`弱い語+リンク採用(${LINK_MIN}人以上): ${it.snippet?.title ?? id}`);
+      }
       else { rejected.add(id); rejectedNew++; }
     }
   }
@@ -191,7 +213,7 @@ try {
   const latest = await channels(cur);
   for (const id of cur) {
     const it = latest.get(id);
-    if (it && judge(it)) cache.accepted[id] = toRec(it, cache.accepted[id]);
+    if (it && (judge(it) || (cache.accepted[id].viaLinks && judgeBase(it)))) cache.accepted[id] = toRec(it, cache.accepted[id]);
     else { delete cache.accepted[id]; removed++; if (it) rejected.add(id); } // 消えた or 今の基準で外れたものを整理
   }
 
@@ -252,7 +274,7 @@ try {
   console.warn(`\n${e.message}`);
 } finally {
   mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
-  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt, videoCounts: cache.videoCounts, videoLangs: cache.videoLangs, photos: cache.photos, subs: cache.subs,
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, links: cache.links, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt, videoCounts: cache.videoCounts, videoLangs: cache.videoLangs, photos: cache.photos, subs: cache.subs,
     pending: (queueReady ? queue.slice(done) : [...new Set([...cache.pending, ...found])]).slice(0, 300000) }));
   console.log(`今日の累計: 検索 ${usage.search}回・その他 ${usage.units}ユニット / 今回の追加 ${added}件 / 削除 ${removed}件 / 採用済み合計 ${Object.keys(cache.accepted).length}件`);
 }
