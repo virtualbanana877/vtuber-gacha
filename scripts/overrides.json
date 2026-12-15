@@ -966,5 +966,8 @@
   },
   "UCf9vF-dvaOf76oG7-UYxaCQ": {
     "group": "バーチャルあっとほぉーむカフェ"
+  },
+  "tw:necros": {
+    "exclude": true
   }
 }
