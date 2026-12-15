@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T00:35:34.948Z",
+ "updatedAt": "2026-12-15T00:38:15.324Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -66117,6 +66117,50 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/392e0ed8-45a5-4cd8-baca-20bfebd1a607-profile_image-300x300.png",
    "followers": 447,
    "checkedAt": "2026-12-15T00:35:34.941Z"
+  },
+  "vixen": {
+   "login": "vixen",
+   "twitchId": "95037839",
+   "name": "Vixen",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f4170fe2-75e0-477c-933f-b6acfd134a4e-profile_image-300x300.png",
+   "followers": 9416,
+   "lang": "en",
+   "checkedAt": "2026-12-15T00:38:14.934Z"
+  },
+  "natthecatgirl": {
+   "login": "natthecatgirl",
+   "twitchId": "803235817",
+   "name": "natthecatgirl",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7639a5be-bf79-4fbc-b457-fcae7414f6ed-profile_image-300x300.png",
+   "followers": 1426,
+   "lang": "en",
+   "checkedAt": "2026-12-15T00:38:15.077Z"
+  },
+  "braysperspective": {
+   "login": "braysperspective",
+   "twitchId": "54552066",
+   "name": "BraysPerspective",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/84748589-73b9-48ac-8d52-2d775cababde-profile_image-300x300.png",
+   "followers": 2183,
+   "lang": "en",
+   "checkedAt": "2026-12-15T00:38:15.134Z"
+  },
+  "exodrifter_": {
+   "login": "exodrifter_",
+   "twitchId": "263129102",
+   "name": "exodrifter_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7f2450b4-d769-4830-bc68-51f671b2b1d8-profile_image-300x300.jpeg",
+   "followers": 1830,
+   "lang": "en",
+   "checkedAt": "2026-12-15T00:38:15.195Z"
+  },
+  "rituiito": {
+   "login": "rituiito",
+   "twitchId": "1618301943",
+   "name": "りついーと0524",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b8e93b3b-264b-47ea-8f8e-edc9cb93f57e-profile_image-300x300.png",
+   "followers": 12,
+   "checkedAt": "2026-12-15T00:38:15.317Z"
   }
  },
  "rejected": [
