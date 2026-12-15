@@ -66,12 +66,16 @@ export async function fetchData<T = unknown>(name: "vtubers.json" | "meta.json")
   if (name !== "vtubers.json") return (await fetchJson<T>(name)).data;
   // まず小さな meta.json で現在の版を確認し、端末の保存と同じ版なら保存コピーを使う
   let generatedAt: string | null = null;
+  let count: number | null = null;
   try {
-    const meta = (await fetchJson<{ generatedAt?: string }>("meta.json")).data;
+    const meta = (await fetchJson<{ generatedAt?: string; count?: number }>("meta.json")).data;
     generatedAt = meta?.generatedAt ?? null;
+    count = meta?.count ?? null;
   } catch { /* 版が分からなければ通常の取得に進む */ }
   const saved = await idbGet();
-  if (saved && generatedAt && saved.generatedAt === generatedAt) return saved.data as T;
+  // 版が同じでも人数が食い違う保存コピーは、古い本体に新しい版の印が付いたものなので使わない
+  if (saved && generatedAt && saved.generatedAt === generatedAt
+    && (count === null || (Array.isArray(saved.data) && saved.data.length === count))) return saved.data as T;
   try {
     const { data, fromGitHub } = await fetchJson<T>(name, generatedAt);
     // 同梱コピー(古い可能性あり)に新しい版の印を付けて保存すると、古いデータが居座ってしまう。
