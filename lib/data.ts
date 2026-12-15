@@ -6,9 +6,12 @@
 export const DATA_BASE = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/public/data";
 
 // fromGitHub が false の時は、同梱コピー(古い可能性がある)を読んだという意味
-async function fetchJson<T = unknown>(name: "vtubers.json" | "meta.json"): Promise<{ data: T; fromGitHub: boolean }> {
+async function fetchJson<T = unknown>(name: "vtubers.json" | "meta.json", version?: string | null): Promise<{ data: T; fromGitHub: boolean }> {
   try {
-    const r = await fetch(`${DATA_BASE}/${name}`);
+    // meta.json は版の確認用なので、ブラウザのキャッシュに古い版を掴ませない。
+    // vtubers.json は版を付けて取り、古い本体がキャッシュから返るのを防ぐ
+    const url = version ? `${DATA_BASE}/${name}?v=${encodeURIComponent(version)}` : `${DATA_BASE}/${name}`;
+    const r = await fetch(url, name === "meta.json" ? { cache: "no-store" } : undefined);
     if (!r.ok) throw new Error(`data fetch ${r.status}`);
     return { data: (await r.json()) as T, fromGitHub: true };
   } catch {
@@ -70,7 +73,7 @@ export async function fetchData<T = unknown>(name: "vtubers.json" | "meta.json")
   const saved = await idbGet();
   if (saved && generatedAt && saved.generatedAt === generatedAt) return saved.data as T;
   try {
-    const { data, fromGitHub } = await fetchJson<T>(name);
+    const { data, fromGitHub } = await fetchJson<T>(name, generatedAt);
     // 同梱コピー(古い可能性あり)に新しい版の印を付けて保存すると、古いデータが居座ってしまう。
     // 端末キャッシュへ保存するのは GitHub から取れた時だけにする。
     if (generatedAt && fromGitHub) void idbSet({ generatedAt, data });
