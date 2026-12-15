@@ -8560,5 +8560,87 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-15T01:20:46.701Z"
+ },
+ {
+  "id": "UCBtkkLkUalbPNeACVGdWRFg",
+  "name": "Hotel The Wickerman",
+  "thumbnail": "https://yt3.ggpht.com/1jxUy_dj2-tPIgXf1bZd0PdQvUff2npucPN5VxiXOqtgCoOfBptTLGFR3ibsPpR25Yp6ib9LsQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 266,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T05:21:54.789Z"
+ },
+ {
+  "id": "UCMlEpRCO5tC9R5UujMYqkZw",
+  "name": "しくねうに Shikune Uni",
+  "thumbnail": "https://yt3.ggpht.com/1MgLkB6_KM__oDGtmw-Y-N2dndvrQeMNCGZEOgAQrLMf4kt0pOC4d62ExtsjfXSC8O72BncxPw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 870,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T03:43:16.223Z"
+ },
+ {
+  "id": "UCRMH-j3o248-1q1cBQkpMTw",
+  "name": "マルガリ Games",
+  "thumbnail": "https://yt3.ggpht.com/Xlyic81i6RNexupNZHV5svsD-MTHOp3hB_FDpVNos5Qe_h5trwH6oo2gduIyxUoGcQTT9WYo=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 2580,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T03:52:05.234Z"
+ },
+ {
+  "id": "UCayt__XrkhyOeIPJhJffXDw",
+  "name": "Nemuri channel - 眠海ねむり",
+  "thumbnail": "https://yt3.ggpht.com/nVIpvowTaA-hBywNJ89jQpNOxesORnhqZLwym0Rp80wVBB_CeZs8yqe0bvxSUvnA1u9pIVT7=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 537,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T02:57:50.326Z"
+ },
+ {
+  "id": "UCg0OOY_lDzIEwOL3za-SpfQ",
+  "name": "쇼카",
+  "thumbnail": "https://yt3.ggpht.com/09S_njOSWWwnxHmMETmmLS8Lb6dqY1m_XMnjHiKBGMgZH3lOh31aM6Ml7E39iKsYbSeCR5YN1A=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 5420,
+  "language": [
+   "kr"
+  ],
+  "country": "KR",
+  "isActive": true,
+  "submittedAt": "2026-12-15T03:49:31.820Z"
+ },
+ {
+  "id": "UCpG5heHh4pbKeZgzLQmrmUg",
+  "name": "ルプゥ・ソルシエール",
+  "thumbnail": "https://yt3.ggpht.com/eTtYx-zyDTcJ0l93ARgarR4k089m6035vY9mVezQdwU-bSmCAKY3ZZN2lqrnVD-sZPxyAvTBpQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 353,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T03:03:23.029Z"
+ },
+ {
+  "id": "tw:tatemaki195",
+  "platform": "twitch",
+  "name": "縦輪寺マキオ",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/b85fd06d-867d-4bbf-934c-c7e35a7e29c8-profile_image-300x300.png",
+  "subscriberCount": 65,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T05:19:56.869Z"
  }
 ]
