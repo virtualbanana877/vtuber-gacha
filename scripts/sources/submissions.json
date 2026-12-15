@@ -8642,5 +8642,87 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-15T05:19:56.869Z"
+ },
+ {
+  "id": "UCCL72uA23hexDSznRmj4bOw",
+  "name": "竹相カギChannel",
+  "thumbnail": "https://yt3.ggpht.com/AvMLyDw941E_ssnvp9PH2v4xh9xwgO1sDirCCWvFKM_TgzJhIrUdBF7BFEyZpRUulSTSjlGK=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 575,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T07:33:21.253Z"
+ },
+ {
+  "id": "UCU5fN8Y2adj4xs8g-CjtaOQ",
+  "name": "七浦うるむ",
+  "thumbnail": "https://yt3.ggpht.com/o0PrW4hNcTGOuZgmPajKiDcu5qnjFAC1WDc_8zRW6Bz9kHNNVgHEbrLWElCWRUYZd44Hm9Cu3A=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 126,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T05:55:33.055Z"
+ },
+ {
+  "id": "UCUHtD0aTPuxGMfeORSZ66iQ",
+  "name": "春東木 白夜@新人VTuber",
+  "thumbnail": "https://yt3.ggpht.com/WT4uByJVL-QYVgVehDEzf2oh4-0Eg-R8I9V-7TZIcf2-mmwpMtjQ49ppcHlT_s8Oy8yf6K_sqLQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 41,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T06:11:18.862Z"
+ },
+ {
+  "id": "UC_GP_gz6-g6vcG3jiHWE5WQ",
+  "name": "チマツちゃん",
+  "thumbnail": "https://yt3.ggpht.com/DkYsX4QweqOS9XBT2m-WXYKXpdfRPIsWlX4UV_hCGxBI8vIU_a3Wr3kqs4H1nZDP1HyHGq1OdA=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 86,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T06:12:18.557Z"
+ },
+ {
+  "id": "UCoU54DL9hiYBqE8Ze7lBr9w",
+  "name": "酒益みいのSaeki Miino",
+  "thumbnail": "https://yt3.ggpht.com/bQmEnX5sOaRo9NSlsqfEFbqpBlhhv2z-BWrseS8jtiQyPJ1GYKfNKZNmhocfxaHd28YOXK62FQ=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 3230,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T06:23:28.275Z"
+ },
+ {
+  "id": "UCq7ZkxaqkBP6p20JGxXGZAQ",
+  "name": "緋音 永逞 / Hion Nayuta",
+  "thumbnail": "https://yt3.ggpht.com/iyruxiLMxe77uc470nnxOccvhZwUyfUzwYOrafAw58kDHEQtJg8WWZ7fAvrxOfczkJw3ju4zLBs=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 54,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-15T08:27:25.649Z"
+ },
+ {
+  "id": "tw:neru_irm",
+  "platform": "twitch",
+  "name": "入間ねる",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/c570bde2-8de7-4f9e-ac0a-89492453e2dd-profile_image-300x300.png",
+  "subscriberCount": 1197,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-15T07:26:08.220Z"
  }
 ]
