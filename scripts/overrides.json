@@ -2021,5 +2021,20 @@
   },
   "tw:carmella": {
     "exclude": true
+  },
+  "tw:xpaawish": {
+    "exclude": true
+  },
+  "tw:razor_ct": {
+    "exclude": true
+  },
+  "tw:warwick": {
+    "exclude": true
+  },
+  "tw:arar": {
+    "exclude": true
+  },
+  "tw:eshego": {
+    "exclude": true
   }
 }
