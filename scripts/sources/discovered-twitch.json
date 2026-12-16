@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T13:31:41.977Z",
+ "updatedAt": "2026-12-16T13:41:59.371Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -71539,6 +71539,33 @@
    "followers": 5415,
    "lang": "zh",
    "checkedAt": "2026-12-16T13:28:10.827Z"
+  },
+  "moonbeancloud": {
+   "login": "moonbeancloud",
+   "twitchId": "1440231878",
+   "name": "moonbeancloud",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1484ac40-8c3a-4ed4-a6e1-109996a5fda3-profile_image-300x300.png",
+   "followers": 648,
+   "lang": "en",
+   "checkedAt": "2026-12-16T13:41:59.198Z"
+  },
+  "ahrity1": {
+   "login": "ahrity1",
+   "twitchId": "947830131",
+   "name": "Ahrity1",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/22214934-fd04-46ba-b959-6273f159e7c3-profile_image-300x300.png",
+   "followers": 1668,
+   "lang": "pt",
+   "checkedAt": "2026-12-16T13:41:59.284Z"
+  },
+  "meepoliz": {
+   "login": "meepoliz",
+   "twitchId": "1119571755",
+   "name": "MEEPOliz",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f9d417fa-3d34-4f97-9827-b02f15d18fe6-profile_image-300x300.png",
+   "followers": 1633,
+   "lang": "en",
+   "checkedAt": "2026-12-16T13:41:59.362Z"
   }
  },
  "rejected": [
