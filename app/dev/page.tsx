@@ -19,6 +19,7 @@ const LS_KEY = "dev-pending-overrides";
 const OVR_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/overrides.json";
 const REQ_URL = "https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/sources/removal-requests.json";
 type RemovalReq = { id: string; name: string; url?: string; reason?: string; contact?: string; at?: string; status?: string };
+type CorrectionReq = { id: string; name?: string; group?: string; url?: string; field?: string; value?: string; contact?: string; at?: string; status?: string };
 type SortKey = "name" | "subs" | "group";
 type Edit = Partial<Pick<VTuber, "name" | "nameEn" | "group" | "language" | "subscriberCount" | "thumbnail" | "isActive">> & { exclude?: boolean };
 
@@ -71,6 +72,11 @@ export default function DevPage() {
   const [reqOpen, setReqOpen] = useState(false);
   const [reqShowAll, setReqShowAll] = useState(false);
   const [reqMsg, setReqMsg] = useState("");
+  const [corrections, setCorrections] = useState<CorrectionReq[]>([]);
+  const [corBusy, setCorBusy] = useState("");
+  const [corOpen, setCorOpen] = useState(false);
+  const [corShowAll, setCorShowAll] = useState(false);
+  const [corMsg, setCorMsg] = useState("");
 
   useEffect(() => {
     fetchData<VTuber[]>("vtubers.json")
@@ -92,6 +98,10 @@ export default function DevPage() {
           .then((d: RemovalReq[]) => setRemovals(Array.isArray(d) ? d : []))
           .catch(() => setRemovals([])),
       );
+    fetch("/api/dev-corrections", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => { if (j.code === "ok" && Array.isArray(j.list)) setCorrections(j.list as CorrectionReq[]); })
+      .catch(() => setCorrections([]));
     try {
       const saved = sessionStorage.getItem("dev-pw");
       if (saved) setPw(saved);
@@ -122,6 +132,29 @@ export default function DevPage() {
       else setReqMsg("失敗しました");
     } catch { setReqMsg("失敗しました"); }
     setReqBusy("");
+  };
+
+  // 修正依頼を処理する。apply は overrides へ書き込んでデータ更新を起動し、対応済みに閉じる
+  const actCorrection = async (r: CorrectionReq, action: "apply" | "rejected") => {
+    if (!pw) { setCorMsg("先にパスワードでロック解除してください"); return; }
+    const key = r.id + (r.at ?? "");
+    setCorBusy(key);
+    try {
+      const res = await fetch("/api/dev-corrections", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw, id: r.id, at: r.at, action }),
+      });
+      const j = await res.json().catch(() => ({}));
+      if (j.code === "ok") {
+        setCorrections((prev) => prev.map((x) => (x.id === r.id && x.at === r.at ? { ...x, status: action === "apply" ? "done" : "rejected" } : x)));
+        setCorMsg(action === "apply"
+          ? `適用しました。${j.triggered ? "データ更新も起動したので、15分くらいで反映されます。" : "次回のデータ更新で反映されます。"}`
+          : "依頼を却下しました（保留を取り消しました）");
+      } else if (j.code === "wrong_password") setCorMsg("パスワードが違います");
+      else setCorMsg("失敗しました");
+    } catch { setCorMsg("失敗しました"); }
+    setCorBusy("");
   };
 
   // すでに対象がデータにいない依頼を、まとめて対応済みに閉じる
@@ -441,6 +474,65 @@ export default function DevPage() {
                     </div>
                     {!reqShowAll && pending.length > 5 && (
                       <button onClick={() => setReqShowAll(true)} className="mt-2 min-h-[36px] text-xs text-[#9a9aae] underline">
+                        残り {pending.length - 5} 件を表示
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })()}
+
+          {(() => {
+            const pending = corrections
+              .filter((r) => r.status === "pending")
+              .sort((a, b) => String(b.at ?? "").localeCompare(String(a.at ?? "")));
+            if (!pending.length) return null;
+            const shown = corShowAll ? pending : pending.slice(0, 5);
+            return (
+              <div className="mt-4 rounded-2xl border border-cyan-500/40 bg-cyan-500/5 p-3">
+                <button onClick={() => setCorOpen(!corOpen)} className="flex min-h-[36px] w-full items-center text-left">
+                  <span className="text-sm font-bold text-cyan-200">修正依頼（保留中）{pending.length} 件</span>
+                  <span className="ml-auto text-xs text-[#9a9aae]">{corOpen ? "閉じる ▲" : "開く ▼"}</span>
+                </button>
+                {corMsg && <p className="mt-1 text-xs text-amber-300">{corMsg}</p>}
+                {corOpen && (
+                  <>
+                    <p className="mt-1 text-xs text-[#9a9aae]">「適用する」で overrides に書き込まれ、データ更新が起動します。次回のデータ更新で表示が直ります。閉じた依頼はこの一覧から消えます（記録はファイルに残ります）。</p>
+                    <div className="mt-2 space-y-2">
+                      {shown.map((r) => {
+                        const cur = list.find((v) => v.id === r.id);
+                        const fieldLabel = r.field === "group" ? "事務所名" : "名前の表記";
+                        const current = r.field === "group" ? (cur?.group ?? r.group ?? "Independent") : (cur?.name ?? r.name ?? "");
+                        return (
+                          <div key={r.id + r.at} className="rounded-xl border border-[#3a3a4c] bg-black/20 p-2.5 text-sm">
+                            <p className="font-bold">{cur?.name ?? r.name} <span className="text-xs font-normal text-[#9a9aae]">{r.id}</span></p>
+                            <p className="mt-0.5 text-xs text-[#b4b4c6]">現在の表示: 名前「{cur?.name ?? r.name ?? "—"}」/ 事務所「{cur?.group ?? r.group ?? "Independent"}」{cur ? "" : "（現在データにいません）"}</p>
+                            <p className="text-xs text-[#b4b4c6]">依頼: {fieldLabel}を「{current}」→「{r.value}」に</p>
+                            {r.contact && <p className="text-xs text-[#b4b4c6]">連絡先: {r.contact}</p>}
+                            <p className="text-xs text-[#9a9aae]">{r.at ? new Date(r.at).toLocaleString("ja-JP") : ""}{r.url ? <> ・ <a href={r.url} target="_blank" rel="noreferrer" className="underline">チャンネル</a></> : null}</p>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                              <button
+                                onClick={() => actCorrection(r, "apply")}
+                                disabled={corBusy === r.id + (r.at ?? "")}
+                                className="min-h-[36px] rounded-lg bg-cyan-500/80 px-3 text-xs font-bold text-white disabled:opacity-50"
+                              >
+                                適用する
+                              </button>
+                              <button
+                                onClick={() => actCorrection(r, "rejected")}
+                                disabled={corBusy === r.id + (r.at ?? "")}
+                                className="min-h-[36px] rounded-lg border border-[#3a3a4c] bg-white/5 px-3 text-xs disabled:opacity-50"
+                              >
+                                却下する（保留を取り消す）
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {!corShowAll && pending.length > 5 && (
+                      <button onClick={() => setCorShowAll(true)} className="mt-2 min-h-[36px] text-xs text-[#9a9aae] underline">
                         残り {pending.length - 5} 件を表示
                       </button>
                     )}
