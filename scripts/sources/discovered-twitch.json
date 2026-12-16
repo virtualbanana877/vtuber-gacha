@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T02:38:36.692Z",
+ "updatedAt": "2026-12-16T02:41:52.302Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -69308,6 +69308,68 @@
    "followers": 1159,
    "lang": "es",
    "checkedAt": "2026-12-16T02:38:36.683Z"
+  },
+  "tigravalentine": {
+   "login": "tigravalentine",
+   "twitchId": "255655755",
+   "name": "TigraValentine",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/706f56b5-292a-4f65-9edc-5703b9b45f4c-profile_image-300x300.png",
+   "followers": 3958,
+   "lang": "en",
+   "checkedAt": "2026-12-16T02:41:52.107Z"
+  },
+  "karbon": {
+   "login": "karbon",
+   "twitchId": "1026186710",
+   "name": "karbon",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1d311b35-3616-4ae3-9f05-b4435bd75e7b-profile_image-300x300.png",
+   "followers": 10979,
+   "lang": "en",
+   "checkedAt": "2026-12-16T02:41:52.134Z"
+  },
+  "fizzberrybramblevt": {
+   "login": "fizzberrybramblevt",
+   "twitchId": "220420954",
+   "name": "FizzberryBrambleVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/51bf2d1d-455c-422f-9a82-35725bef5852-profile_image-300x300.png",
+   "followers": 251,
+   "lang": "en",
+   "checkedAt": "2026-12-16T02:41:52.161Z"
+  },
+  "fisword": {
+   "login": "fisword",
+   "twitchId": "527831160",
+   "name": "FiSword",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/be167d6d-f730-48da-af48-e56b19a40046-profile_image-300x300.png",
+   "followers": 5607,
+   "lang": "pt",
+   "checkedAt": "2026-12-16T02:41:52.187Z"
+  },
+  "violetgrimoire": {
+   "login": "violetgrimoire",
+   "twitchId": "228461463",
+   "name": "VioletGrimoire",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/08491df0-1a35-4f4c-a09a-3746e0e0fd25-profile_image-300x300.png",
+   "followers": 1834,
+   "lang": "en",
+   "checkedAt": "2026-12-16T02:41:52.212Z"
+  },
+  "meguriruna": {
+   "login": "meguriruna",
+   "twitchId": "1550130232",
+   "name": "MeguriRuna",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/95a7cfd6-b330-4211-b8e3-f4979a412fa5-profile_image-300x300.png",
+   "followers": 258,
+   "lang": "es",
+   "checkedAt": "2026-12-16T02:41:52.239Z"
+  },
+  "amanecha_": {
+   "login": "amanecha_",
+   "twitchId": "1051062105",
+   "name": "あまね茶",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/87657301-ab11-440d-9b89-1cfc123a5499-profile_image-300x300.png",
+   "followers": 608,
+   "checkedAt": "2026-12-16T02:41:52.295Z"
   }
  },
  "rejected": [
