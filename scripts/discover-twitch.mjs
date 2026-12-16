@@ -54,7 +54,7 @@ async function api(path, params = {}) {
   return r.json();
 }
 const chunks = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
-const VT_RE = /vtuber|v-tuber|v[\s-]?streamer|Vストリーマー|Vライバー|vliver|v[\s-]?singer|Vシンガー|バーチャル|virtual\s?(youtuber|streamer)|虚拟主播|虛擬主播|虚拟UP主|버튜버|วีทูบเบอร์|витубер/i;
+const VT_RE = /vtuber|v-tuber|v[\s-]?streamer|Vストリーマー|バーチャルストリーマー|Vライバー|バーチャルライバー|vliver|v[\s-]?singer|Vシンガー|バーチャルシンガー|バーチャルユーチューバー|virtual\s?(youtuber|streamer|singer|liver)|虚拟主播|虛擬主播|虚拟UP主|버튜버|วีทูบเบอร์|витубер/i; // 「バーチャル」単独はバーチャルライブ等の告知で誤採用になるため外した(2026-12-16)
 
 async function followersTotal(broadcasterId) {
   try {
