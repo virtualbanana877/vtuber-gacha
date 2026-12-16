@@ -38,7 +38,7 @@ const ja = {
   removeInvalid: "URLを確認してください。YouTubeかTwitchのチャンネルURLを入れてください。",
   removeNeedReason: "削除を希望する理由を書いてください。",
   removeError: "送信できませんでした。時間をおいてもう一度試してください。",
-  correctLink: "掲載内容の修正依頼", correctTitle: "掲載内容の修正依頼",
+  correctLink: "掲載の修正依頼", correctTitle: "掲載の修正依頼",
   correctDesc: "このサイトに掲載されている事務所名や名前の表記が違う場合は、こちらから修正を依頼できます。ご本人、所属事務所など関係者の方からの依頼を受け付けています。運営が内容を確認してから反映します(即時には変わりません)。",
   correctUrl: "チャンネルのURL(YouTube / Twitch)", correctField: "直してほしい項目",
   correctFieldGroup: "事務所名", correctFieldName: "名前の表記",
