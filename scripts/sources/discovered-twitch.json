@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T13:19:08.552Z",
+ "updatedAt": "2026-12-16T13:28:10.836Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -71521,6 +71521,24 @@
    "followers": 8691,
    "lang": "en",
    "checkedAt": "2026-12-16T13:19:08.542Z"
+  },
+  "salomeserpentess": {
+   "login": "salomeserpentess",
+   "twitchId": "867725057",
+   "name": "SalomeSerpentess",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3b30f78c-8389-451f-bcc7-8c8d776a49e6-profile_image-300x300.png",
+   "followers": 104,
+   "lang": "en",
+   "checkedAt": "2026-12-16T13:28:10.796Z"
+  },
+  "yumebiemu": {
+   "login": "yumebiemu",
+   "twitchId": "778280990",
+   "name": "夢寐愛姆ユメビエム",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/39640d55-fd69-4e3e-a850-aea3d075a5b5-profile_image-300x300.png",
+   "followers": 5415,
+   "lang": "zh",
+   "checkedAt": "2026-12-16T13:28:10.827Z"
   }
  },
  "rejected": [
