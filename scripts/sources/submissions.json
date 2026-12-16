@@ -8866,5 +8866,17 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-15T13:22:00.274Z"
+ },
+ {
+  "id": "tw:amanecha_",
+  "platform": "twitch",
+  "name": "あまね茶",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/87657301-ab11-440d-9b89-1cfc123a5499-profile_image-300x300.png",
+  "subscriberCount": 608,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-16T02:31:01.463Z"
  }
 ]
