@@ -93,6 +93,9 @@ const judge = (it) => {
 // (海外では単独の「V」がVでない人にも多く入り、誤採用が増えたため)
 // (相互のV同士は登録し合っていることが多いため)
 const LINK_MIN = 2;
+// 大型チャンネルは説明文の「バーチャル」等と登録Vからのリンクを簡単に満たして誤採用になるため、
+// 弱い語での辿り採用は登録者数がこの人数未満の人だけにする(2026-12-16)
+const LINK_SUBS_MAX = 30000;
 const IS_V_WEAK = /バーチャル|virtual|(?<![a-z])v(?![a-z])/i;
 const langOf = (it) => {
   const s = it.snippet ?? {}, t = `${s.title ?? ""}${s.description ?? ""}`;
@@ -200,7 +203,7 @@ try {
     for (const id of chunk) {
       const it = info.get(id);
       if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; delete cache.links[id]; }
-      else if (it && judgeBase(it) && langOf(it) === "jp" && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
+      else if (it && judgeBase(it) && langOf(it) === "jp" && Number(it.statistics?.subscriberCount ?? 0) < LINK_SUBS_MAX && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
         cache.accepted[id] = { ...toRec(it), viaLinks: true }; ok.push(id); added++; delete cache.links[id];
         console.log(`弱い語+リンク採用(${LINK_MIN}人以上): ${it.snippet?.title ?? id}`);
       }
