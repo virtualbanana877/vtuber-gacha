@@ -445,9 +445,9 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           <Link prefetch={false} href="/submit" className="flex min-h-[40px] items-center text-sm text-[#9a9aae] underline">
             {t.submitLink}
           </Link>
-          <Link prefetch={false} href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
           <Link prefetch={false} href="/remove" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.removeLink}</Link>
           <Link prefetch={false} href="/correct" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.correctLink}</Link>
+          <Link prefetch={false} href="/about" className="flex min-h-[40px] items-center text-xs text-[#9a9aae] underline">{t.aboutLink}</Link>
         </div>
       </div>
       {needPick && list.length > 0 && (

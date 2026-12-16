@@ -330,12 +330,6 @@ export default function CollectionPage() {
       <Link prefetch={false} href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
       </Link>
-      <Link prefetch={false} href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
-        {t.submitLink}
-      </Link>
-      <Link prefetch={false} href="/vtubers" className="mt-1 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
-        {t.dbLink}
-      </Link>
     </main>
   );
 }

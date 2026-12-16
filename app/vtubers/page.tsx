@@ -210,9 +210,11 @@ export default function VtubersPage() {
       <Link prefetch={false} href="/" className="mt-6 flex min-h-[54px] items-center justify-center rounded-2xl bg-white text-base font-black text-ink">
         {t.zukanBack}
       </Link>
-      <Link prefetch={false} href="/submit" className="mt-3 flex min-h-[44px] items-center justify-center text-sm text-[#9a9aae] underline">
-        {t.submitLink}
-      </Link>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-0">
+        <Link prefetch={false} href="/submit" className="flex min-h-[44px] items-center text-sm text-[#9a9aae] underline">{t.submitLink}</Link>
+        <Link prefetch={false} href="/remove" className="flex min-h-[44px] items-center text-sm text-[#9a9aae] underline">{t.removeLink}</Link>
+        <Link prefetch={false} href="/correct" className="flex min-h-[44px] items-center text-sm text-[#9a9aae] underline">{t.correctLink}</Link>
+      </div>
     </main>
   );
 }
