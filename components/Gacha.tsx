@@ -44,6 +44,11 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const [tenOpened, setTenOpened] = useState<boolean[]>([]);
   const [tenOpening, setTenOpening] = useState<boolean[]>([]);
   const tenTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // 10連の1枚ずつ開封: 何枚目を大きく見せているか(null=一覧表示)。stageはカプセル→カードの順
+  const [tenStep, setTenStep] = useState<number | null>(null);
+  const [tenStage, setTenStage] = useState<"capsule" | "card">("capsule");
+  const tenStepRef = useRef<number | null>(null);
+  const tenStageRef = useRef<"capsule" | "card">("capsule");
   const tenBusyRef = useRef<Set<number>>(new Set());
   const [muted, setMutedState] = useState(false);
   const toggleMute = () => { const m = !muted; setMuted(m); setMutedState(m); };
@@ -109,6 +114,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
 
   const show = (v: VTuber, isDaily = false) => {
     timers.current.forEach(clearTimeout);
+    clearTenTimers(); setTenStep(null); tenStepRef.current = null;
     setViewFromTen(false);
     try { sessionStorage.removeItem(TEN_KEY); } catch { /* 無視 */ }
     playReveal();
@@ -138,6 +144,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
                 setTen(restored);
                 setTenOpened(restored.map(() => true));
                 setTenOpening(restored.map(() => false));
+                setTenStep(null); tenStepRef.current = null;
                 setPhase("ten");
               }
             }
@@ -179,7 +186,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
   const busy = phase === "shake" || phase === "open";
 
   const startRoll = (next: VTuber) => {
-    clearTenTimers();
+    clearTenTimers(); setTenStep(null); tenStepRef.current = null;
     setViewFromTen(false);
     try { sessionStorage.removeItem(TEN_KEY); } catch { /* 無視 */ }
     setDaily(false);
@@ -238,6 +245,37 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     playPop();
     setTenOpening(ten.map(() => false));
     setTenOpened(ten.map(() => true));
+    setTenStep(null); tenStepRef.current = null;
+  };
+
+  // 10連を1枚ずつ大きく開ける。単発より速いテンポで、カプセル(250ms)→カード(750ms)→次へ。タップでも即進む
+  const showTenStep = (res: VTuber[], i: number) => {
+    if (i >= res.length) {
+      setTenOpened(res.map(() => true));
+      setTenStep(null); tenStepRef.current = null;
+      return;
+    }
+    setTenStep(i); tenStepRef.current = i;
+    setTenStage("capsule"); tenStageRef.current = "capsule";
+    // 次の人の画像は先に読んでおく(表示する画像そのものなので取得は増えない)
+    const nx = res[i + 1];
+    if (nx?.thumbnail) { const im = new Image(); im.src = nx.thumbnail; }
+    clearTenTimers();
+    tenTimers.current.push(setTimeout(() => revealTenCard(res, i), 250));
+  };
+  const revealTenCard = (res: VTuber[], i: number) => {
+    if (tenStepRef.current !== i) return;
+    playPop(); playReveal();
+    setTenStage("card"); tenStageRef.current = "card";
+    setTenOpened((s) => s.map((x, j) => (j === i ? true : x)));
+    clearTenTimers();
+    tenTimers.current.push(setTimeout(() => showTenStep(res, i + 1), 750));
+  };
+  const advanceTen = () => {
+    const i = tenStepRef.current;
+    if (i === null) return;
+    if (tenStageRef.current === "capsule") revealTenCard(ten, i);
+    else showTenStep(ten, i + 1);
   };
 
   const finishTen = (res: VTuber[]) => {
@@ -247,14 +285,12 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     setTen(res);
     setPhase("ten");
     window.history.replaceState(null, "", window.location.pathname);
-    // カプセルを未開封で並べ、並び終わる頃から単発と同じように触らなくても1個ずつ自動で開いていく
+    // 1枚ずつ大きく開けて見せ、開き終わったら一覧になる
     clearTenTimers();
     tenBusyRef.current = new Set();
     setTenOpened(res.map(() => false));
     setTenOpening(res.map(() => false));
-    res.forEach((_, i) => {
-      tenTimers.current.push(setTimeout(() => openCapsule(i), 650 + i * 430));
-    });
+    showTenStep(res, 0);
     // 保存と実績チェックは重いので、一覧を描いた後にまとめて回す
     setTimeout(() => {
       addManyToCollection(res);
@@ -282,15 +318,13 @@ export default function Gacha({ initialId }: { initialId?: string }) {
     window.history.replaceState(null, "", `?id=${v.id}`);
   };
 
-  // 10連の結果に戻る。まだ開いていないカプセルは自動開封を再開する
+  // 10連の結果に戻る。開封はやり直さず一覧のまま
   const backToTen = () => {
     setViewFromTen(false);
     setCurrent(null);
     setPhase("ten");
+    setTenStep(null); tenStepRef.current = null;
     window.history.replaceState(null, "", window.location.pathname);
-    ten.forEach((_, i) => {
-      if (!tenOpened[i]) tenTimers.current.push(setTimeout(() => openCapsule(i), 500 + i * 430));
-    });
   };
 
   const share = () => {
@@ -322,7 +356,7 @@ export default function Gacha({ initialId }: { initialId?: string }) {
       )}
 
       {/* カプセル表示中は背を低くして、キャッチコピーとの間の空白を詰める。結果カード(440px)と10連一覧は従来の高さ */}
-      <div className={`relative mt-2 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[232px]" : phase === "ten" ? "h-[476px]" : "h-[452px]"}`} aria-live="polite">
+      <div className={`relative mt-2 flex w-full items-center justify-center overflow-clip ${showCapsule ? "h-[232px]" : phase === "ten" && tenStep !== null ? "h-[560px]" : phase === "ten" ? "h-[476px]" : "h-[452px]"}`} aria-live="polite">
         {error && <p className="text-sm text-[#b4b4c6]">{t.loadError}</p>}
 
         {showCapsule && !error && (
@@ -362,7 +396,33 @@ export default function Gacha({ initialId }: { initialId?: string }) {
           </motion.div>
         )}
 
-        {phase === "ten" && (
+        {phase === "ten" && tenStep !== null && ten[tenStep] && (
+          <div className="flex h-full w-full flex-col items-center">
+            <p className="h-6 text-sm font-bold text-[#b4b4c6]" style={{ fontFamily: "var(--font-grotesk)" }}>{tenStep + 1} / {ten.length}</p>
+            <button onClick={advanceTen} className="flex flex-1 items-center justify-center" aria-label={`${tenStep + 1} / ${ten.length}`}>
+              {tenStage === "capsule" ? (
+                <span className="relative block h-[200px] w-[176px]">
+                  <motion.span className="absolute left-0 top-0 block h-[88px] w-[176px] rounded-t-full border border-cyan-glow bg-cyan-glow/10"
+                    animate={float} />
+                  <motion.span className="absolute left-0 top-[92px] block h-[78px] w-[176px] rounded-b-full border border-pink-glow bg-pink-glow/10"
+                    animate={float} />
+                </span>
+              ) : (
+                <motion.span key={ten[tenStep].id} className="block"
+                  initial={{ y: 36, opacity: 0, scale: 0.94 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 26 }}>
+                  <HoloCard v={ten[tenStep]} />
+                </motion.span>
+              )}
+            </button>
+            <button onClick={openAllCapsules} className="mt-1 min-h-[44px] w-full shrink-0 rounded-xl border border-cyan-glow/50 bg-cyan-glow/10 text-sm font-bold">
+              {t.openAll}
+            </button>
+          </div>
+        )}
+
+        {phase === "ten" && tenStep === null && (
           <div className="flex h-full w-full flex-col">
             <div className="grid min-h-0 w-full flex-1 grid-cols-2 content-start gap-2 pb-2">
               {ten.map((v, i) => tenOpened[i] ? (
