@@ -89,7 +89,8 @@ const judge = (it) => {
   return IS_V.test(`${s.title ?? ""}\n${s.description ?? ""}`) && judgeBase(it);
 };
 // 名前や説明にVtuberの語が無くても、「バーチャル」か単独の「V」が入っていて、
-// 登録済みのVの登録チャンネル等からこの人数以上に辿れたら採用する
+// 登録済みのVの登録チャンネル等からこの人数以上に辿れたら採用する。対象は日本語の人だけ
+// (海外では単独の「V」がVでない人にも多く入り、誤採用が増えたため)
 // (相互のV同士は登録し合っていることが多いため)
 const LINK_MIN = 2;
 const IS_V_WEAK = /バーチャル|virtual|(?<![a-z])v(?![a-z])/i;
@@ -199,7 +200,7 @@ try {
     for (const id of chunk) {
       const it = info.get(id);
       if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; delete cache.links[id]; }
-      else if (it && judgeBase(it) && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
+      else if (it && judgeBase(it) && langOf(it) === "jp" && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
         cache.accepted[id] = { ...toRec(it), viaLinks: true }; ok.push(id); added++; delete cache.links[id];
         console.log(`弱い語+リンク採用(${LINK_MIN}人以上): ${it.snippet?.title ?? id}`);
       }
