@@ -94,6 +94,7 @@ const judge = (it) => {
 // (相互のV同士は登録し合っていることが多いため)
 const LINK_MIN = 2;
 // 辿り採用の弱い語: 概要や名前に本人が名乗る語があること。単独の「V」は緩すぎるため外した(2026-12-16)
+const BAD_LINK = /公式|official|切り抜き|切抜|clip/i; // 辿り採用専用の除外: 公式チャンネルと切り抜き系は辿りでは拾わない(2026-12-17)
 const IS_V_WEAK = /バーチャル|virtual|v[\s\-_]?tuber|ブイチューバー|v[\s\-_]?singer|Vシンガー|ブイシンガー|v[\s\-_]?streamer|Vストリーマー|ブイストリーマー|Vのすがた|Vの姿/i;
 const langOf = (it) => {
   const s = it.snippet ?? {}, t = `${s.title ?? ""}${s.description ?? ""}`;
@@ -201,7 +202,7 @@ try {
     for (const id of chunk) {
       const it = info.get(id);
       if (it && judge(it)) { cache.accepted[id] = toRec(it); ok.push(id); added++; delete cache.links[id]; }
-      else if (it && judgeBase(it) && langOf(it) === "jp" && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
+      else if (it && judgeBase(it) && langOf(it) === "jp" && IS_V_WEAK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && !BAD_LINK.test(`${it.snippet?.title ?? ""}\n${it.snippet?.description ?? ""}`) && (cache.links[id]?.length ?? 0) >= LINK_MIN) {
         cache.accepted[id] = { ...toRec(it), viaLinks: true }; ok.push(id); added++; delete cache.links[id];
         console.log(`弱い語+リンク採用(${LINK_MIN}人以上): ${it.snippet?.title ?? id}`);
       }
