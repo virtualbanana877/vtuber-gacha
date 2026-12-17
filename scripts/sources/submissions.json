@@ -8902,5 +8902,29 @@
   "country": "JP",
   "isActive": true,
   "submittedAt": "2026-12-16T17:02:32.338Z"
+ },
+ {
+  "id": "UCN8e4_dQEzB08uYhjYPVUyQ",
+  "name": "ゆきまる",
+  "thumbnail": "https://yt3.ggpht.com/o4OqIon4prKKIE2b_u8fsp8BAbF0Cyj5mR-TPMpV_UxQScTbVealIDnp60RXU2w_BO2I82V2h4g=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 465,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-16T23:14:36.562Z"
+ },
+ {
+  "id": "tw:ukima_l",
+  "platform": "twitch",
+  "name": "ukima_l",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2360d180-f49a-4f5a-84d7-af1d78609b8d-profile_image-300x300.png",
+  "subscriberCount": 1971,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-16T23:11:19.021Z"
  }
 ]
