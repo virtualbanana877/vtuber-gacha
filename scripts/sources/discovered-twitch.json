@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T13:14:42.320Z",
+ "updatedAt": "2026-12-18T13:25:06.027Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -75597,6 +75597,42 @@
    "followers": 488,
    "lang": "ja",
    "checkedAt": "2026-12-18T13:14:42.312Z"
+  },
+  "aiyanya": {
+   "login": "aiyanya",
+   "twitchId": "23612113",
+   "name": "Aiyanya",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3226518d-bd29-411d-a780-b51bda14c719-profile_image-300x300.png",
+   "followers": 14394,
+   "lang": "en",
+   "checkedAt": "2026-12-18T13:25:05.710Z"
+  },
+  "acturosashwood": {
+   "login": "acturosashwood",
+   "twitchId": "937318390",
+   "name": "ActurosAshwood",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/84db37b8-4454-4e81-8f8a-f4add4d46b52-profile_image-300x300.png",
+   "followers": 1661,
+   "lang": "en",
+   "checkedAt": "2026-12-18T13:25:05.856Z"
+  },
+  "astrixzvr": {
+   "login": "astrixzvr",
+   "twitchId": "410936720",
+   "name": "AstrixZVR",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0653c9b6-2204-4fe6-87bd-34dfcd539f73-profile_image-300x300.png",
+   "followers": 1069,
+   "lang": "en",
+   "checkedAt": "2026-12-18T13:25:05.936Z"
+  },
+  "nemunill": {
+   "login": "nemunill",
+   "twitchId": "624142254",
+   "name": "ネムたん",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ddb7e53e-77eb-4b00-bbac-79ca1ad909b9-profile_image-300x300.png",
+   "followers": 4159,
+   "lang": "ja",
+   "checkedAt": "2026-12-18T13:25:06.016Z"
   }
  },
  "rejected": [
