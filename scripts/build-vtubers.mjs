@@ -179,9 +179,9 @@ function loadTwitch() {
 
 const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["taiwan", loadTaiwan], ["youtube", loadYoutube], ["submission", loadSubmissions], ["twitch", loadTwitch]];
 const PRI = { // 項目ごとの優先順位
-  name: ["youtube", "ytt", "submission", "twitch", "holodex", "vdb", "1b", "taiwan"], nameJp: ["vdb", "holodex", "1b", "taiwan"], nameEn: ["holodex", "vdb", "1b", "taiwan"],
-  group: ["holodex", "vdb", "1b", "taiwan"], country: ["taiwan", "ytc", "ytv", "submission", "youtube"], thumbnail: ["ytt", "twitch", "holodex", "1b", "taiwan", "submission", "youtube", "vdb"],
-  subscriberCount: ["holodex", "ytt", "twitch", "taiwan", "1b", "youtube", "submission"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "twitch", "submission"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission"],
+  name: ["youtube", "ytt", "submission", "twitch", "holodex", "vdb", "1b", "taiwan", "holodexfb"], nameJp: ["vdb", "holodex", "1b", "taiwan", "holodexfb"], nameEn: ["holodex", "vdb", "1b", "taiwan", "holodexfb"],
+  group: ["holodex", "vdb", "1b", "taiwan", "holodexfb"], country: ["taiwan", "ytc", "ytv", "submission", "youtube", "holodexfb"], thumbnail: ["ytt", "twitch", "holodex", "1b", "taiwan", "submission", "youtube", "vdb", "holodexfb"],
+  subscriberCount: ["holodex", "ytt", "twitch", "taiwan", "1b", "youtube", "submission", "holodexfb"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "twitch", "submission", "holodexfb"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission", "holodexfb"],
 };
 
 const merged = new Map(); // channelId -> { source: partial }
@@ -203,8 +203,22 @@ if (!merged.size) throw new Error("どのソースからも取得できません
 // 主要ソース(vdb / Holodex)が落ちたまま公開すると、そのソースだけが供給元の人が丸ごと消える
 // (2026-12-18 Holodex障害で1,758人が消失)。失敗したら書き出さず、既存データを残す。
 // Taiwan / 1B / submission / twitch は補助・ローカルファイルのため必須にしない(止まりすぎる)。
-const REQUIRED = ["vdb", "holodex"];
-const reqFailed = REQUIRED.filter((src) => failed.includes(src) || !stat[src]);
+// Holodex障害時の補助ソース(2026-12-18)。Holodexだけが供給元の人を、障害前の表示データから
+// scripts/sources/holodex-fallback.json に保存しておき、Holodex取得失敗時だけ最低優先度で取り込む。
+// Holodexが取れた時は使わない。マージはチャンネルID単位で、overrides exclude は従来通り効く。
+if ((failed.includes("holodex") || !stat.holodex) && !process.env.FORCE) {
+  try {
+    const rows = JSON.parse(readFileSync(new URL("./sources/holodex-fallback.json", import.meta.url), "utf-8"))
+      .filter((x) => ID_RE.test(x.id ?? ""));
+    if (!rows.length) throw new Error("0件");
+    stat.holodexfb = rows.length; raw += rows.length;
+    for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id).holodexfb = x; }
+    console.log(`[holodexfb] Holodex障害のため補助ソース ${rows.length}件を取り込みました`);
+  } catch (e) {
+    throw new Error(`Holodexの取得に失敗し、補助ソース(scripts/sources/holodex-fallback.json)も読めなかったため、書き出しを中止しました: ${e.message}。既存の vtubers.json は変更していません(FORCE=1 で強制できます)`);
+  }
+}
+const reqFailed = ["vdb"].filter((src) => failed.includes(src) || !stat[src]);
 if (reqFailed.length && !process.env.FORCE) {
   throw new Error(`主要ソース(${reqFailed.join(", ")})の取得に失敗したため、書き出しを中止しました。既存の vtubers.json は変更していません(FORCE=1 で強制できます)`);
 }
