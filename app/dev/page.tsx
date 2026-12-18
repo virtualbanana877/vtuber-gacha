@@ -33,6 +33,8 @@ function problemsOf(v: VTuber): string[] {
 
 // 公式チャンネル・別物っぽい名前を拾う(自動で消すのではなく、確認用に印を付けるだけ)
 const ORG_EXACT = ["ホロライブ", "ホロライブプロダクション", "にじさんじ", "VSPO!", "ぶいすぽっ!", "Phase Connect", "Mythos", "EIEN Project", "IZIGENIA", "Aegis-Link", "KoMETA Virtual Live", "VAllure", "Stellar Verse Pro"];
+// 辿り採用(viaLinks)の人。discovered.json を読んで印を付ける(実写等の誤採用を追えるように)
+let VIA_LINKS: Record<string, { at?: string; word?: string; seeds?: string[] }> = {};
 function reviewOf(v: VTuber): string[] {
   const rs: string[] = [];
   const name = (v.name ?? "").trim();
@@ -43,6 +45,8 @@ function reviewOf(v: VTuber): string[] {
   if (ORG_EXACT.includes(name)) rs.push("事務所名そのもの");
   if (/公式/.test(name) || /official/i.test(name)) rs.push("公式っぽい");
   if (ICON_REVIEW_IDS.has(v.id)) rs.push("アイコンが実写かも");
+  const li = VIA_LINKS[v.id];
+  if (li) rs.push(`辿り採用${li.word ? `(${li.word})` : ""}`);
   return rs;
 }
 
@@ -77,11 +81,23 @@ export default function DevPage() {
   const [corOpen, setCorOpen] = useState(false);
   const [corShowAll, setCorShowAll] = useState(false);
   const [corMsg, setCorMsg] = useState("");
+  const [, setViaLoaded] = useState(0); // 辿り採用情報が読めたら再描画する
 
   useEffect(() => {
     fetchData<VTuber[]>("vtubers.json")
       .then((d: VTuber[]) => setList(d))
       .catch(() => setList([]));
+    // 辿り採用の印用。公開データには入れず、管理ページだけが discovered.json を読む
+    fetch("https://raw.githubusercontent.com/virtualbanana877/vtuber-gacha/main/scripts/sources/discovered.json?t=" + Date.now(), { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { accepted?: Record<string, { viaLinks?: boolean; linkInfo?: { at?: string; word?: string; seeds?: string[] } }> } | null) => {
+        if (!d?.accepted) return;
+        const m: typeof VIA_LINKS = {};
+        for (const [id, r] of Object.entries(d.accepted)) if (r.viaLinks) m[id] = r.linkInfo ?? {};
+        VIA_LINKS = m;
+        setViaLoaded((n) => n + 1);
+      })
+      .catch(() => { /* 読めなければ印なし */ });
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (raw) setEdits(JSON.parse(raw));

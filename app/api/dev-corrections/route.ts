@@ -113,10 +113,8 @@ export async function POST(req: Request) {
     let triggered = false;
     if (action === "apply") {
       const field = target.field;
-      let value = String(target.value ?? "").trim().slice(0, 200);
+      const value = String(target.value ?? "").trim().slice(0, 200);
       if ((field !== "group" && field !== "name") || !value) return json({ code: "invalid" }, 400);
-      // 個人勢の表記ゆれはデータ上の正式表記に寄せる(「個人勢」という事務所が別に立たないように)
-      if (field === "group" && /^(個人勢|個人|無所属|所属なし|independent|indie|개인세|개인|無所屬|个人势)$/i.test(value)) value = "Independent";
       // 現在の overrides.json を取得して合体させる(dev-overrides と同じ書き方)
       const { data, sha } = await readJsonFile<Record<string, Record<string, unknown>>>(GITHUB_REPO, GITHUB_TOKEN_SUBMIT, OVR_PATH, branch);
       const current = data && typeof data === "object" && !Array.isArray(data) ? data : {};

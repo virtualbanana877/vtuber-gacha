@@ -200,6 +200,14 @@ for (const [src, fn] of SOURCES) {
   }
 }
 if (!merged.size) throw new Error("どのソースからも取得できませんでした。既存の vtubers.json は変更していません");
+// 主要ソース(vdb / Holodex)が落ちたまま公開すると、そのソースだけが供給元の人が丸ごと消える
+// (2026-12-18 Holodex障害で1,758人が消失)。失敗したら書き出さず、既存データを残す。
+// Taiwan / 1B / submission / twitch は補助・ローカルファイルのため必須にしない(止まりすぎる)。
+const REQUIRED = ["vdb", "holodex"];
+const reqFailed = REQUIRED.filter((src) => failed.includes(src) || !stat[src]);
+if (reqFailed.length && !process.env.FORCE) {
+  throw new Error(`主要ソース(${reqFailed.join(", ")})の取得に失敗したため、書き出しを中止しました。既存の vtubers.json は変更していません(FORCE=1 で強制できます)`);
+}
 
 // YouTubeのチャンネル設定にある「国」と、動画の言語、動画の本数(discover-youtube.mjs が既知のVtuberにも集めたもの)
 let videoCounts = {};
