@@ -9066,5 +9066,41 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-17T23:49:57.779Z"
+ },
+ {
+  "id": "UC1NTmzqpQuwq20YR6fwokqw",
+  "name": "桜庭しおり",
+  "thumbnail": "https://yt3.ggpht.com/M2LuxZb1a435CxxwC83oThHdM41ATdMUP6LxE1NS0rg6oiI-XJLx3neYMzkdi1t-80MYg5gK=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 23,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-19T05:55:01.411Z"
+ },
+ {
+  "id": "UC_nA0UNsRHYjimiiEZfRLgQ",
+  "name": "たわこデストロイ",
+  "thumbnail": "https://yt3.ggpht.com/detepZTcHXbvfnkYsVR9Cra0slNJQl0JEeW2ldS-6zM8AbDJ3aapxXGia8Xo18kBbwKmgQjE3g=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 168,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-19T04:14:33.465Z"
+ },
+ {
+  "id": "tw:gin_neko_san",
+  "platform": "twitch",
+  "name": "鉢猫ぎんか",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/50ecbd0d-0e15-4932-aac0-8dd8849da6f4-profile_image-300x300.png",
+  "subscriberCount": 346,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-19T05:27:46.645Z"
  }
 ]
