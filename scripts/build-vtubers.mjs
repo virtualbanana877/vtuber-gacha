@@ -203,20 +203,32 @@ if (!merged.size) throw new Error("どのソースからも取得できません
 // 主要ソース(vdb / Holodex)が落ちたまま公開すると、そのソースだけが供給元の人が丸ごと消える
 // (2026-12-18 Holodex障害で1,758人が消失)。失敗したら書き出さず、既存データを残す。
 // Taiwan / 1B / submission / twitch は補助・ローカルファイルのため必須にしない(止まりすぎる)。
-// Holodex障害時の補助ソース(2026-12-18)。Holodexだけが供給元の人を、障害前の表示データから
-// scripts/sources/holodex-fallback.json に保存しておき、Holodex取得失敗時だけ最低優先度で取り込む。
-// Holodexが取れた時は使わない。マージはチャンネルID単位で、overrides exclude は従来通り効く。
-if ((failed.includes("holodex") || !stat.holodex) && !process.env.FORCE) {
-  try {
-    const rows = JSON.parse(readFileSync(new URL("./sources/holodex-fallback.json", import.meta.url), "utf-8"))
-      .filter((x) => ID_RE.test(x.id ?? ""));
-    if (!rows.length) throw new Error("0件");
-    stat.holodexfb = rows.length; raw += rows.length;
-    for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id).holodexfb = x; }
-    console.log(`[holodexfb] Holodex障害のため補助ソース ${rows.length}件を取り込みました`);
-  } catch (e) {
-    throw new Error(`Holodexの取得に失敗し、補助ソース(scripts/sources/holodex-fallback.json)も読めなかったため、書き出しを中止しました: ${e.message}。既存の vtubers.json は変更していません(FORCE=1 で強制できます)`);
-  }
+// Holodex障害時の補助ソース(2026-12-18、最新化は2026-12-19)。
+// Holodexだけが供給元の人を scripts/sources/holodex-fallback.json に保管し、
+// Holodex取得成功時に保管を最新化する。取り込みは最低優先度で常時重ねる:
+// 取得成功扱いでも返却に一部の人が含まれないことがあるため(2026-12-19朝に41人欠けた)。
+// 歯止め: 各保管レコードに lastSeen(Holodexで最後に確認できた日時)を持ち、
+// 30日以上Holodexで確認できない人は保管から落とす(卒業・削除で意図的に消えた人を残し続けない)。
+// 旧形式(配列のみ、lastSeenなし)は初回だけ猶予として現在時刻扱いにする。
+// マージはチャンネルID単位で、overrides exclude は従来通り効く。
+const FALLBACK_PATH = new URL("./sources/holodex-fallback.json", import.meta.url);
+const FALLBACK_TTL = 30 * 86400000; // Holodexで確認できないまま保管を残す上限
+let fallbackPrev = null; // { savedAt, entries: Map<id, record> }
+try {
+  const j = JSON.parse(readFileSync(FALLBACK_PATH, "utf-8"));
+  const rows = (Array.isArray(j) ? j : j.entries ?? []).filter((x) => ID_RE.test(x.id ?? ""));
+  fallbackPrev = { savedAt: Array.isArray(j) ? null : j.savedAt ?? null, entries: new Map(rows.map((x) => [x.id, x])) };
+} catch { /* 読めなければ下で判断する */ }
+const holodexOk = !failed.includes("holodex") && !!stat.holodex;
+if (!holodexOk && !process.env.FORCE && !fallbackPrev?.entries.size) {
+  throw new Error("Holodexの取得に失敗し、補助ソース(scripts/sources/holodex-fallback.json)も読めなかったため、書き出しを中止しました。既存の vtubers.json は変更していません(FORCE=1 で強制できます)");
+}
+if (fallbackPrev?.entries.size) {
+  const now = Date.now();
+  const rows = [...fallbackPrev.entries.values()].filter((x) => !x.lastSeen || now - Date.parse(x.lastSeen) <= FALLBACK_TTL);
+  stat.holodexfb = rows.length; raw += rows.length;
+  for (const x of rows) { if (!merged.has(x.id)) merged.set(x.id, {}); merged.get(x.id).holodexfb = x; }
+  console.log(`[holodexfb] 補助ソース ${rows.length}件を最低優先度で取り込みました${holodexOk ? "" : "(Holodex障害中)"}`);
 }
 const reqFailed = ["vdb"].filter((src) => failed.includes(src) || !stat[src]);
 if (reqFailed.length && !process.env.FORCE) {
@@ -320,6 +332,38 @@ if (existsSync(OUT) && !process.env.FORCE) {
   } catch (e) {
     if (e instanceof Error && e.message.includes("書き出しを中止")) throw e;
     /* meta が読めなければプラットフォーム別判定はしない */
+  }
+}
+// Holodexが取れた時は補助ソースの保管を最新化する(2026-12-19)。
+// 保管対象は「Holodexだけが供給元の人」だけに絞る(全体を写すとファイルが肥大するため)。
+// 今回Holodexで確認できた人は値を更新して lastSeen を進める。確認できなかった保管分は
+// 前回の写しのまま残し、30日確認できなければ落とす(返却漏れと意図的な削除の切り分け)。
+// 他ソースでも入るようになった人・除外された人・動画なし確認済みの人は保管から外す。
+// 書き換えは、保管が24時間以上古いか顔ぶれが変わった時だけ(毎回書くとコミットが膨らむため)。
+if (holodexOk) {
+  const now = Date.now(), nowIso = new Date(now).toISOString();
+  const ONLY = new Set(["holodex", "ytt", "ytc", "ytv", "holodexfb"]);
+  const next = new Map();
+  for (const [id, rec] of fallbackPrev?.entries ?? []) {
+    const parts = merged.get(id);
+    if (ovr[id]?.exclude || videoCounts[id] === 0 || videoCounts[id] === -1) continue;
+    if (parts && Object.keys(parts).some((s) => !ONLY.has(s))) continue; // 他ソースでも入る人は保管不要
+    const lastSeen = rec.lastSeen ?? nowIso; // 旧形式は初回だけ猶予
+    if (now - Date.parse(lastSeen) > FALLBACK_TTL) continue;
+    next.set(id, { ...rec, lastSeen });
+  }
+  for (const v of list) {
+    if (!v.sources.includes("holodex") || v.sources.some((s) => !ONLY.has(s))) continue;
+    const { sources, channelUrl, ...rest } = v;
+    next.set(v.id, { ...rest, lastSeen: nowIso });
+  }
+  const prevIds = new Set(fallbackPrev?.entries.keys() ?? []);
+  const changed = next.size !== prevIds.size || [...next.keys()].some((id) => !prevIds.has(id));
+  const stale = !fallbackPrev?.savedAt || now - Date.parse(fallbackPrev.savedAt) > 86400000;
+  if (changed || stale) {
+    const entries = [...next.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+    writeFileSync(FALLBACK_PATH, JSON.stringify({ savedAt: nowIso, entries }));
+    console.log(`[holodexfb] 補助ソースの保管を最新化しました: ${entries.length}件`);
   }
 }
 // 書き出し用に軽くする(読み込み速度のため): channelUrl は id から復元できるので落とす / sources は画面表示に使わない / 空白を付けずに書く
