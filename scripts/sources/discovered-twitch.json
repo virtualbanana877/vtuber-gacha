@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T15:05:14.428Z",
+ "updatedAt": "2026-12-21T15:09:57.365Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -80488,6 +80488,24 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4526be7a-f662-4dfa-b1c7-2cb1da5e2861-profile_image-300x300.png",
    "followers": 2754,
    "checkedAt": "2026-12-21T15:05:14.420Z"
+  },
+  "miipori": {
+   "login": "miipori",
+   "twitchId": "474149534",
+   "name": "Miipori",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/0a9aa3cf-8728-460d-9c14-866c363526b6-profile_image-300x300.png",
+   "followers": 1456,
+   "lang": "de",
+   "checkedAt": "2026-12-21T15:09:57.296Z"
+  },
+  "urei_milu": {
+   "login": "urei_milu",
+   "twitchId": "1114803848",
+   "name": "憂ヰみる",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5f4caf51-433e-4381-ad55-5bbbdc5bf5f7-profile_image-300x300.png",
+   "followers": 2168,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:09:57.358Z"
   }
  },
  "rejected": [
