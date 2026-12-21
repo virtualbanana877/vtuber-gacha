@@ -9466,5 +9466,29 @@
   ],
   "isActive": true,
   "submittedAt": "2026-12-21T05:08:25.963Z"
+ },
+ {
+  "id": "UC5tsJ9YzotQdWOFWlLhv1gQ",
+  "name": "きのけん🦍",
+  "thumbnail": "https://yt3.ggpht.com/5_1C6t11EYcpP1mBvmaThd3d15lHbRZU5_oUMxmYa307CGYRdp4VzuMjumQgblkGWmw-rREDtw=s800-c-k-c0x00ffffff-no-rj",
+  "subscriberCount": 278,
+  "language": [
+   "jp"
+  ],
+  "country": "JP",
+  "isActive": true,
+  "submittedAt": "2026-12-21T12:15:20.479Z"
+ },
+ {
+  "id": "tw:oohov",
+  "platform": "twitch",
+  "name": "oohoV",
+  "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4526be7a-f662-4dfa-b1c7-2cb1da5e2861-profile_image-300x300.png",
+  "subscriberCount": 2754,
+  "language": [
+   "jp"
+  ],
+  "isActive": true,
+  "submittedAt": "2026-12-21T07:25:48.493Z"
  }
 ]
