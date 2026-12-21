@@ -1,6 +1,10 @@
 {
-  "UCRnFCAnN0OntIz6XHDltkMA": { "exclude": true },
-  "UCXWi75qTXMmPnAx014p6jkQ": { "exclude": true },
+  "UCRnFCAnN0OntIz6XHDltkMA": {
+    "exclude": true
+  },
+  "UCXWi75qTXMmPnAx014p6jkQ": {
+    "exclude": true
+  },
   "UC4XCaNNaoKXD4YLrbxwSbxw": {
     "exclude": true
   },
@@ -2470,6 +2474,15 @@
     "exclude": true
   },
   "UCalo2riVj64Zsef9I-jKfdQ": {
+    "exclude": true
+  },
+  "UCpcGAVuBSJEFs48MBxhf9eg": {
+    "exclude": true
+  },
+  "UCEIMvzf3R9d3_2A3IAajvHg": {
+    "exclude": true
+  },
+  "tw:admiralbahroo": {
     "exclude": true
   }
 }
