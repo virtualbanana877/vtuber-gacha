@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T12:44:56.685Z",
+ "updatedAt": "2026-12-21T15:05:14.428Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -80264,6 +80264,230 @@
    "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/105ce674-c7ca-48f8-8036-9844688a143e-profile_image-300x300.png",
    "followers": 48,
    "checkedAt": "2026-12-21T12:44:56.679Z"
+  },
+  "amorrette": {
+   "login": "amorrette",
+   "twitchId": "675961780",
+   "name": "Amorrette",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f1dbd6fa-6175-4465-a818-77bc51401ce5-profile_image-300x300.png",
+   "followers": 5380,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:13.825Z"
+  },
+  "anok57": {
+   "login": "anok57",
+   "twitchId": "737859127",
+   "name": "亞洛赫",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a96de922-149d-4a2b-a627-d2bc48eb140b-profile_image-300x300.png",
+   "followers": 11530,
+   "lang": "zh",
+   "checkedAt": "2026-12-21T15:05:13.849Z"
+  },
+  "kannatamachi": {
+   "login": "kannatamachi",
+   "twitchId": "574099710",
+   "name": "kannatamachi",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/13019073-3f01-4b51-95a3-8a2a714d3c6d-profile_image-300x300.png",
+   "followers": 1692,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:13.869Z"
+  },
+  "rickfernello": {
+   "login": "rickfernello",
+   "twitchId": "215464308",
+   "name": "Rickfernello",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8f0910a4-9b6c-40d6-ae0c-67807ce8fe3f-profile_image-300x300.png",
+   "followers": 21442,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:13.893Z"
+  },
+  "nightday_vt": {
+   "login": "nightday_vt",
+   "twitchId": "21436342",
+   "name": "夜陽",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/29ba4383-5768-4ac5-a3cd-91d9c9b8e10e-profile_image-300x300.png",
+   "followers": 1514,
+   "lang": "zh",
+   "checkedAt": "2026-12-21T15:05:13.918Z"
+  },
+  "nymmirico": {
+   "login": "nymmirico",
+   "twitchId": "717504422",
+   "name": "NymMirico",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/96abf69f-b4fe-4939-af8c-eb07bedd4675-profile_image-300x300.png",
+   "followers": 3916,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:13.940Z"
+  },
+  "sekach_kaban": {
+   "login": "sekach_kaban",
+   "twitchId": "408940957",
+   "name": "sekach_kaban",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/254ac749-ab61-48bb-b6c8-71bae8b05693-profile_image-300x300.png",
+   "followers": 528,
+   "lang": "ru",
+   "checkedAt": "2026-12-21T15:05:13.964Z"
+  },
+  "memehitsuji19": {
+   "login": "memehitsuji19",
+   "twitchId": "703331314",
+   "name": "未澄めめ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/569410a4-9545-456a-8048-ef3d3c589bea-profile_image-300x300.png",
+   "followers": 6467,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:05:13.986Z"
+  },
+  "curejure": {
+   "login": "curejure",
+   "twitchId": "1110759115",
+   "name": "キュレの配信部屋",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/1b4b275d-7bbe-4068-9dbe-aa0d95a7d1e9-profile_image-300x300.png",
+   "followers": 237,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:05:14.009Z"
+  },
+  "chococotv": {
+   "login": "chococotv",
+   "twitchId": "508290624",
+   "name": "ChocoCoTV",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/f5e36fd4-6c23-4326-ab30-7202aa8021c2-profile_image-300x300.png",
+   "followers": 2651,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.035Z"
+  },
+  "ladyvignette": {
+   "login": "ladyvignette",
+   "twitchId": "835434545",
+   "name": "LadyVignette",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/09ed28e3-d790-491c-92c6-cd619fd0ad85-profile_image-300x300.png",
+   "followers": 1816,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.057Z"
+  },
+  "ladykeivt": {
+   "login": "ladykeivt",
+   "twitchId": "45092979",
+   "name": "LadyKeiVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/54286f21-c4c5-4f0a-a748-55b981c31ab9-profile_image-300x300.png",
+   "followers": 2697,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.080Z"
+  },
+  "yuy0ko": {
+   "login": "yuy0ko",
+   "twitchId": "144096984",
+   "name": "yuy0ko",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/56a1fbbf-ce34-468a-89ec-7b91749255f9-profile_image-300x300.png",
+   "followers": 2016,
+   "lang": "ru",
+   "checkedAt": "2026-12-21T15:05:14.105Z"
+  },
+  "kbmie": {
+   "login": "kbmie",
+   "twitchId": "203072967",
+   "name": "卡比咩",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/266fe62e-9a17-4893-b130-bfaf6f09b3ea-profile_image-300x300.png",
+   "followers": 2161,
+   "lang": "zh",
+   "checkedAt": "2026-12-21T15:05:14.132Z"
+  },
+  "livaada": {
+   "login": "livaada",
+   "twitchId": "663631085",
+   "name": "Livaada",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/d26e01dc-a2f9-452e-8c79-00594d1cd0b8-profile_image-300x300.png",
+   "followers": 805,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.155Z"
+  },
+  "galaxyafterdark": {
+   "login": "galaxyafterdark",
+   "twitchId": "490601304",
+   "name": "GalaxyAfterDark",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/131ef4cd-8dda-4d75-822b-da01c3f507af-profile_image-300x300.png",
+   "followers": 2418,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.182Z"
+  },
+  "hitsujimoko": {
+   "login": "hitsujimoko",
+   "twitchId": "643382159",
+   "name": "陽辻もこ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/6e19f26b-76e5-4e0d-8e1f-8f55c1f8a8fc-profile_image-300x300.png",
+   "followers": 77,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:05:14.205Z"
+  },
+  "iori_mixstgirls": {
+   "login": "iori_mixstgirls",
+   "twitchId": "1249770997",
+   "name": "琴宮いおり",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4814c764-58d5-4480-beaf-1b5eac0005c6-profile_image-300x300.png",
+   "followers": 531,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:05:14.229Z"
+  },
+  "sirkassel": {
+   "login": "sirkassel",
+   "twitchId": "98904655",
+   "name": "SirKassel",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/a1a53d53-4e10-4470-bac2-f4c98612e60c-profile_image-300x300.png",
+   "followers": 903,
+   "lang": "ru",
+   "checkedAt": "2026-12-21T15:05:14.252Z"
+  },
+  "leaffiereef": {
+   "login": "leaffiereef",
+   "twitchId": "1059769997",
+   "name": "LeaffieReef",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/93d738dc-e825-4103-a814-532a359cd6ec-profile_image-300x300.png",
+   "followers": 1623,
+   "lang": "it",
+   "checkedAt": "2026-12-21T15:05:14.275Z"
+  },
+  "nekomitumia": {
+   "login": "nekomitumia",
+   "twitchId": "1003936609",
+   "name": "猫蜜みあ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/e3e0bcac-f555-40a0-8b9d-f3c75817a7da-profile_image-300x300.png",
+   "followers": 2603,
+   "lang": "ja",
+   "checkedAt": "2026-12-21T15:05:14.298Z"
+  },
+  "moememuri": {
+   "login": "moememuri",
+   "twitchId": "537943185",
+   "name": "MoeMemuri",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/975c8d4e-27a1-465b-aeb9-649699b009c3-profile_image-300x300.png",
+   "followers": 3852,
+   "lang": "fr",
+   "checkedAt": "2026-12-21T15:05:14.323Z"
+  },
+  "skadelle": {
+   "login": "skadelle",
+   "twitchId": "210810576",
+   "name": "Skadelle",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7ceac7ae-40a0-4b78-a631-1e8f666027f7-profile_image-300x300.png",
+   "followers": 578,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.343Z"
+  },
+  "rora_vt": {
+   "login": "rora_vt",
+   "twitchId": "895737688",
+   "name": "rora_vt",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/360bf91d-f9ff-4f3d-95ed-56bb76d63921-profile_image-300x300.png",
+   "followers": 3761,
+   "lang": "en",
+   "checkedAt": "2026-12-21T15:05:14.366Z"
+  },
+  "oohov": {
+   "login": "oohov",
+   "twitchId": "810037076",
+   "name": "oohoV",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/4526be7a-f662-4dfa-b1c7-2cb1da5e2861-profile_image-300x300.png",
+   "followers": 2754,
+   "checkedAt": "2026-12-21T15:05:14.420Z"
   }
  },
  "rejected": [
