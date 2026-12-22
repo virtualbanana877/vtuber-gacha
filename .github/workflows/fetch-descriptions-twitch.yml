@@ -1,0 +1,55 @@
+name: fetch-descriptions-twitch
+
+# Twitch登録者の概要を公式API(Helix users)で取得し、scripts/sources/descriptions-twitch.json に落とす。
+# 全登録者精査の材料用。YouTube分は取らない。定期実行はせず、Actions画面から手動で回す時だけ動く。
+# Helix users は100件/回で約90回。YouTubeの枠には触れない。
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "前回分を使わず全員取り直す"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-descriptions-twitch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Twitchの概要を取得する
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: node scripts/fetch-descriptions-twitch.mjs ${{ inputs.force && '--force' || '' }}
+
+      # 取得が途中で失敗しても、途中保存された分は残す(再実行で失敗分だけ取り直せる)
+      - name: 概要ファイルをコミットする
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/sources/descriptions-twitch.json
+          git diff --cached --quiet || git commit -m "chore: Twitchの概要を取得 $(date -u +%F)"
+          # 実行中に update-data などが先に入っても落ちないよう、最新の main の上に載せ直してから push する(最大5回)
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then git rebase --abort || true; echo "rebase に失敗しました。取り直して再試行します ($i/5)"; sleep 5; continue; fi
+            if git push; then exit 0; fi
+            echo "push が競合しました。取り直して再試行します ($i/5)"
+            sleep 5
+          done
+          echo "push に失敗しました"
+          exit 1
