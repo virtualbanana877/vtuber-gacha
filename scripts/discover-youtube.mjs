@@ -19,6 +19,7 @@ const CRAWL = process.argv.includes("--crawl");
 const NOSEARCH = process.argv.includes("--no-search"); // 検索をせず、チャンネル名・国の取得だけ行う(数百ユニットで済む)
 const SEEDS = arg("seeds", 3000); // 1回にたどるチャンネル数(1チャンネル2ユニット+登録チャンネルのページ数)
 const CRAWL_UNITS = arg("crawl-units", 5000); // たどるのに使うユニットの上限
+const LAST_UPLOAD_UNITS = arg("last-upload-units", 2000); // 発見経路外の人の最終投稿日取得に使う、太平洋時間の1日あたりの上限(言語確認と同じ規模)
 const CACHE = new URL("./sources/discovered.json", import.meta.url);
 const KNOWN = new URL("../public/data/vtubers.json", import.meta.url);
 const DAY = 86400000;
@@ -121,10 +122,10 @@ const toRec = (it, old = {}) => {
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf-8")) : { accepted: {}, rejected: [] };
 const usage = cache.usage?.day === today ? cache.usage : { day: today, search: 0, units: 0 };
 cache.crawled ??= {}; cache.countries ??= {}; cache.pending ??= []; cache.links ??= {};
-cache.videoCounts ??= {}; cache.videoLangs ??= {}; cache.photos ??= {}; cache.subs ??= {};
+cache.videoCounts ??= {}; cache.videoLangs ??= {}; cache.photos ??= {}; cache.subs ??= {}; cache.lastUploads ??= {};
 // Twitch/bilibili のみの人(tw:/bili:)は YouTube API では確認できない。既知リスト経由で紛れ込むと
 // 「チャンネルが消えた(-1)」扱いになり、統合時に全員消えてしまうため、確認用マップからは外しておく
-for (const m of [cache.countries, cache.titles, cache.videoCounts, cache.videoLangs, cache.photos, cache.subs]) {
+for (const m of [cache.countries, cache.titles, cache.videoCounts, cache.videoLangs, cache.photos, cache.subs, cache.lastUploads]) {
   if (!m) continue;
   for (const id of Object.keys(m)) if (!id.startsWith("UC")) delete m[id];
 }
@@ -252,6 +253,43 @@ try {
   }
   if (needInfo.length) console.log(`チャンネル名・国・動画数・画像・登録者数の確認: ${needInfo.length}件`);
 
+  // 3bb) 発見経路外の人(vdb/Holodex/Taiwan/申請のみ)の最終投稿日を集める(2026-12-23)。
+  //      この層は最終投稿日を誰も持たず、8年前の投稿の人も活動中になっていた。
+  //      1人1ユニット(playlistItems)。太平洋時間の1日あたり上限を決めて数日かけて集め、
+  //      以後は30日ごとに取り直す。休止中の人も対象に含める(投稿を再開したら活動中に戻すため)。
+  //      発見経路の採用分は手順4で同じ確認をしているので除く。保管は discovered.json の
+  //      lastUploads で、build-vtubers.mjs が活動中判定に使う。サイトの通信は増えない。
+  {
+    const luUsage = cache.lastUploadUsage?.day === today ? cache.lastUploadUsage : { day: today, units: 0 };
+    cache.lastUploadUsage = luUsage;
+    const targets = knownRaw
+      .filter((v) => v.id.startsWith("UC") && !cache.accepted[v.id])
+      .map((v) => ({ v, rec: cache.lastUploads[v.id] }))
+      .filter(({ rec }) => (!rec?.checkedAt || Date.now() - Date.parse(rec.checkedAt) > 30 * DAY)
+        && !(rec?.errorAt && Date.now() - Date.parse(rec.errorAt) < DAY)) // 取得失敗は翌日まで再試行しない(枠を焼かない)
+      .sort((a, b) =>
+        (a.v.isActive === false) - (b.v.isActive === false) // 活動中の人を先に(見えている誤りを先に直す)
+        || (!a.rec?.checkedAt ? 0 : 1) - (!b.rec?.checkedAt ? 0 : 1) // 未確認を先に
+        || (!a.rec?.checkedAt && !b.rec?.checkedAt
+          ? (b.v.subscriberCount ?? 0) - (a.v.subscriberCount ?? 0) // 未確認同士は登録者の多い順
+          : Date.parse(a.rec?.checkedAt ?? 0) - Date.parse(b.rec?.checkedAt ?? 0))); // 確認済み同士は古い順
+    let scanned = 0;
+    for (const { v, rec } of targets) {
+      if (luUsage.units >= LAST_UPLOAD_UNITS) break;
+      try {
+        const up = await lastUpload(v.id);
+        luUsage.units++; scanned++;
+        cache.lastUploads[v.id] = { lastUpload: up, checkedAt: new Date().toISOString() };
+      } catch (e) {
+        if (e instanceof Stop) break; // 全体の予算切れ。今日はここまで
+        luUsage.units++; scanned++;
+        // 取得失敗を「投稿なし」と混同しない。前回の確認結果は残し、失敗の印だけ付ける
+        cache.lastUploads[v.id] = { lastUpload: rec?.lastUpload ?? null, checkedAt: rec?.checkedAt ?? null, errorAt: new Date().toISOString() };
+      }
+    }
+    if (targets.length) console.log(`最終投稿日の確認(発見経路外): 対象 ${targets.length}件のうち今回 ${scanned}件(今日の累計 ${luUsage.units}/${LAST_UPLOAD_UNITS}ユニット、残りは次回以降)`);
+  }
+
   // 3c) 国がまだ分からない既知のVtuberは、最新動画の「音声言語・言語設定」を集める(国の推定材料。build-vtubers.mjs が使う)
   //     1人あたり playlistItems 1ユニット + videos は50件まとめで1ユニット。1日の上限を分けて、数日かけて集める
   {
@@ -287,7 +325,7 @@ try {
   console.warn(`\n${e.message}`);
 } finally {
   mkdirSync(new URL("./sources/", import.meta.url), { recursive: true });
-  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, links: cache.links, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt, videoCounts: cache.videoCounts, videoLangs: cache.videoLangs, photos: cache.photos, subs: cache.subs,
+  writeFileSync(CACHE, JSON.stringify({ updatedAt: new Date().toISOString(), accepted: cache.accepted, rejected: [...rejected], usage, crawled: cache.crawled, links: cache.links, countries: cache.countries, titles: cache.titles, titlesAt: cache.titlesAt, videoCounts: cache.videoCounts, videoLangs: cache.videoLangs, photos: cache.photos, subs: cache.subs, lastUploads: cache.lastUploads, lastUploadUsage: cache.lastUploadUsage,
     pending: (queueReady ? queue.slice(done) : [...new Set([...cache.pending, ...found])]).slice(0, 300000) }));
   console.log(`今日の累計: 検索 ${usage.search}回・その他 ${usage.units}ユニット / 今回の追加 ${added}件 / 削除 ${removed}件 / 採用済み合計 ${Object.keys(cache.accepted).length}件`);
 }

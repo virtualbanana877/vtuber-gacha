@@ -3,6 +3,7 @@
 // ソース: vdb.vtbs.moe / Holodex API / VTuber 1B (channels.csv) / Taiwan VTuber Tracking Data
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { resolveIsActive } from "./is-active.mjs";
 
 const OUT = new URL("../public/data/vtubers.json", import.meta.url);
 const OVR = new URL("./overrides.json", import.meta.url); // 任意: { "<channelId>": { "group": "...", "isActive": false, "exclude": true } }
@@ -141,15 +142,14 @@ async function loadTaiwan() {
   return out;
 }
 
-// discover-youtube.mjs が溜めた候補。最後の投稿が180日以内なら活動中とみなす
+// discover-youtube.mjs が溜めた候補。最終投稿日と確認日時をそのまま渡し、活動中かどうかは resolveIsActive が決める
 async function loadYoutube() {
   const f = new URL("./sources/discovered.json", import.meta.url);
   if (!existsSync(f)) throw new Error("未実行です(node scripts/discover-youtube.mjs で作成できます)");
   const { accepted = {} } = JSON.parse(readFileSync(f, "utf-8"));
-  const limit = Date.now() - 730 * 86400000; // 最終投稿が2年以上前なら「活動中ではない」扱い(緩めに判定する方針)
   return Object.values(accepted).map((r) => ({
     id: r.id, name: r.name, thumbnail: r.thumbnail, subscriberCount: r.subscriberCount, language: r.language, country: r.country,
-    isActive: !r.checkedAt ? undefined : r.lastUpload ? Date.parse(r.lastUpload) > limit : false, // 未確認は不明のまま(活動中扱い)
+    lastUpload: r.lastUpload ?? null, checkedAt: r.checkedAt ?? null,
   }));
 }
 
@@ -181,7 +181,7 @@ const SOURCES = [["vdb", loadVdb], ["holodex", loadHolodex], ["1b", load1b], ["t
 const PRI = { // 項目ごとの優先順位
   name: ["youtube", "ytt", "submission", "twitch", "holodex", "vdb", "1b", "taiwan", "holodexfb"], nameJp: ["vdb", "holodex", "1b", "taiwan", "holodexfb"], nameEn: ["holodex", "vdb", "1b", "taiwan", "holodexfb"],
   group: ["holodex", "vdb", "1b", "taiwan", "holodexfb"], country: ["taiwan", "ytc", "ytv", "submission", "youtube", "holodexfb"], thumbnail: ["ytt", "twitch", "holodex", "1b", "taiwan", "submission", "youtube", "vdb", "holodexfb"],
-  subscriberCount: ["holodex", "ytt", "twitch", "taiwan", "1b", "youtube", "submission", "holodexfb"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "twitch", "submission", "holodexfb"], isActive: ["holodex", "1b", "taiwan", "youtube", "submission", "holodexfb"],
+  subscriberCount: ["holodex", "ytt", "twitch", "taiwan", "1b", "youtube", "submission", "holodexfb"], language: ["holodex", "vdb", "taiwan", "1b", "youtube", "twitch", "submission", "holodexfb"],
 };
 
 const merged = new Map(); // channelId -> { source: partial }
@@ -239,7 +239,7 @@ if (reqFailed.length && !process.env.FORCE) {
 let videoCounts = {};
 try {
   const d = JSON.parse(readFileSync(new URL("./sources/discovered.json", import.meta.url), "utf-8"));
-  const { countries = {}, titles = {}, videoLangs = {}, photos = {}, subs = {} } = d;
+  const { countries = {}, titles = {}, videoLangs = {}, photos = {}, subs = {}, lastUploads = {} } = d;
   videoCounts = d.videoCounts ?? {};
   for (const [id, c] of Object.entries(countries)) if (c && merged.has(id)) merged.get(id).ytc = { id, country: c };
   // YouTube上の現在の情報(正式なチャンネル名・アイコン画像・登録者数)を "ytt" として使う。名前と画像は鮮度優先
@@ -248,6 +248,9 @@ try {
   for (const [id, p] of Object.entries(photos)) if (p && merged.has(id)) { const o = ytt.get(id) ?? { id }; o.thumbnail = p; ytt.set(id, o); }
   for (const [id, s] of Object.entries(subs)) if (s !== "" && s != null && merged.has(id)) { const o = ytt.get(id) ?? { id }; o.subscriberCount = Number(s); ytt.set(id, o); }
   for (const [id, o] of ytt) merged.get(id).ytt = o;
+  // 発見経路外の人の最終投稿日(discover-youtube.mjs が1日2,000ユニット上限で集めた保管)。
+  // 活動中判定に使う。確認日時が無い記録(取得失敗の印だけ)は判定に使わない。
+  for (const [id, r] of Object.entries(lastUploads)) if (r?.checkedAt && merged.has(id)) merged.get(id).ytlu = { id, lastUpload: r.lastUpload ?? null, checkedAt: r.checkedAt };
   // 動画の音声言語に地域が含まれていれば、それを国の推定に使う(zh-TW→TW など)
   for (const [id, l] of Object.entries(videoLangs)) { const cc = videoLangCountry(l); if (cc && merged.has(id)) merged.get(id).ytv = { id, country: cc }; }
 } catch { /* 未実行なら、国は他のソースと言語からの推定のみ */ }
@@ -310,7 +313,7 @@ for (const [id, parts] of merged) {
     ...(platform ? { platform } : {}),
     thumbnail: pick(parts, "thumbnail"), subscriberCount: pick(parts, "subscriberCount"),
     group: !g || /independent/i.test(g) ? "Independent" : g, // "Twitch Independents" のような表記も個人勢に統一する
-    language, sources, isActive: pick(parts, "isActive") ?? true,
+    language, sources, isActive: resolveIsActive(parts), // 申告trueは最終投稿日を上書きしない(is-active.mjs)
     country,
     ...ov,
   });
@@ -342,7 +345,7 @@ if (existsSync(OUT) && !process.env.FORCE) {
 // 書き換えは、保管が24時間以上古いか顔ぶれが変わった時だけ(毎回書くとコミットが膨らむため)。
 if (holodexOk) {
   const now = Date.now(), nowIso = new Date(now).toISOString();
-  const ONLY = new Set(["holodex", "ytt", "ytc", "ytv", "holodexfb"]);
+  const ONLY = new Set(["holodex", "ytt", "ytc", "ytv", "ytlu", "holodexfb"]);
   const next = new Map();
   for (const [id, rec] of fallbackPrev?.entries ?? []) {
     const parts = merged.get(id);
