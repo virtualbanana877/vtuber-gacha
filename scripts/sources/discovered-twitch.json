@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T12:39:57.414Z",
+ "updatedAt": "2026-12-30T16:40:06.429Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -95050,6 +95050,123 @@
    "followers": 911,
    "lang": "en",
    "checkedAt": "2026-12-30T12:39:57.402Z"
+  },
+  "flatttis": {
+   "login": "flatttis",
+   "twitchId": "842105043",
+   "name": "flatttis",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/01b16c87-2a3e-44bd-806c-536b3b9fc3af-profile_image-300x300.png",
+   "followers": 743,
+   "lang": "ru",
+   "checkedAt": "2026-12-30T16:40:05.547Z"
+  },
+  "playlilla": {
+   "login": "playlilla",
+   "twitchId": "192440657",
+   "name": "PlayLilla",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/25aba02e-2577-4715-936d-8928f5a34aae-profile_image-300x300.png",
+   "followers": 1726,
+   "lang": "ru",
+   "checkedAt": "2026-12-30T16:40:05.658Z"
+  },
+  "sakuragore": {
+   "login": "sakuragore",
+   "twitchId": "59248027",
+   "name": "SakuraGore",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/abdf2278-9795-4090-a53c-6af56e4a7b2a-profile_image-300x300.png",
+   "followers": 1358,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:05.727Z"
+  },
+  "riel_momozono": {
+   "login": "riel_momozono",
+   "twitchId": "834386835",
+   "name": "桃園りえる",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/9398697b-30c6-4a89-b35e-bda7e5acbaa1-profile_image-300x300.png",
+   "followers": 8514,
+   "lang": "ja",
+   "checkedAt": "2026-12-30T16:40:05.796Z"
+  },
+  "woodspixl": {
+   "login": "woodspixl",
+   "twitchId": "48256854",
+   "name": "Woodspixl",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/502ab252-717f-4cc1-b507-80a2607bae0f-profile_image-300x300.png",
+   "followers": 9257,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:05.862Z"
+  },
+  "nzknzkn": {
+   "login": "nzknzkn",
+   "twitchId": "52477625",
+   "name": "nzknzkn",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ecf493ab-48f8-4bf5-84df-439f44203c13-profile_image-300x300.png",
+   "followers": 343,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:05.932Z"
+  },
+  "naska_k": {
+   "login": "naska_k",
+   "twitchId": "112682377",
+   "name": "naska_k",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/90cddd22-6438-4aba-93f7-27293befbed9-profile_image-300x300.png",
+   "followers": 1478,
+   "lang": "ru",
+   "checkedAt": "2026-12-30T16:40:05.996Z"
+  },
+  "nananobu_hmp": {
+   "login": "nananobu_hmp",
+   "twitchId": "1519742624",
+   "name": "ななのぶぅ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/65e90c2a-989e-4036-9828-623600d58673-profile_image-300x300.png",
+   "followers": 165,
+   "lang": "ja",
+   "checkedAt": "2026-12-30T16:40:06.069Z"
+  },
+  "itsbluuwu": {
+   "login": "itsbluuwu",
+   "twitchId": "232603246",
+   "name": "ItsBluUwU",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/3509a7ab-27f2-4505-a577-29254d150252-profile_image-300x300.png",
+   "followers": 1050,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:06.146Z"
+  },
+  "churiruby": {
+   "login": "churiruby",
+   "twitchId": "1143443815",
+   "name": "ChuriRuby",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/8f8fe61c-a5ff-43d0-ab36-f1c96285e377-profile_image-300x300.png",
+   "followers": 3286,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:06.216Z"
+  },
+  "mary_annvt": {
+   "login": "mary_annvt",
+   "twitchId": "948340856",
+   "name": "Mary_AnnVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/28748d49-a202-455e-aa21-3403080ddd3a-profile_image-300x300.png",
+   "followers": 4537,
+   "lang": "en",
+   "checkedAt": "2026-12-30T16:40:06.282Z"
+  },
+  "shinanai_neko": {
+   "login": "shinanai_neko",
+   "twitchId": "691676100",
+   "name": "不死身なタマ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2d3d0af1-7179-476a-832f-d76199e1a6d0-profile_image-300x300.png",
+   "followers": 1502,
+   "lang": "ja",
+   "checkedAt": "2026-12-30T16:40:06.350Z"
+  },
+  "hmk_sensei": {
+   "login": "hmk_sensei",
+   "twitchId": "915056111",
+   "name": "hmk_sensei",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/2ff2f618-7da5-45d7-a6bc-ebe8fd8e42ed-profile_image-300x300.png",
+   "followers": 2548,
+   "lang": "pl",
+   "checkedAt": "2026-12-30T16:40:06.417Z"
   }
  },
  "rejected": [
