@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T16:40:06.429Z",
+ "updatedAt": "2026-12-30T19:20:04.794Z",
  "version": 2,
  "accepted": {
   "96081374": {
@@ -95167,6 +95167,60 @@
    "followers": 2548,
    "lang": "pl",
    "checkedAt": "2026-12-30T16:40:06.417Z"
+  },
+  "sharklettvt": {
+   "login": "sharklettvt",
+   "twitchId": "196085661",
+   "name": "SharklettVT",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ab26c64c-bc25-4950-ad38-5dafdee2f6e2-profile_image-300x300.png",
+   "followers": 4563,
+   "lang": "en",
+   "checkedAt": "2026-12-30T19:20:04.384Z"
+  },
+  "wolf_toxiccrew": {
+   "login": "wolf_toxiccrew",
+   "twitchId": "148589076",
+   "name": "_狼_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/be20ef0a-9d29-4c1e-9e30-3d125aa7713d-profile_image-300x300.png",
+   "followers": 475,
+   "lang": "es",
+   "checkedAt": "2026-12-30T19:20:04.487Z"
+  },
+  "ukiuki_tv_station": {
+   "login": "ukiuki_tv_station",
+   "twitchId": "158973222",
+   "name": "特攻ソーセージ",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/5c94a689-ab4d-40d2-a616-bcc024fca383-profile_image-300x300.png",
+   "followers": 394,
+   "lang": "ja",
+   "checkedAt": "2026-12-30T19:20:04.561Z"
+  },
+  "miawy_": {
+   "login": "miawy_",
+   "twitchId": "767733088",
+   "name": "Miawy_",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/ad75c857-d666-4f2e-96c3-f4f89fd50e45-profile_image-300x300.png",
+   "followers": 2589,
+   "lang": "en",
+   "checkedAt": "2026-12-30T19:20:04.634Z"
+  },
+  "amazingplibbit": {
+   "login": "amazingplibbit",
+   "twitchId": "458239846",
+   "name": "AmazingPlibbit",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/7e0c4028-e223-4ae2-ac4d-6095bac6e681-profile_image-300x300.png",
+   "followers": 4161,
+   "lang": "en",
+   "checkedAt": "2026-12-30T19:20:04.706Z"
+  },
+  "hyra_v": {
+   "login": "hyra_v",
+   "twitchId": "867353847",
+   "name": "hyra_v",
+   "thumbnail": "https://static-cdn.jtvnw.net/jtv_user_pictures/25d72602-4f8f-4b5c-a25f-c196e894a55c-profile_image-300x300.png",
+   "followers": 764,
+   "lang": "en",
+   "checkedAt": "2026-12-30T19:20:04.781Z"
   }
  },
  "rejected": [
